@@ -34,14 +34,6 @@ Estado actual: contenido real de Pablo Bermejo, proyectos de GitHub y covers cap
 - [x] Detalles `/en/work/{slug}` y `/es/work/{slug}` revisados.
 - [ ] Revisar las capturas si alguna demo cambia de diseño.
 
-## Servicios (3)
-
-- [x] Maquetación Web.
-- [x] Apps Web.
-- [x] Despliegue y Rendimiento.
-- [x] Descripciones EN/ES e imágenes.
-- [ ] Revisar el acordeón abierto y cerrado en desktop y móvil.
-
 ## Experiencia y formación
 
 - [x] Bermejo Representaciones (2018–2025 y 2011–2012).
@@ -66,6 +58,7 @@ Estado actual: contenido real de Pablo Bermejo, proyectos de GitHub y covers cap
 - [x] `npm test`
 - [x] `npm run build`
 - [x] `npm run test:e2e`
+- [x] Sección de servicios retirada a petición del propietario.
 - [x] Revisión visual a 320, 390, 768, 1024, 1440 y 1920 px.
 - [x] Reduced motion: todo el contenido visible.
 - [x] JavaScript desactivado: hero y trabajo visibles.

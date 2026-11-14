@@ -8,7 +8,6 @@ export const es = {
   },
   nav: {
     work: 'Trabajo',
-    service: 'Servicios',
     experience: 'Experiencia',
     contact: 'Contacto',
     talk: 'Hablemos',
@@ -28,11 +27,6 @@ export const es = {
     viewAll: 'Ver todo en GitHub',
     filters: { all: 'Todo', real: 'Web App', exploration: 'Reto' },
     types: { real: 'Web App', exploration: 'Reto' },
-  },
-  services: {
-    eyebrow: 'Servicios',
-    ghost: 'Servicios',
-    hint: 'Del diseño a la interfaz desplegada.',
   },
   experience: {
     eyebrow: 'Experiencia',

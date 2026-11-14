@@ -3,7 +3,6 @@ import { en } from './dictionaries/en';
 import { es } from './dictionaries/es';
 import { education, experience, workExperience } from './experience';
 import { projects } from './projects';
-import { services } from './services';
 import { site } from './site';
 
 function shapeOf(value: unknown): unknown {
@@ -58,13 +57,6 @@ describe('content model', () => {
     }
   });
 
-  it('has the two visible services', () => {
-    expect(services.map((service) => service.id)).toEqual(['apps', 'deploy']);
-    for (const service of services) {
-      expect(service.images).toHaveLength(3);
-    }
-  });
-
   it('has real work and education entries', () => {
     expect(experience).toHaveLength(7);
     expect(workExperience).toHaveLength(3);
@@ -76,7 +68,7 @@ describe('content model', () => {
   });
 
   it('does not reuse reference studio or team names', () => {
-    const payload = JSON.stringify({ projects, services, experience, site });
+    const payload = JSON.stringify({ projects, experience, site });
     expect(payload).not.toMatch(/Mikan|Kumpin/i);
   });
 

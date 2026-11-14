@@ -74,7 +74,7 @@ export function Portrait({
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_76%_72%_at_50%_36%,transparent_54%,#FDFDFD_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_70%_at_50%_34%,transparent_34%,#FDFDFD_88%)]"
       />
     </div>
   );

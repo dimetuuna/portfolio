@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { List, X } from '@phosphor-icons/react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
-import { site } from '@/content/site';
 import { useScrollRoot } from './ScrollRoot';
 import { ArrowButton } from '@/components/ui/ArrowButton';
-import { SocialIcon } from '@/components/ui/SocialIcon';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { LocaleSwitch } from './LocaleSwitch';
 import { NavLinks } from './NavLinks';
@@ -95,11 +93,13 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                 </button>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between gap-10 pt-12">
-                <div className="flex flex-col gap-6">
-                  <div className="text-2xl font-display uppercase tracking-[-0.04em]">
-                    <NavLinks dictionary={dictionary} onNavigate={() => setOpen(false)} />
-                  </div>
+              <div className="flex flex-1 flex-col justify-between gap-10 pt-10">
+                <div className="flex flex-col items-start gap-6">
+                  <NavLinks
+                    dictionary={dictionary}
+                    variant="stacked"
+                    onNavigate={() => setOpen(false)}
+                  />
                   <LocaleSwitch
                     locale={locale}
                     dictionary={dictionary}
@@ -107,25 +107,9 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                   />
                 </div>
 
-                <div className="flex flex-col gap-6">
-                  <div className="grid grid-cols-2 gap-2">
-                    {site.socials.map((social) => (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm"
-                      >
-                        <SocialIcon name={social.icon} />
-                        {social.label}
-                      </a>
-                    ))}
-                  </div>
-                  <ArrowButton href="#contact" onClick={() => setOpen(false)}>
-                    {dictionary.nav.talk}
-                  </ArrowButton>
-                </div>
+                <ArrowButton href="#contact" onClick={() => setOpen(false)}>
+                  {dictionary.nav.talk}
+                </ArrowButton>
               </div>
             </div>,
             document.body,

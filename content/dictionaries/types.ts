@@ -5,7 +5,6 @@ export interface Dictionary {
   meta: { title: string; description: string };
   nav: {
     work: string;
-    service: string;
     experience: string;
     contact: string;
     talk: string;
@@ -22,7 +21,6 @@ export interface Dictionary {
     filters: { all: string; real: string; exploration: string };
     types: { real: string; exploration: string };
   };
-  services: { eyebrow: string; ghost: string; hint: string };
   experience: {
     eyebrow: string;
     ghost: string;

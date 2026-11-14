@@ -50,7 +50,7 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[920px] flex-col overflow-hidden px-5 pb-8 pt-12 sm:px-8 lg:min-h-[calc(100dvh-80px)] lg:px-12"
+      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-12 sm:px-8 lg:min-h-[calc(100dvh-80px)] lg:px-12"
     >
       <HeroName />
 
@@ -64,11 +64,28 @@ export function Hero({
             {dictionary.hero.role}
           </p>
           <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">{dictionary.hero.tagline}</p>
-          <Magnetic className="mt-6">
-            <ArrowButton href="#contact" variant="dark">
-              {dictionary.hero.cta}
-            </ArrowButton>
-          </Magnetic>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Magnetic>
+              <ArrowButton href="#contact" variant="dark">
+                {dictionary.hero.cta}
+              </ArrowButton>
+            </Magnetic>
+            <div className="flex items-center gap-4">
+              {site.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                >
+                  {social.label}
+                  <span aria-hidden="true" className="text-[0.85em]">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

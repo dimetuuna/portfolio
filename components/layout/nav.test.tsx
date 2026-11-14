@@ -27,7 +27,6 @@ describe('navigation', () => {
   it('links to every section with counts', () => {
     render(<NavLinks dictionary={en} />);
     expect(screen.getByRole('link', { name: /Work/ })).toHaveAttribute('href', '#work');
-    expect(screen.getByRole('link', { name: /Service/ })).toHaveAttribute('href', '#service');
     expect(screen.getByRole('link', { name: /Experience/ })).toHaveAttribute('href', '#experience');
     expect(screen.getByRole('link', { name: /Contact/ })).toHaveAttribute('href', '#contact');
     expect(screen.getByRole('link', { name: /Work/ })).toHaveTextContent('06');
