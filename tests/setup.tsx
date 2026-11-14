@@ -35,6 +35,7 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 Element.prototype.scrollTo = vi.fn() as unknown as typeof Element.prototype.scrollTo;
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
 
 vi.mock('next/image', () => ({
   default: (
