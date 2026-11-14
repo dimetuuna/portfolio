@@ -163,7 +163,7 @@ button:focus-visible,
 
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-ink);
+  -webkit-text-stroke: 2.25px var(--color-ink);
   paint-order: stroke fill;
 }
 

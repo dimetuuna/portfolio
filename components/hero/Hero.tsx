@@ -13,13 +13,13 @@ function HeroName() {
   return (
     <h1
       aria-label={site.fullName}
-      className="relative z-10 whitespace-nowrap text-center font-display text-[clamp(2.25rem,9vw,9rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.06em]"
+      className="relative z-10 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.06em]"
     >
       {parts.map((part, index) => (
         <span
           key={part}
           aria-hidden="true"
-          className={`inline-block overflow-hidden align-bottom ${index === 0 ? 'mr-[0.1em]' : ''}`}
+          className={`inline-block overflow-hidden align-bottom ${index === 0 ? 'mr-[0.16em]' : ''}`}
         >
           <span
             data-reveal
@@ -52,11 +52,11 @@ export function Hero({
     >
       <HeroName />
 
-      <div className="relative z-20 mx-auto mt-3 h-[420px] w-[82%] max-w-[430px] sm:h-[500px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[78%] lg:w-[44%] lg:max-w-[560px] lg:-translate-x-1/2">
+      <div className="relative z-20 mx-auto mt-3 h-[420px] w-[82%] max-w-[430px] sm:h-[500px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[88%] lg:w-[48%] lg:max-w-[580px] lg:-translate-x-1/2">
         <Portrait name={site.fullName} src="/images/portrait.webp" hasAsset={hasPortrait} />
       </div>
 
-      <div className="relative z-30 mt-auto flex flex-col gap-10 pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <div className="relative z-30 mt-auto flex flex-col gap-10 pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-24">
         <div className="max-w-[340px]">
           <p className="text-2xl font-semibold text-ink">{dictionary.hero.role}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{dictionary.hero.tagline}</p>
