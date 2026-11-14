@@ -22,25 +22,34 @@ export function SplitText({
 
   const content = words.map((word, index) => (
     <React.Fragment key={`${word}-${index}`}>
-      <span aria-hidden="true" className="inline-block overflow-hidden align-bottom">
+      <motion.span
+        aria-hidden="true"
+        data-reveal
+        data-motion={reduced ? 'static' : 'animated'}
+        className="inline-block overflow-hidden align-bottom"
+        initial={reduced ? false : 'hidden'}
+        whileInView={reduced ? undefined : 'visible'}
+        viewport={VIEWPORT_ONCE}
+      >
         {reduced ? (
-          <span data-reveal data-motion="static" className="inline-block">
-            {word}
-          </span>
+          <span className="inline-block">{word}</span>
         ) : (
           <motion.span
             data-reveal
             data-motion="animated"
             className="inline-block"
-            initial={{ y: '110%' }}
-            whileInView={{ y: '0%' }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.7, ease: EASE_OUT, delay: index * 0.04 }}
+            variants={{
+              hidden: { y: '110%' },
+              visible: {
+                y: '0%',
+                transition: { duration: 0.7, ease: EASE_OUT, delay: index * 0.04 },
+              },
+            }}
           >
             {word}
           </motion.span>
         )}
-      </span>
+      </motion.span>
       {index < words.length - 1 ? ' ' : null}
     </React.Fragment>
   ));
