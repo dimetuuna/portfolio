@@ -12,7 +12,7 @@ function HeroName() {
   return (
     <h1
       aria-label={site.fullName}
-      className="relative z-30 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.03em]"
+      className="relative z-30 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-[0.85] tracking-[-0.02em]"
     >
       {parts.map((part, index) => (
         <span
@@ -58,8 +58,10 @@ export function Hero({
 
       <div className="relative z-40 mt-auto flex flex-col gap-10 pt-8 lg:pb-24">
         <div className="max-w-[340px]">
-          <p className="text-2xl font-semibold text-ink">{dictionary.hero.role}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{dictionary.hero.tagline}</p>
+          <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
+            {dictionary.hero.role}
+          </p>
+          <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">{dictionary.hero.tagline}</p>
           <Magnetic className="mt-6">
             <ArrowButton href="#contact" variant="dark">
               {dictionary.hero.cta}

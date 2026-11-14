@@ -10,7 +10,7 @@ const interTight = Inter_Tight({
   subsets: ['latin'],
   variable: '--font-inter-tight',
   display: 'swap',
-  weight: ['500', '600', '700', '800'],
+  weight: ['500', '600', '700', '800', '900'],
 });
 
 export function generateStaticParams() {
