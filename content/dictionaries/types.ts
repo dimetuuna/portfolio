@@ -1,0 +1,50 @@
+export const locales = ['en', 'es'] as const;
+export type Locale = (typeof locales)[number];
+
+export interface Dictionary {
+  meta: { title: string; description: string };
+  nav: {
+    work: string;
+    service: string;
+    experience: string;
+    contact: string;
+    talk: string;
+    menu: string;
+    close: string;
+    navLabel: string;
+  };
+  status: { available: string };
+  hero: { role: string; tagline: string; cta: string; socialsLabel: string };
+  work: {
+    eyebrow: string;
+    ghost: string;
+    viewAll: string;
+    filters: { all: string; real: string; exploration: string };
+    types: { real: string; exploration: string };
+  };
+  services: { eyebrow: string; ghost: string; hint: string };
+  experience: { eyebrow: string; ghost: string; years: string; present: string };
+  contact: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    cta: string;
+    emailLabel: string;
+    rights: string;
+  };
+  common: {
+    back: string;
+    livePreview: string;
+    contactMe: string;
+    nextProject: string;
+    service: string;
+    timeline: string;
+    tools: string;
+    skipToContent: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    notFoundCta: string;
+    localeLabel: string;
+    backToTop: string;
+  };
+}
