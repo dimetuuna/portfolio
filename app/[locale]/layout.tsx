@@ -3,6 +3,7 @@ import { getDictionary } from '@/content/dictionaries';
 import { site } from '@/content/site';
 import { isLocale, locales } from '@/lib/i18n';
 import { MotionProvider } from '@/components/motion/MotionProvider';
+import { SiteShell } from '@/components/layout/SiteShell';
 import '../globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -52,7 +53,9 @@ export default async function LocaleLayout({
         <a className="skip-link" href="#main">
           {dictionary.common.skipToContent}
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <SiteShell>{children}</SiteShell>
+        </MotionProvider>
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>

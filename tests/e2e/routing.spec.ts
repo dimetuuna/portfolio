@@ -13,6 +13,21 @@ test('serves /es with Spanish lang', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Alex Rivera' })).toBeVisible();
 });
 
+test('uses the inner scroll container, not the window', async ({ page }) => {
+  await page.goto('/en');
+  const metrics = await page.evaluate(() => {
+    const root = document.querySelector('[data-testid="scroll-root"]') as HTMLDivElement;
+    return {
+      windowScroll: window.scrollY,
+      overflow: getComputedStyle(root).overflowY,
+      hasClouds: Boolean(document.querySelector('[data-testid="cloud-layer"]')),
+    };
+  });
+  expect(metrics.windowScroll).toBe(0);
+  expect(metrics.overflow).toBe('auto');
+  expect(metrics.hasClouds).toBe(true);
+});
+
 test('returns 404 for invalid locale and slug', async ({ page }) => {
   const localeResponse = await page.goto('/fr');
   expect(localeResponse?.status()).toBe(404);
