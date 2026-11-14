@@ -20,7 +20,7 @@ export function SectionHeading({
     <div className={cn('relative', className)}>
       <GhostWord
         className={cn(
-          '-top-[0.45em] left-0 z-0 text-[14vw]',
+          '-top-[0.45em] left-1/2 z-0 -translate-x-1/2 text-[14vw]',
           tone === 'dark' ? 'text-paper/[0.05]' : 'text-ink/[0.04]',
         )}
       >

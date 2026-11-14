@@ -5,6 +5,7 @@ import { getDictionary } from '@/content/dictionaries';
 import { isLocale } from '@/lib/i18n';
 import { Nav } from '@/components/layout/Nav';
 import { Hero } from '@/components/hero/Hero';
+import { WorkSection } from '@/components/work/WorkSection';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -17,6 +18,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Nav locale={raw} dictionary={dictionary} />
       <main id="main" tabIndex={-1}>
         <Hero locale={raw} dictionary={dictionary} hasPortrait={hasPortrait} />
+        <WorkSection locale={raw} dictionary={dictionary} />
       </main>
     </>
   );
