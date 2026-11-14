@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-for (const path of ['/en', '/es', '/en/work/fragwater']) {
+for (const path of ['/en', '/es', '/en/work/rest-countries-api']) {
   test(`has no serious axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();

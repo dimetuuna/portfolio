@@ -1,4 +1,4 @@
-import { experience } from '@/content/experience';
+import { workExperience } from '@/content/experience';
 import { projects } from '@/content/projects';
 import { services } from '@/content/services';
 import type { Dictionary } from '@/content/dictionaries/types';
@@ -13,7 +13,7 @@ export function NavLinks({
   const links = [
     { href: '#work', label: dictionary.nav.work, count: projects.length },
     { href: '#service', label: dictionary.nav.service, count: services.length },
-    { href: '#experience', label: dictionary.nav.experience, count: experience.length },
+    { href: '#experience', label: dictionary.nav.experience, count: workExperience.length },
     { href: '#contact', label: dictionary.nav.contact, count: null },
   ];
 

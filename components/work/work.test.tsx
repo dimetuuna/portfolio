@@ -7,52 +7,63 @@ import { ProjectCard } from './ProjectCard';
 import { WorkSection } from './WorkSection';
 
 const mockProject: Project = {
-  slug: 'bloomcare',
-  title: 'BloomCare',
-  year: '2025',
+  slug: 'rest-countries-api',
+  title: 'REST Countries API',
+  year: '2026',
   category: 'real',
-  tags: ['Landing Page'],
+  tags: ['React', 'TypeScript'],
   summary: { en: 'Summary', es: 'Resumen' },
-  services: { en: ['UI/UX Design'], es: ['Diseño UI/UX'] },
-  timeline: '4 Weeks',
-  tools: ['figma'],
-  cover: '/images/work/bloomcare.webp',
+  services: { en: ['Front-end Development'], es: ['Desarrollo Front-end'] },
+  timeline: 'Frontend Mentor',
+  tools: ['react', 'typescript', 'vercel'],
+  cover: '/images/work/rest-countries-api.webp',
   gallery: [],
-  accent: 'clay',
+  liveUrl: 'https://rest-countries-api-fawn-delta.vercel.app',
+  repoUrl: 'https://github.com/dimetuuna/rest-countries-api',
+  accent: 'ink',
 };
 
 describe('work', () => {
-  it('shows all four projects by default', () => {
+  it('shows all six projects by default', () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    expect(screen.getAllByTestId('project-card')).toHaveLength(4);
+    expect(screen.getAllByTestId('project-card')).toHaveLength(6);
     expect(screen.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
   });
 
-  it('filters exploration projects', async () => {
+  it('filters challenges', async () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Exploration' }));
-    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(2));
-    expect(screen.getByText('Northwind')).toBeVisible();
-    expect(screen.getByText('Orbit')).toBeVisible();
-    expect(screen.queryByText('BloomCare')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Challenge' }));
+    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(3));
+    expect(screen.getByText('Rock Paper Scissors')).toBeInTheDocument();
+    expect(screen.getByText('Intro Section')).toBeInTheDocument();
+    expect(screen.getByText('Blog Preview Card')).toBeInTheDocument();
+    expect(screen.queryByText('REST Countries API')).not.toBeInTheDocument();
   });
 
-  it('filters real projects and marks the active filter', async () => {
+  it('filters web apps and marks the active filter', async () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    const real = screen.getByRole('button', { name: 'Real Project' });
+    const real = screen.getByRole('button', { name: 'Web App' });
     await userEvent.click(real);
     expect(real).toHaveAttribute('aria-pressed', 'true');
-    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(2));
+    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(3));
   });
 
   it('links each card to its localized detail route', () => {
-    render(<ProjectCard project={{ ...mockProject, slug: 'fragwater', title: 'FragWater' }} locale="es" />);
-    expect(screen.getByRole('link', { name: /FragWater/ })).toHaveAttribute('href', '/es/work/fragwater');
+    render(
+      <ProjectCard
+        project={{ ...mockProject, slug: 'multi-step-form', title: 'Multi-step Form' }}
+        locale="es"
+      />,
+    );
+    expect(screen.getByRole('link', { name: /Multi-step Form/ })).toHaveAttribute(
+      'href',
+      '/es/work/multi-step-form',
+    );
   });
 
   it('renders an artwork fallback when the cover fails', () => {
     render(<ProjectCard project={mockProject} locale="en" />);
-    fireEvent.error(screen.getByRole('img', { name: 'BloomCare' }));
+    fireEvent.error(screen.getByRole('img', { name: 'REST Countries API' }));
     expect(screen.getByTestId('artwork-placeholder')).toBeVisible();
   });
 });

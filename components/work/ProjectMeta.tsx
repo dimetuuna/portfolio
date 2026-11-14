@@ -1,9 +1,19 @@
-import { FigmaLogo, FramerLogo } from '@phosphor-icons/react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import type { Project, ToolId } from '@/content/projects';
 
-const toolLabels: Record<ToolId, string> = { figma: 'Figma', framer: 'Framer' };
-const toolIcons = { figma: FigmaLogo, framer: FramerLogo };
+const toolLabels: Record<ToolId, string> = {
+  html: 'HTML',
+  css: 'CSS',
+  javascript: 'JavaScript',
+  typescript: 'TypeScript',
+  react: 'React',
+  vite: 'Vite',
+  leaflet: 'Leaflet',
+  git: 'Git',
+  github: 'GitHub',
+  vercel: 'Vercel',
+  netlify: 'Netlify',
+};
 
 export function ProjectMeta({
   project,
@@ -26,18 +36,15 @@ export function ProjectMeta({
       </div>
       <div>
         <dt className="eyebrow">{dictionary.common.tools}</dt>
-        <dd className="mt-2 flex items-center gap-3">
-          {project.tools.map((tool) => {
-            const Icon = toolIcons[tool];
-            return (
-              <span key={tool} className="inline-flex items-center gap-2 text-sm text-ink">
-                <span className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-paper">
-                  <Icon aria-hidden="true" size={18} />
-                </span>
-                {toolLabels[tool]}
-              </span>
-            );
-          })}
+        <dd className="mt-2 flex flex-wrap gap-2">
+          {project.tools.map((tool) => (
+            <span
+              key={tool}
+              className="inline-flex min-h-8 items-center rounded-full border border-line bg-paper px-3 text-xs text-ink"
+            >
+              {toolLabels[tool]}
+            </span>
+          ))}
         </dd>
       </div>
     </dl>

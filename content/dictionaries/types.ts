@@ -23,9 +23,15 @@ export interface Dictionary {
     types: { real: string; exploration: string };
   };
   services: { eyebrow: string; ghost: string; hint: string };
-  experience: { eyebrow: string; ghost: string; years: string; present: string };
-  contact: {
+  experience: {
     eyebrow: string;
+    ghost: string;
+    note: string;
+    work: string;
+    education: string;
+    intro: string;
+  };
+  contact: {
     heading: string;
     body: string;
     cta: string;
@@ -35,6 +41,7 @@ export interface Dictionary {
   common: {
     back: string;
     livePreview: string;
+    code: string;
     contactMe: string;
     nextProject: string;
     service: string;

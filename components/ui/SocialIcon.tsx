@@ -1,18 +1,11 @@
 'use client';
 
-import {
-  BehanceLogo,
-  DribbbleLogo,
-  InstagramLogo,
-  LinkedinLogo,
-} from '@phosphor-icons/react';
+import { EnvelopeSimple, GithubLogo } from '@phosphor-icons/react';
 import type { SocialLink } from '@/content/site';
 
 const icons = {
-  dribbble: DribbbleLogo,
-  instagram: InstagramLogo,
-  linkedin: LinkedinLogo,
-  behance: BehanceLogo,
+  github: GithubLogo,
+  email: EnvelopeSimple,
 };
 
 export function SocialIcon({ name, size = 18 }: { name: SocialLink['icon']; size?: number }) {

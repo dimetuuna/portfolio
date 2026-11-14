@@ -1,4 +1,4 @@
-# Portafolio editorial — Alex Rivera
+# Portafolio editorial — Pablo Bermejo
 
 Portafolio personal bilingüe (EN/ES) construido con Next.js 16, React 19, Tailwind CSS v4 y animaciones CSS. Replica la composición editorial del shot de referencia: marco flotante sobre nubes, hero con nombre outline/sólido, trabajo seleccionado, servicios en acordeón, experiencia oscura y cierre de contacto.
 
@@ -40,18 +40,18 @@ Todo el contenido vive en `content/`:
 
 | Archivo | Qué contiene |
 |---|---|
-| `content/site.ts` | Nombre, email, ubicación, años, URL y redes. |
+| `content/site.ts` | Nombre, email, ubicación, URL, GitHub y enlaces. |
 | `content/dictionaries/en.ts` | Copy en inglés. |
 | `content/dictionaries/es.ts` | Copy en español. |
-| `content/projects.ts` | Proyectos, resúmenes, servicios, timeline, herramientas, covers y galería. |
+| `content/projects.ts` | 6 proyectos, resúmenes, servicios, contexto, herramientas, covers y enlaces a demo/repo. |
 | `content/services.ts` | Servicios, descripciones e imágenes. |
-| `content/experience.ts` | Empresas, roles y fechas. |
+| `content/experience.ts` | Experiencia profesional y formación (CV). |
 
-El sitio usa datos ficticios (**Alex Rivera**) y covers abstractos generados. Sustitúyelos antes de publicar.
+El contenido es real, basado en el CV y en los repositorios públicos de `github.com/dimetuuna`. Los covers son capturas de las demos desplegadas en Vercel/Netlify. Solo queda actualizar `site.url` cuando esté publicado en Vercel.
 
 ### Cambiar el nombre y la identidad
 
-1. Edita `content/site.ts` (`firstName`, `lastName`, `fullName`, `email`, `location`, `years`, `url`, `socials`).
+1. Edita `content/site.ts` (`firstName`, `lastName`, `displayName`, `fullName`, `email`, `location`, `url`, `github`, `socials`).
 2. Actualiza `content/dictionaries/*` (rol, tagline, meta título/descripción, copy de contacto).
 3. Sustituye `public/images/portrait.webp` por tu retrato con fondo transparente (mín. 1200×1600, encuadre cabeza y hombros).
 4. Cambia `app/icon.svg` y el texto de la OG en `app/[locale]/opengraph-image.tsx` si quieres una imagen social propia.
@@ -60,7 +60,7 @@ El sitio usa datos ficticios (**Alex Rivera**) y covers abstractos generados. Su
 
 1. Añade una entrada en `content/projects.ts` con un `slug` único.
 2. Coloca el cover en `public/images/work/{slug}.webp` (1600×1000) y las galerías en `{slug}-01.webp` y `{slug}-02.webp`.
-3. Añade `summary` y `services` en EN y ES.
+3. Añade `summary` y `services` en EN y ES, más `liveUrl` (demo) y `repoUrl` (GitHub).
 4. Si falta la imagen, se muestra un artwork de respaldo; no se rompe el layout.
 
 ### Servicios
@@ -103,4 +103,4 @@ Antes de publicar, revisa `docs/content-checklist.md`.
 
 ## Nota legal
 
-El diseño se inspira en un shot público de Dribbble, pero el código, los textos placeholder, el retrato y los covers son originales o suministrados por el propietario del proyecto. Se sustituyeron los nombres de estudio/equipo de la referencia por nombres ficticios. No reutilices el nombre, la foto ni los casos de estudio del autor de la referencia al publicar.
+El diseño se inspira en un shot público de Dribbble, pero el código, el contenido, el retrato y los covers son propios o suministrados por Pablo Bermejo. No se reutilizan el nombre, la foto ni los casos de estudio del autor de la referencia.

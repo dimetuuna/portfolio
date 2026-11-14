@@ -5,17 +5,20 @@ import { es } from '@/content/dictionaries/es';
 import { ExperienceSection } from './ExperienceSection';
 
 describe('experience', () => {
-  it('renders the dark section with all roles in English', () => {
+  it('renders professional experience and education', () => {
     render(<ExperienceSection locale="en" dictionary={en} />);
     expect(screen.getByRole('heading', { level: 2, name: /Experience/ })).toBeVisible();
-    expect(screen.getByText('Northwind Studio')).toBeInTheDocument();
-    expect(screen.getByText('9+ years of experience')).toBeVisible();
-    expect(screen.getAllByTestId('experience-row')).toHaveLength(4);
+    expect(screen.getAllByText('Bermejo Representaciones')).toHaveLength(2);
+    expect(screen.getByText('From installations to interfaces.')).toBeVisible();
+    expect(screen.getAllByTestId('experience-row')).toHaveLength(3);
+    expect(screen.getAllByTestId('education-row')).toHaveLength(4);
+    expect(screen.getByText('IES Cruceiro Baleares')).toBeInTheDocument();
   });
 
-  it('localizes roles in Spanish', () => {
+  it('localizes the Spanish roles and education label', () => {
     render(<ExperienceSection locale="es" dictionary={es} />);
-    expect(screen.getByText('Director Creativo')).toBeInTheDocument();
-    expect(screen.getByText(/Nov 2025/)).toHaveTextContent('Ahora');
+    expect(screen.getByText('Técnico instalador y reparto (autónomo)')).toBeInTheDocument();
+    expect(screen.getByText('Formación')).toBeInTheDocument();
+    expect(screen.getByText('De las instalaciones a las interfaces.')).toBeVisible();
   });
 });

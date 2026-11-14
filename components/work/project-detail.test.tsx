@@ -5,20 +5,24 @@ import { projects } from '@/content/projects';
 import { ProjectDetail } from './ProjectDetail';
 
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/en/work/fragwater',
+  usePathname: () => '/en/work/rest-countries-api',
   useRouter: () => ({ push: vi.fn() }),
 }));
 
-const project = projects.find((item) => item.slug === 'fragwater')!;
-const next = projects.find((item) => item.slug === 'northwind')!;
+const project = projects.find((item) => item.slug === 'rest-countries-api')!;
+const next = projects.find((item) => item.slug === 'multi-step-form')!;
 
 describe('project detail', () => {
   it('renders the project title as h1 and its metadata', () => {
     render(<ProjectDetail project={project} locale="en" dictionary={en} nextProject={next} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'FragWater' })).toBeVisible();
-    expect(screen.getByText('/Real Project')).toBeVisible();
-    expect(screen.getByText('4 Weeks')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'REST Countries API' })).toBeVisible();
+    expect(screen.getByText('/Web App')).toBeVisible();
+    expect(screen.getByText('Frontend Mentor')).toBeVisible();
     expect(screen.getByRole('link', { name: /Live Preview/ })).toBeVisible();
+    expect(screen.getByRole('link', { name: /Code/ })).toHaveAttribute(
+      'href',
+      'https://github.com/dimetuuna/rest-countries-api',
+    );
   });
 
   it('links back to the work section', () => {
@@ -30,7 +34,7 @@ describe('project detail', () => {
     render(<ProjectDetail project={project} locale="en" dictionary={en} nextProject={next} />);
     expect(screen.getByRole('link', { name: /Next Project/ })).toHaveAttribute(
       'href',
-      '/en/work/northwind',
+      '/en/work/multi-step-form',
     );
   });
 });

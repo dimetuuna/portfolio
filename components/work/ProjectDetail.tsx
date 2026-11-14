@@ -68,6 +68,9 @@ export function ProjectDetail({
                   {dictionary.common.livePreview}
                 </ArrowButton>
               ) : null}
+              <ArrowButton href={project.repoUrl} external variant="light">
+                {dictionary.common.code}
+              </ArrowButton>
               <ArrowButton href={`mailto:${site.email}`} variant="light">
                 {dictionary.common.contactMe}
               </ArrowButton>

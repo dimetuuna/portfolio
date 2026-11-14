@@ -1,7 +1,18 @@
 import type { Locale } from './dictionaries/types';
 
 export type ProjectCategory = 'real' | 'exploration';
-export type ToolId = 'figma' | 'framer';
+export type ToolId =
+  | 'html'
+  | 'css'
+  | 'javascript'
+  | 'typescript'
+  | 'react'
+  | 'vite'
+  | 'leaflet'
+  | 'git'
+  | 'github'
+  | 'vercel'
+  | 'netlify';
 
 export interface Project {
   slug: string;
@@ -16,91 +27,148 @@ export interface Project {
   cover: string;
   gallery: string[];
   liveUrl?: string;
+  repoUrl: string;
   accent: 'ink' | 'clay' | 'sand' | 'cocoa';
 }
 
 export const projects: Project[] = [
   {
-    slug: 'bloomcare',
-    title: 'BloomCare',
-    year: '2025',
+    slug: 'rest-countries-api',
+    title: 'REST Countries API',
+    year: '2026',
     category: 'real',
-    tags: ['Landing Page', 'Northline Studio'],
+    tags: ['React', 'TypeScript', 'REST API', 'Dark Mode'],
     summary: {
-      en: 'A calm, conversion-focused landing page for a mental health app that makes daily care feel approachable and human.',
-      es: 'Una landing calmada y enfocada en conversión para una app de salud mental que hace que el cuidado diario se sienta cercano y humano.',
+      en: 'A country explorer with search, region filters, detail pages and a persistent light/dark theme, built with React, TypeScript and the REST Countries API.',
+      es: 'Un explorador de países con búsqueda, filtros por región, páginas de detalle y tema claro/oscuro persistente, hecho con React, TypeScript y la API REST Countries.',
     },
     services: {
-      en: ['UI/UX Design', 'Web Design'],
-      es: ['Diseño UI/UX', 'Diseño Web'],
+      en: ['Front-end Development', 'API Integration'],
+      es: ['Desarrollo Front-end', 'Integración de API'],
     },
-    timeline: '4 Weeks',
-    tools: ['figma', 'framer'],
-    cover: '/images/work/bloomcare.webp',
-    gallery: ['/images/work/bloomcare-01.webp', '/images/work/bloomcare-02.webp'],
-    liveUrl: 'https://example.com/bloomcare',
-    accent: 'clay',
-  },
-  {
-    slug: 'fragwater',
-    title: 'FragWater',
-    year: '2025',
-    category: 'real',
-    tags: ['Landing Page', 'Northline Studio'],
-    summary: {
-      en: 'A modern luxury fragrance brand brought to life through a clean, elegant and high-end landing page experience.',
-      es: 'Una marca moderna de perfumes de lujo llevada a una experiencia web limpia, elegante y de alta gama.',
-    },
-    services: {
-      en: ['UI/UX Design', 'Web Design'],
-      es: ['Diseño UI/UX', 'Diseño Web'],
-    },
-    timeline: '4 Weeks',
-    tools: ['figma', 'framer'],
-    cover: '/images/work/fragwater.webp',
-    gallery: ['/images/work/fragwater-01.webp', '/images/work/fragwater-02.webp'],
-    liveUrl: 'https://example.com/fragwater',
-    accent: 'cocoa',
-  },
-  {
-    slug: 'northwind',
-    title: 'Northwind',
-    year: '2024',
-    category: 'exploration',
-    tags: ['Dashboard', 'Self-initiated'],
-    summary: {
-      en: 'An analytics dashboard concept that turns dense operational data into a calm, readable daily workspace.',
-      es: 'Un concepto de dashboard analítico que convierte datos operativos densos en un espacio de trabajo diario calmado y legible.',
-    },
-    services: {
-      en: ['Product Design', 'Design System'],
-      es: ['Diseño de Producto', 'Sistema de Diseño'],
-    },
-    timeline: '3 Weeks',
-    tools: ['figma'],
-    cover: '/images/work/northwind.webp',
-    gallery: ['/images/work/northwind-01.webp', '/images/work/northwind-02.webp'],
+    timeline: 'Frontend Mentor',
+    tools: ['react', 'typescript', 'vite', 'vercel', 'git'],
+    cover: '/images/work/rest-countries-api.webp',
+    gallery: [
+      '/images/work/rest-countries-api-01.webp',
+      '/images/work/rest-countries-api-02.webp',
+    ],
+    liveUrl: 'https://rest-countries-api-fawn-delta.vercel.app',
+    repoUrl: 'https://github.com/dimetuuna/rest-countries-api',
     accent: 'ink',
   },
   {
-    slug: 'orbit',
-    title: 'Orbit',
-    year: '2024',
-    category: 'exploration',
-    tags: ['Mobile App', 'Self-initiated'],
+    slug: 'multi-step-form',
+    title: 'Multi-step Form',
+    year: '2026',
+    category: 'real',
+    tags: ['TypeScript', 'Vite', 'Forms', 'Responsive'],
     summary: {
-      en: 'A personal finance app exploration focused on making everyday money decisions feel lighter and more legible.',
-      es: 'Una exploración de app de finanzas personales centrada en hacer que las decisiones diarias de dinero se sientan más ligeras y claras.',
+      en: 'A responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
+      es: 'Un formulario de suscripción por pasos con validación, selección de plan y resumen final, hecho con Vite y TypeScript sin framework de UI.',
     },
     services: {
-      en: ['Mobile Design', 'Prototyping'],
-      es: ['Diseño Mobile', 'Prototipado'],
+      en: ['Front-end Development', 'Accessible Forms'],
+      es: ['Desarrollo Front-end', 'Formularios Accesibles'],
     },
-    timeline: '2 Weeks',
-    tools: ['figma', 'framer'],
-    cover: '/images/work/orbit.webp',
-    gallery: ['/images/work/orbit-01.webp', '/images/work/orbit-02.webp'],
+    timeline: 'Frontend Mentor',
+    tools: ['typescript', 'vite', 'css', 'vercel', 'git'],
+    cover: '/images/work/multi-step-form.webp',
+    gallery: ['/images/work/multi-step-form-01.webp', '/images/work/multi-step-form-02.webp'],
+    liveUrl: 'https://multi-step-form-phi.vercel.app',
+    repoUrl: 'https://github.com/dimetuuna/multi-step-form',
+    accent: 'clay',
+  },
+  {
+    slug: 'weather-app',
+    title: 'Weather App',
+    year: '2026',
+    category: 'real',
+    tags: ['JavaScript', 'Vite', 'Open-Meteo', 'Accessibility'],
+    summary: {
+      en: 'A responsive weather app with autocomplete search, 7-day and hourly forecasts, unit switching, geolocation and localStorage persistence, built with vanilla JavaScript and Vite.',
+      es: 'Una app del tiempo responsive con búsqueda autocompletada, pronóstico de 7 días y por horas, cambio de unidades, geolocalización y persistencia en localStorage, hecha con JavaScript vanilla y Vite.',
+    },
+    services: {
+      en: ['Front-end Development', 'API Integration', 'Accessibility'],
+      es: ['Desarrollo Front-end', 'Integración de API', 'Accesibilidad'],
+    },
+    timeline: 'Frontend Mentor',
+    tools: ['javascript', 'vite', 'vercel', 'git'],
+    cover: '/images/work/weather-app.webp',
+    gallery: ['/images/work/weather-app-01.webp', '/images/work/weather-app-02.webp'],
+    liveUrl: 'https://weather-app-dimetuuna-gmailcoms-projects.vercel.app',
+    repoUrl: 'https://github.com/dimetuuna/weather-app',
     accent: 'sand',
+  },
+  {
+    slug: 'rock-paper-scissors-game',
+    title: 'Rock Paper Scissors',
+    year: '2026',
+    category: 'exploration',
+    tags: ['React', 'Vite', 'Game', 'LocalStorage'],
+    summary: {
+      en: 'A Rock Paper Scissors game with score persistence and a rules modal, built with React and Vite from a Frontend Mentor challenge.',
+      es: 'Un juego de piedra, papel o tijera con puntuación persistente y modal de reglas, hecho con React y Vite a partir de un reto de Frontend Mentor.',
+    },
+    services: {
+      en: ['Front-end Development', 'State Management'],
+      es: ['Desarrollo Front-end', 'Gestión de Estado'],
+    },
+    timeline: 'Frontend Mentor',
+    tools: ['react', 'javascript', 'vite', 'vercel', 'git'],
+    cover: '/images/work/rock-paper-scissors-game.webp',
+    gallery: [
+      '/images/work/rock-paper-scissors-game-01.webp',
+      '/images/work/rock-paper-scissors-game-02.webp',
+    ],
+    liveUrl: 'https://rock-paper-scissors-master-peach.vercel.app',
+    repoUrl: 'https://github.com/dimetuuna/rock-paper-scissors-game',
+    accent: 'cocoa',
+  },
+  {
+    slug: 'intro-section',
+    title: 'Intro Section',
+    year: '2024',
+    category: 'exploration',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Responsive'],
+    summary: {
+      en: 'A responsive intro section with dropdown navigation for desktop and mobile, semantic HTML, modern CSS and vanilla JavaScript for menus and focus states.',
+      es: 'Una sección introductoria responsive con navegación desplegable en escritorio y móvil, HTML semántico, CSS moderno y JavaScript vanilla para menús y estados de foco.',
+    },
+    services: {
+      en: ['Front-end Development', 'Responsive Navigation'],
+      es: ['Desarrollo Front-end', 'Navegación Responsive'],
+    },
+    timeline: 'Frontend Mentor',
+    tools: ['html', 'css', 'javascript', 'vercel', 'git'],
+    cover: '/images/work/intro-section.webp',
+    gallery: ['/images/work/intro-section-01.webp', '/images/work/intro-section-02.webp'],
+    liveUrl: 'https://intro-deploy-ten.vercel.app',
+    repoUrl: 'https://github.com/dimetuuna/intro-section-with-dropdown-navigation-main',
+    accent: 'sand',
+  },
+  {
+    slug: 'blog-preview-card',
+    title: 'Blog Preview Card',
+    year: '2024',
+    category: 'exploration',
+    tags: ['HTML', 'CSS', 'Accessible', 'Responsive'],
+    summary: {
+      en: 'A responsive blog preview card with semantic HTML, modern CSS, hover/focus states, fluid typography and accessible markup.',
+      es: 'Una tarjeta de vista previa de blog responsive con HTML semántico, CSS moderno, estados hover/focus, tipografía fluida y marcado accesible.',
+    },
+    services: {
+      en: ['Front-end Development', 'Accessible Markup'],
+      es: ['Desarrollo Front-end', 'Marcado Accesible'],
+    },
+    timeline: 'Frontend Mentor',
+    tools: ['html', 'css', 'netlify', 'git'],
+    cover: '/images/work/blog-preview-card.webp',
+    gallery: ['/images/work/blog-preview-card-01.webp', '/images/work/blog-preview-card-02.webp'],
+    liveUrl: 'https://blogpreviewcard-dimetuuna.netlify.app/',
+    repoUrl: 'https://github.com/dimetuuna/blog-preview-card-main',
+    accent: 'clay',
   },
 ];
 

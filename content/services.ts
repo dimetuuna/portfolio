@@ -9,42 +9,42 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: 'uiux',
-    title: { en: 'UIUX Design', es: 'Diseño UIUX' },
+    id: 'layout',
+    title: { en: 'Web Layout', es: 'Maquetación Web' },
     description: {
-      en: 'Clear, user-focused interfaces for dashboards, mobile apps and websites.',
-      es: 'Interfaces claras y centradas en el usuario para dashboards, apps móviles y sitios web.',
+      en: 'From design to semantic HTML, modern CSS, responsive layouts and accessible components.',
+      es: 'Del diseño a HTML semántico, CSS moderno, layouts responsive y componentes accesibles.',
     },
     images: [
-      '/images/services/uiux-01.webp',
-      '/images/services/uiux-02.webp',
-      '/images/services/uiux-03.webp',
+      '/images/services/layout-01.webp',
+      '/images/services/layout-02.webp',
+      '/images/services/layout-03.webp',
     ],
   },
   {
-    id: 'web',
-    title: { en: 'Web Design & Dev', es: 'Diseño y Desarrollo Web' },
+    id: 'apps',
+    title: { en: 'Web Apps', es: 'Apps Web' },
     description: {
-      en: 'Editorial layouts, responsive systems and production-ready front ends.',
-      es: 'Layouts editoriales, sistemas responsive y front ends listos para producción.',
+      en: 'Interfaces with React, TypeScript, forms, state and API integration.',
+      es: 'Interfaces con React, TypeScript, formularios, estado e integración de APIs.',
     },
     images: [
-      '/images/services/web-01.webp',
-      '/images/services/web-02.webp',
-      '/images/services/web-03.webp',
+      '/images/services/apps-01.webp',
+      '/images/services/apps-02.webp',
+      '/images/services/apps-03.webp',
     ],
   },
   {
-    id: 'branding',
-    title: { en: 'Branding', es: 'Branding' },
+    id: 'deploy',
+    title: { en: 'Deploy & Performance', es: 'Despliegue y Rendimiento' },
     description: {
-      en: 'Identity systems that keep a product recognizable across every touchpoint.',
-      es: 'Sistemas de identidad que mantienen un producto reconocible en cada punto de contacto.',
+      en: 'Vercel and Netlify deploys, performance checks, responsive QA and final polish.',
+      es: 'Despliegues en Vercel y Netlify, comprobaciones de rendimiento, QA responsive y pulido final.',
     },
     images: [
-      '/images/services/branding-01.webp',
-      '/images/services/branding-02.webp',
-      '/images/services/branding-03.webp',
+      '/images/services/deploy-01.webp',
+      '/images/services/deploy-02.webp',
+      '/images/services/deploy-03.webp',
     ],
   },
 ];

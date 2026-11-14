@@ -12,20 +12,22 @@ vi.mock('next/navigation', () => ({
 describe('contact', () => {
   it('renders the closing heading and mailto CTA', () => {
     render(<ContactSection locale="en" dictionary={en} />);
-    expect(screen.getByRole('heading', { level: 2, name: /Have a project in mind/i })).toBeVisible();
-    expect(screen.getByRole('link', { name: /Contact Me/ })).toHaveAttribute(
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Have a web or an app in mind/i }),
+    ).toBeVisible();
+    expect(screen.getByRole('link', { name: /Email me/ })).toHaveAttribute(
       'href',
-      'mailto:hello@alexrivera.design',
+      'mailto:dimetuuna@gmail.com',
     );
   });
 
   it('renders the footer with rights and locale switch', () => {
     render(<Footer locale="en" dictionary={en} />);
-    expect(screen.getByText(/Alex Rivera/)).toBeVisible();
+    expect(screen.getByText(/Pablo Bermejo Pérez/)).toBeVisible();
     expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es');
-    expect(screen.getByRole('link', { name: 'Dribbble' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
-      'https://dribbble.com/',
+      'https://github.com/dimetuuna',
     );
   });
 });

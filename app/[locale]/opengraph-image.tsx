@@ -22,15 +22,15 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22 }}>
           <span style={{ width: 12, height: 12, borderRadius: 99, background: '#35C759' }} />
-          Available for New Project
+          Open to new projects
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: '-0.06em', lineHeight: 0.9 }}>
-            ALEX RIVERA
+          <div style={{ fontSize: 108, fontWeight: 800, letterSpacing: '-0.06em', lineHeight: 0.9 }}>
+            {site.displayName.toUpperCase()}
           </div>
-          <div style={{ fontSize: 34, color: '#707070' }}>UI/UX Designer</div>
+          <div style={{ fontSize: 34, color: '#707070' }}>Web Front-end Developer</div>
         </div>
-        <div style={{ fontSize: 22, color: '#707070' }}>alexrivera.design</div>
+        <div style={{ fontSize: 22, color: '#707070' }}>{new URL(site.url).host}</div>
       </div>
     ),
     size,

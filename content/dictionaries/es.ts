@@ -2,9 +2,9 @@ import type { Dictionary } from './types';
 
 export const es = {
   meta: {
-    title: 'Alex Rivera — Diseñador UI/UX',
+    title: 'Pablo Bermejo — Maquetador Web',
     description:
-      'Portafolio de Alex Rivera, diseñador UI/UX que crea productos digitales claros, usables y enfocados en conversión.',
+      'Portafolio de Pablo Bermejo, maquetador web que crea interfaces web y apps rápidas y responsive.',
   },
   nav: {
     work: 'Trabajo',
@@ -16,46 +16,50 @@ export const es = {
     close: 'Cerrar',
     navLabel: 'Principal',
   },
-  status: { available: 'Disponible para nuevos proyectos' },
+  status: { available: 'Abierto a nuevos proyectos' },
   hero: {
-    role: 'Diseñador UI/UX',
-    tagline: 'Diseño productos digitales claros, usables y enfocados en conversión.',
-    cta: 'Colaboremos',
-    socialsLabel: 'Redes sociales',
+    role: 'Maquetador Web',
+    tagline:
+      'Convierto diseños en interfaces web y apps rápidas y responsive con HTML, CSS, JavaScript y React.',
+    cta: 'Trabajemos juntos',
+    socialsLabel: 'Enlaces',
   },
   work: {
     eyebrow: 'Trabajo seleccionado',
     ghost: 'Portafolio',
-    viewAll: 'Ver todo el trabajo',
-    filters: { all: 'Todo', real: 'Proyecto real', exploration: 'Exploración' },
-    types: { real: 'Proyecto real', exploration: 'Exploración' },
+    viewAll: 'Ver todo en GitHub',
+    filters: { all: 'Todo', real: 'Web App', exploration: 'Reto' },
+    types: { real: 'Web App', exploration: 'Reto' },
   },
   services: {
     eyebrow: 'Servicios',
     ghost: 'Servicios',
-    hint: 'Del primer boceto al producto final.',
+    hint: 'Del diseño a la interfaz desplegada.',
   },
   experience: {
     eyebrow: 'Experiencia',
     ghost: 'Experiencia',
-    years: '9+ años de experiencia',
-    present: 'Ahora',
+    note: 'De las instalaciones a las interfaces.',
+    work: 'Experiencia profesional',
+    education: 'Formación',
+    intro:
+      'Autonomía, atención al detalle y resolución de incidencias de mi etapa anterior, ahora aplicadas al desarrollo frontend.',
   },
   contact: {
-    eyebrow: 'Contacto',
-    heading: '¿Tienes un proyecto en mente?',
-    body: 'Juntos podemos crear algo claro e impactante. Colaboremos para dar vida a nuestras ideas de una forma que resuene con todos.',
-    cta: 'Contáctame',
+    heading: '¿Tienes una web o una app en mente?',
+    body: 'Cuéntame qué necesitas y lo convierto en una interfaz clara y responsive, lista para publicar.',
+    cta: 'Escríbeme',
     emailLabel: 'Email',
     rights: 'Todos los derechos reservados.',
   },
   common: {
     back: 'Volver',
     livePreview: 'Vista previa',
+    code: 'Código',
     contactMe: 'Contáctame',
     nextProject: 'Siguiente proyecto',
     service: 'Servicio',
-    timeline: 'Cronograma',
+    timeline: 'Contexto',
     tools: 'Herramientas',
     skipToContent: 'Saltar al contenido',
     notFoundTitle: 'Página no encontrada',

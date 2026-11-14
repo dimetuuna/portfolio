@@ -5,25 +5,31 @@ import { Hero } from './Hero';
 import { Portrait } from './Portrait';
 
 describe('hero', () => {
-  it('renders the name as the only h1 with social links', () => {
+  it('renders the name as the only h1 with links', () => {
     render(<Hero locale="en" dictionary={en} hasPortrait={false} />);
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
-    expect(screen.getByRole('heading', { level: 1, name: 'Alex Rivera' })).toBeVisible();
-    expect(screen.getByText('UI/UX Designer')).toBeVisible();
-    expect(screen.getByRole('link', { name: /Let's collaborate/ })).toHaveAttribute('href', '#contact');
-    expect(screen.getByRole('link', { name: 'Dribbble' })).toHaveAttribute('href', 'https://dribbble.com/');
-    expect(screen.getAllByRole('link')).toHaveLength(5);
+    expect(screen.getByRole('heading', { level: 1, name: 'Pablo Bermejo Pérez' })).toBeVisible();
+    expect(screen.getByText('Web Front-end Developer')).toBeVisible();
+    expect(screen.getByRole('link', { name: /Let's work together/ })).toHaveAttribute(
+      'href',
+      '#contact',
+    );
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/dimetuuna',
+    );
+    expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 
   it('shows initials when the portrait is missing', () => {
-    render(<Portrait name="Alex Rivera" src="/images/portrait.webp" hasAsset={false} />);
+    render(<Portrait name="Pablo Bermejo Pérez" src="/images/portrait.webp" hasAsset={false} />);
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
-    expect(screen.getByText('AR')).toBeVisible();
+    expect(screen.getByText('PB')).toBeVisible();
   });
 
   it('falls back if the portrait fails to load', () => {
-    render(<Portrait name="Alex Rivera" src="/images/portrait.webp" hasAsset />);
-    fireEvent.error(screen.getByRole('img', { name: 'Portrait of Alex Rivera' }));
+    render(<Portrait name="Pablo Bermejo Pérez" src="/images/portrait.webp" hasAsset />);
+    fireEvent.error(screen.getByRole('img', { name: 'Portrait of Pablo Bermejo Pérez' }));
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
   });
 });

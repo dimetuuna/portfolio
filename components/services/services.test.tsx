@@ -8,11 +8,11 @@ import { ServiceAccordion } from './ServiceAccordion';
 describe('service accordion', () => {
   it('opens the first service by default', () => {
     render(<ServiceAccordion services={services} locale="en" dictionary={en} />);
-    expect(screen.getByRole('button', { name: /UIUX Design/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Web Layout/ })).toHaveAttribute(
       'aria-expanded',
       'true',
     );
-    expect(screen.getByRole('button', { name: /Branding/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Deploy & Performance/ })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
@@ -20,12 +20,12 @@ describe('service accordion', () => {
 
   it('keeps only one service open', async () => {
     render(<ServiceAccordion services={services} locale="en" dictionary={en} />);
-    await userEvent.click(screen.getByRole('button', { name: /Branding/ }));
-    expect(screen.getByRole('button', { name: /Branding/ })).toHaveAttribute(
+    await userEvent.click(screen.getByRole('button', { name: /Deploy & Performance/ }));
+    expect(screen.getByRole('button', { name: /Deploy & Performance/ })).toHaveAttribute(
       'aria-expanded',
       'true',
     );
-    expect(screen.getByRole('button', { name: /UIUX Design/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Web Layout/ })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
@@ -33,10 +33,10 @@ describe('service accordion', () => {
 
   it('supports keyboard activation', async () => {
     render(<ServiceAccordion services={services} locale="en" dictionary={en} />);
-    const web = screen.getByRole('button', { name: /Web Design/ });
-    web.focus();
+    const app = screen.getByRole('button', { name: /Web Apps/ });
+    app.focus();
     await userEvent.keyboard('{Enter}');
-    expect(web).toHaveAttribute('aria-expanded', 'true');
+    expect(app).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('renders three decorative images for each service', () => {

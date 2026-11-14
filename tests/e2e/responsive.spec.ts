@@ -50,18 +50,18 @@ test('mobile menu is viewport-fixed, dismisses and is reachable', async ({ page 
   await page.keyboard.press('Escape');
 
   await root.evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  await expect(page.getByRole('link', { name: /Contact Me/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Email me/ })).toBeVisible();
 });
 
 test('locale switch preserves the project route in both directions', async ({ page }) => {
-  await page.goto('/en/work/fragwater');
+  await page.goto('/en/work/rest-countries-api');
   await page.getByRole('link', { name: 'ES', exact: true }).click();
-  await expect(page).toHaveURL('/es/work/fragwater');
+  await expect(page).toHaveURL('/es/work/rest-countries-api');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('heading', { level: 1, name: 'FragWater' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'REST Countries API' })).toBeVisible();
 
   await page.getByRole('link', { name: 'EN', exact: true }).click();
-  await expect(page).toHaveURL('/en/work/fragwater');
+  await expect(page).toHaveURL('/en/work/rest-countries-api');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1, name: 'FragWater' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'REST Countries API' })).toBeVisible();
 });

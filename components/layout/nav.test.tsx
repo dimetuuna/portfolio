@@ -9,7 +9,7 @@ import { NavLinks } from './NavLinks';
 
 const { push, pathname } = vi.hoisted(() => ({
   push: vi.fn(),
-  pathname: { value: '/en/work/fragwater' },
+  pathname: { value: '/en/work/rest-countries-api' },
 }));
 
 vi.mock('next/navigation', () => ({
@@ -30,21 +30,33 @@ describe('navigation', () => {
     expect(screen.getByRole('link', { name: /Service/ })).toHaveAttribute('href', '#service');
     expect(screen.getByRole('link', { name: /Experience/ })).toHaveAttribute('href', '#experience');
     expect(screen.getByRole('link', { name: /Contact/ })).toHaveAttribute('href', '#contact');
-    expect(screen.getByRole('link', { name: /Work/ })).toHaveTextContent('04');
+    expect(screen.getByRole('link', { name: /Work/ })).toHaveTextContent('06');
   });
 
   it('points the locale switch at the counterpart route', () => {
-    pathname.value = '/en/work/fragwater';
+    pathname.value = '/en/work/rest-countries-api';
     render(<LocaleSwitch locale="en" dictionary={en} />);
-    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es/work/fragwater');
-    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en/work/fragwater');
+    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute(
+      'href',
+      '/es/work/rest-countries-api',
+    );
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute(
+      'href',
+      '/en/work/rest-countries-api',
+    );
   });
 
   it('switches ES back to EN', () => {
-    pathname.value = '/es/work/fragwater';
+    pathname.value = '/es/work/rest-countries-api';
     render(<LocaleSwitch locale="es" dictionary={en} />);
-    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en/work/fragwater');
-    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es/work/fragwater');
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute(
+      'href',
+      '/en/work/rest-countries-api',
+    );
+    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute(
+      'href',
+      '/es/work/rest-countries-api',
+    );
   });
 
   it('opens and closes the mobile menu with Escape', async () => {

@@ -22,7 +22,7 @@ export function ProjectCard({
       aria-label={project.title}
       className="group block overflow-hidden rounded-lg border border-line bg-paper transition-colors duration-300 hover:border-ink/30"
     >
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-panel">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-panel">
         <AdaptiveImage
           src={project.cover}
           alt={project.title}

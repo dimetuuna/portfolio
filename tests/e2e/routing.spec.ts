@@ -4,13 +4,13 @@ test('redirects root to /en and sets lang', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1, name: 'Alex Rivera' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Pablo Bermejo Pérez' })).toBeVisible();
 });
 
 test('serves /es with Spanish lang', async ({ page }) => {
   await page.goto('/es');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('heading', { level: 1, name: 'Alex Rivera' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Pablo Bermejo Pérez' })).toBeVisible();
 });
 
 test('uses the inner scroll container, not the window', async ({ page }) => {

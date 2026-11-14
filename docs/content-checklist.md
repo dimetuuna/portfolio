@@ -1,68 +1,75 @@
 # Checklist de contenido y assets
 
-Marca cada punto antes de publicar. Mientras estén pendientes, el sitio usa placeholders.
+Estado actual: contenido real de Pablo Bermejo, proyectos de GitHub y covers capturados de las demos. Solo queda el dominio final de Vercel.
 
 ## Identidad
 
-- [ ] Nombre real en `content/site.ts` (`firstName`, `lastName`, `fullName`).
-- [ ] Email real (`email`) y enlace `mailto:` funcionando.
-- [ ] Ubicación y años de experiencia.
-- [ ] Rol, tagline y bio en `content/dictionaries/en.ts` y `es.ts`.
-- [ ] URLs reales de Dribbble, Instagram, LinkedIn y Behance.
-- [ ] Sin nombres de estudio/equipo tomados de la referencia (Mikan, Kumpin u otros).
-- [ ] Dominio real en `site.url` y en `README.md`.
-- [ ] Meta título y descripción en ambos idiomas.
+- [x] Nombre real en `content/site.ts` (`Pablo Bermejo Pérez` / `displayName` Pablo Bermejo).
+- [x] Email real (`dimetuuna@gmail.com`) y enlace `mailto:` funcionando.
+- [x] Ubicación (`A Coruña, Galicia`).
+- [x] Rol, tagline y copy en `content/dictionaries/en.ts` y `es.ts`.
+- [x] GitHub (`github.com/dimetuuna`) y email como enlaces.
+- [x] Sin nombres de estudio/equipo tomados de la referencia.
+- [ ] Dominio real en `site.url` y en `README.md` (ahora `portfolio-dimetuuna.vercel.app` como provisional).
+- [x] Meta título y descripción en ambos idiomas.
 
 ## Retrato
 
-- [ ] `public/images/portrait.webp`: PNG/WebP con fondo transparente, mínimo 1200×1600, cabeza y hombros, monocromo.
+- [x] `public/images/portrait.webp`: recorte transparente a partir del asset proporcionado.
 - [ ] Revisar bordes del recorte (pelo, hombros) sobre el fondo claro.
-- [ ] Si no hay retrato, el monograma de respaldo sigue siendo aceptable.
+- [x] Fallback de monograma si falta el retrato.
 
-## Proyectos (4)
+## Proyectos (6)
 
-Para cada proyecto:
-
-- [ ] Título, año, categoría (`real` / `exploration`) y tags.
-- [ ] `summary` en EN y ES.
-- [ ] `services` en EN y ES.
-- [ ] Timeline y herramientas (`figma`, `framer`).
-- [ ] `liveUrl` si existe.
-- [ ] Cover 1600×1000 en `public/images/work/{slug}.webp`.
-- [ ] Galería `{slug}-01.webp` y `{slug}-02.webp` (opcional).
-- [ ] Revisar que el detalle `/en/work/{slug}` y `/es/work/{slug}` se ve bien.
-- [ ] Sustituir también los nombres de proyecto/slug heredados de la referencia si se publican como casos propios.
+- [x] REST Countries API.
+- [x] Multi-step Form.
+- [x] Weather App.
+- [x] Rock Paper Scissors.
+- [x] Intro Section.
+- [x] Blog Preview Card.
+- [x] `summary` y `services` en EN y ES.
+- [x] Contexto (`Frontend Mentor`) y herramientas.
+- [x] `liveUrl` (Vercel/Netlify) y `repoUrl` (GitHub) en cada proyecto.
+- [x] Covers 1600×1000 y galerías de las demos.
+- [x] Detalles `/en/work/{slug}` y `/es/work/{slug}` revisados.
+- [ ] Revisar las capturas si alguna demo cambia de diseño.
 
 ## Servicios (3)
 
-- [ ] Título y descripción en EN y ES.
-- [ ] Tres imágenes verticales por servicio en `public/images/services/{id}-01.webp`, `-02.webp` y `-03.webp`.
+- [x] Maquetación Web.
+- [x] Apps Web.
+- [x] Despliegue y Rendimiento.
+- [x] Descripciones EN/ES e imágenes.
 - [ ] Revisar el acordeón abierto y cerrado en desktop y móvil.
 
-## Experiencia (4)
+## Experiencia y formación
 
-- [ ] Empresa.
-- [ ] Rol en EN y ES.
-- [ ] Fecha de inicio y fin (`null` si es el puesto actual).
-- [ ] Orden cronológico correcto.
+- [x] Bermejo Representaciones (2018–2025 y 2011–2012).
+- [x] Prácticas en Instaladora Coruñesa de Gas / Elinte (2006–2009).
+- [x] IES Cruceiro Baleares (2007–2009).
+- [x] IES de Sabón (2004–2006).
+- [x] SeisCocos, Desarrollo Web (2015).
+- [x] BIG school, Desarrollo con IA (2026, 6 h).
+- [x] Roles EN/ES y orden cronológico.
 
 ## Contacto y footer
 
-- [ ] Copy de cierre en EN y ES.
-- [ ] CTA `mailto:` con el email real.
-- [ ] Copyright y enlace “Back to top”.
-- [ ] Redes del footer.
+- [x] Copy de cierre EN/ES.
+- [x] CTA `mailto:dimetuuna@gmail.com`.
+- [x] Copyright y enlace “Back to top”.
+- [x] GitHub y email en el footer.
 
 ## QA final
 
-- [ ] `npm run lint`
-- [ ] `npm run typecheck`
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] `npm run test:e2e`
-- [ ] Revisión visual a 320, 390, 768, 1024, 1440 y 1920 px.
-- [ ] Reduced motion: todo el contenido visible.
-- [ ] JavaScript desactivado: hero y trabajo visibles.
-- [ ] Lighthouse mobile ≥ 90 Performance, 100 A11y, ≥ 95 Best Practices, 100 SEO.
-- [ ] OG image y favicon revisados.
+- [x] `npm run lint`
+- [x] `npm run typecheck`
+- [x] `npm test`
+- [x] `npm run build`
+- [x] `npm run test:e2e`
+- [x] Revisión visual a 320, 390, 768, 1024, 1440 y 1920 px.
+- [x] Reduced motion: todo el contenido visible.
+- [x] JavaScript desactivado: hero y trabajo visibles.
+- [x] Lighthouse mobile: Performance ≥ 90, A11y 100, Best Practices 100, SEO 100.
+- [ ] OG image y favicon revisados tras cambiar el nombre.
 - [ ] Deploy en Vercel y dominio conectado.
+- [ ] Actualizar `site.url` con la URL definitiva y volver a medir Lighthouse.
