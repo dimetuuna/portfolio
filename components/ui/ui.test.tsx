@@ -1,0 +1,56 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { AdaptiveImage } from './AdaptiveImage';
+import { ArrowButton } from './ArrowButton';
+import { ArtworkPlaceholder } from './ArtworkPlaceholder';
+import { GhostWord } from './GhostWord';
+import { SectionHeading } from './SectionHeading';
+import { StatusPill } from './StatusPill';
+
+describe('UI primitives', () => {
+  it('renders the availability pill', () => {
+    render(<StatusPill label="Available for New Project" />);
+    expect(screen.getByText('Available for New Project')).toBeVisible();
+    expect(screen.getByTestId('status-dot')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('renders a link or a button', async () => {
+    const onClick = vi.fn();
+    const { rerender } = render(<ArrowButton href="#contact">Contact</ArrowButton>);
+    expect(screen.getByRole('link', { name: /Contact/ })).toHaveAttribute('href', '#contact');
+
+    rerender(<ArrowButton onClick={onClick}>Contact</ArrowButton>);
+    await userEvent.click(screen.getByRole('button', { name: /Contact/ }));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('marks ghost words as decorative', () => {
+    render(<GhostWord>Portfolio</GhostWord>);
+    expect(screen.getByText('Portfolio')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('renders a section heading with an h2', () => {
+    render(<SectionHeading eyebrow="Selected Work" ghost="Portfolio" />);
+    expect(screen.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
+  });
+
+  it('derives initials for artwork placeholders', () => {
+    render(<ArtworkPlaceholder label="Northwind Analytics" accent="clay" />);
+    expect(screen.getByText('NA')).toBeVisible();
+  });
+
+  it('falls back when an image fails', () => {
+    render(
+      <AdaptiveImage
+        src="/missing.webp"
+        alt="Cover"
+        width={800}
+        height={500}
+        fallback={<span>Fallback cover</span>}
+      />,
+    );
+    fireEvent.error(screen.getByRole('img', { name: 'Cover' }));
+    expect(screen.getByText('Fallback cover')).toBeVisible();
+  });
+});

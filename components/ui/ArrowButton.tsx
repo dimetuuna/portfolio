@@ -1,0 +1,56 @@
+import { ArrowUpRight } from '@phosphor-icons/react';
+import { cn } from '@/lib/cn';
+
+type Variant = 'dark' | 'light' | 'outline';
+
+interface ArrowButtonProps {
+  children: React.ReactNode;
+  href?: string;
+  onClick?: () => void;
+  variant?: Variant;
+  external?: boolean;
+  className?: string;
+}
+
+const variants: Record<Variant, string> = {
+  dark: 'bg-ink text-paper hover:bg-ink/85',
+  light: 'border border-line bg-paper text-ink hover:border-ink/30',
+  outline: 'border border-ink/20 text-ink hover:border-ink',
+};
+
+export function ArrowButton({
+  children,
+  href,
+  onClick,
+  variant = 'dark',
+  external,
+  className,
+}: ArrowButtonProps) {
+  const classes = cn(
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300',
+    variants[variant],
+    className,
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        onClick={onClick}
+        className={classes}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noreferrer' : undefined}
+      >
+        <span>{children}</span>
+        <ArrowUpRight aria-hidden="true" size={16} weight="bold" />
+      </a>
+    );
+  }
+
+  return (
+    <button type="button" onClick={onClick} className={classes}>
+      <span>{children}</span>
+      <ArrowUpRight aria-hidden="true" size={16} weight="bold" />
+    </button>
+  );
+}
