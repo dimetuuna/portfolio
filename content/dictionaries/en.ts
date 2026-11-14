@@ -2,7 +2,7 @@ import type { Dictionary } from './types';
 
 export const en = {
   meta: {
-    title: 'Pablo Bermejo — Web Front-end Developer',
+    title: 'Pablo Bermejo — Front-end Developer',
     description:
       'Portfolio of Pablo Bermejo, a front-end developer building fast, responsive web and app interfaces.',
   },
@@ -18,9 +18,8 @@ export const en = {
   },
   status: { available: 'Open to new projects' },
   hero: {
-    role: 'Web Front-end Developer',
-    tagline:
-      'I turn designs into fast, responsive web and app interfaces with HTML, CSS, JavaScript and React.',
+    role: 'Front-end Developer',
+    tagline: 'I build fast, responsive web and app interfaces from design.',
     cta: "Let's work together",
     socialsLabel: 'Links',
   },

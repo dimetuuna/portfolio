@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 108, fontWeight: 800, letterSpacing: '-0.06em', lineHeight: 0.9 }}>
             {site.displayName.toUpperCase()}
           </div>
-          <div style={{ fontSize: 34, color: '#707070' }}>Web Front-end Developer</div>
+          <div style={{ fontSize: 34, color: '#707070' }}>Front-end Developer</div>
         </div>
         <div style={{ fontSize: 22, color: '#707070' }}>{new URL(site.url).host}</div>
       </div>

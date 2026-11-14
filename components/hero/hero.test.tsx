@@ -9,7 +9,7 @@ describe('hero', () => {
     render(<Hero locale="en" dictionary={en} hasPortrait={false} />);
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
     expect(screen.getByRole('heading', { level: 1, name: 'Pablo Bermejo Pérez' })).toBeVisible();
-    expect(screen.getByText('Web Front-end Developer')).toBeVisible();
+    expect(screen.getByText('Front-end Developer')).toBeVisible();
     expect(screen.getByRole('link', { name: /Let's work together/ })).toHaveAttribute(
       'href',
       '#contact',

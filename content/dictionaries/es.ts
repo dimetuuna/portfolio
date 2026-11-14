@@ -19,8 +19,7 @@ export const es = {
   status: { available: 'Abierto a nuevos proyectos' },
   hero: {
     role: 'Maquetador Web',
-    tagline:
-      'Convierto diseños en interfaces web y apps rápidas y responsive con HTML, CSS, JavaScript y React.',
+    tagline: 'Maqueto webs y apps rápidas y responsive a partir del diseño.',
     cta: 'Trabajemos juntos',
     socialsLabel: 'Enlaces',
   },
