@@ -7,6 +7,7 @@ import { Nav } from '@/components/layout/Nav';
 import { Hero } from '@/components/hero/Hero';
 import { WorkSection } from '@/components/work/WorkSection';
 import { ServicesSection } from '@/components/services/ServicesSection';
+import { ExperienceSection } from '@/components/experience/ExperienceSection';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -21,6 +22,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Hero locale={raw} dictionary={dictionary} hasPortrait={hasPortrait} />
         <WorkSection locale={raw} dictionary={dictionary} />
         <ServicesSection locale={raw} dictionary={dictionary} />
+        <ExperienceSection locale={raw} dictionary={dictionary} />
       </main>
     </>
   );
