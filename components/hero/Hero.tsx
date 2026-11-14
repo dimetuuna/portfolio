@@ -1,11 +1,13 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { site } from '@/content/site';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import { EASE_OUT } from '@/lib/motion';
+import { Magnetic } from '@/components/motion/Magnetic';
 import { Portrait } from './Portrait';
 
 function HeroName() {
@@ -78,9 +80,11 @@ export function Hero({
         <div className="max-w-[340px]">
           <p className="text-2xl font-semibold text-ink">{dictionary.hero.role}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{dictionary.hero.tagline}</p>
-          <ArrowButton href="#contact" variant="dark" className="mt-6">
-            {dictionary.hero.cta}
-          </ArrowButton>
+          <Magnetic className="mt-6">
+            <ArrowButton href="#contact" variant="dark">
+              {dictionary.hero.cta}
+            </ArrowButton>
+          </Magnetic>
         </div>
 
         <div

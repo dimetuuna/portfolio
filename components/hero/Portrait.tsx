@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { EASE_OUT } from '@/lib/motion';
 import { cn } from '@/lib/cn';
 

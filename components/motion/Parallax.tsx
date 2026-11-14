@@ -1,8 +1,9 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { useOptionalScrollRoot } from '@/components/layout/ScrollRoot';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/cn';
 
 export function Parallax({

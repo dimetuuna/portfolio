@@ -12,6 +12,11 @@ import { NavLinks } from './NavLinks';
 export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const scrollRef = useScrollRoot();
   const [scrolled, setScrolled] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
     const element = scrollRef.current;
@@ -26,6 +31,7 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
     <nav
       aria-label={dictionary.nav.navLabel}
       data-scrolled={scrolled}
+      data-hydrated={hydrated}
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         scrolled ? 'border-b border-line bg-paper/80 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
       }`}

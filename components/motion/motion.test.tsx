@@ -5,10 +5,9 @@ import { SplitText } from './SplitText';
 
 const { reduced } = vi.hoisted(() => ({ reduced: { value: false } }));
 
-vi.mock('motion/react', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('motion/react')>();
-  return { ...actual, useReducedMotion: () => reduced.value };
-});
+vi.mock('@/lib/useReducedMotion', () => ({
+  useReducedMotion: () => reduced.value,
+}));
 
 describe('motion primitives', () => {
   beforeEach(() => {

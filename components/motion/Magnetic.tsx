@@ -1,8 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { cn } from '@/lib/cn';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 
 export function Magnetic({
   children,

@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useScrollRoot } from '@/components/layout/ScrollRoot';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { EASE_OUT } from '@/lib/motion';
 
 export function PageTransition({ children }: { children: React.ReactNode }) {

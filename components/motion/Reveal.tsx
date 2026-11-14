@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { DURATION, EASE_OUT, VIEWPORT_ONCE } from '@/lib/motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/cn';
 
 export function Reveal({

@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { EASE_OUT, VIEWPORT_ONCE } from '@/lib/motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/cn';
 
 type SplitTag = 'span' | 'h1' | 'h2' | 'h3';
