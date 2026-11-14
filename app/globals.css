@@ -186,15 +186,15 @@ button:focus-visible,
 
 @keyframes portrait-reveal {
   from {
-    transform: scale(1.035);
+    opacity: 0;
   }
   to {
-    transform: scale(1);
+    opacity: 1;
   }
 }
 
 .portrait-reveal {
-  animation: portrait-reveal 0.7s var(--ease-out) 0.02s both;
+  animation: portrait-reveal 0.6s var(--ease-out) 0.02s both;
 }
 
 @keyframes page-in {
