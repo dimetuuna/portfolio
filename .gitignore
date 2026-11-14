@@ -9,3 +9,4 @@ lighthouse*.json
 .env*
 .DS_Store
 .superpowers
+*.tsbuildinfo
