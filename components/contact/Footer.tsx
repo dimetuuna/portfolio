@@ -40,9 +40,29 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
           <LocaleSwitch locale={locale} dictionary={dictionary} />
           <Link
             href="#main"
-            className="inline-flex min-h-11 items-center text-xs text-muted underline-offset-4 hover:underline"
+            aria-label={dictionary.common.backToTop}
+            className="group relative inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 text-xs text-muted transition-colors hover:bg-panel hover:text-ink"
           >
-            {dictionary.common.backToTop}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+            <span className="hidden lg:inline">{dictionary.common.backToTop}</span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 lg:hidden"
+            >
+              {dictionary.common.backOnTop}
+            </span>
           </Link>
         </div>
       </div>

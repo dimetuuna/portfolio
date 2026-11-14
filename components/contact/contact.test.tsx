@@ -29,5 +29,7 @@ describe('contact', () => {
       'href',
       'https://github.com/dimetuuna',
     );
+    expect(screen.getByRole('link', { name: /Back to top/ })).toHaveAttribute('href', '#main');
+    expect(screen.getByText('Back on top')).toBeInTheDocument();
   });
 });

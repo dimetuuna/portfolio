@@ -6,9 +6,9 @@ import { services } from '@/content/services';
 import { ServiceAccordion } from './ServiceAccordion';
 
 describe('service accordion', () => {
-  it('opens the first service by default', () => {
+  it('opens the first visible service by default', () => {
     render(<ServiceAccordion services={services} locale="en" dictionary={en} />);
-    expect(screen.getByRole('button', { name: /Web Layout/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Web Apps/ })).toHaveAttribute(
       'aria-expanded',
       'true',
     );
@@ -25,7 +25,7 @@ describe('service accordion', () => {
       'aria-expanded',
       'true',
     );
-    expect(screen.getByRole('button', { name: /Web Layout/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Web Apps/ })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
@@ -33,16 +33,16 @@ describe('service accordion', () => {
 
   it('supports keyboard activation', async () => {
     render(<ServiceAccordion services={services} locale="en" dictionary={en} />);
-    const app = screen.getByRole('button', { name: /Web Apps/ });
-    app.focus();
+    const deploy = screen.getByRole('button', { name: /Deploy & Performance/ });
+    deploy.focus();
     await userEvent.keyboard('{Enter}');
-    expect(app).toHaveAttribute('aria-expanded', 'true');
+    expect(deploy).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('renders three decorative images for each service', () => {
     const { container } = render(
       <ServiceAccordion services={services} locale="en" dictionary={en} />,
     );
-    expect(container.querySelectorAll('img')).toHaveLength(9);
+    expect(container.querySelectorAll('img')).toHaveLength(6);
   });
 });

@@ -120,7 +120,7 @@ body {
 }
 
 body {
-  background: #d9d8d5;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-inter-tight), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;

@@ -50,7 +50,7 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[920px] flex-col overflow-hidden px-5 pb-8 pt-12 sm:px-8 lg:min-h-[calc(100dvh-190px)] lg:px-12"
+      className="relative flex min-h-[920px] flex-col overflow-hidden px-5 pb-8 pt-12 sm:px-8 lg:min-h-[calc(100dvh-80px)] lg:px-12"
     >
       <HeroName />
 

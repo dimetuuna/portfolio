@@ -9,19 +9,6 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: 'layout',
-    title: { en: 'Web Layout', es: 'Maquetación Web' },
-    description: {
-      en: 'From design to semantic HTML, modern CSS, responsive layouts and accessible components.',
-      es: 'Del diseño a HTML semántico, CSS moderno, layouts responsive y componentes accesibles.',
-    },
-    images: [
-      '/images/services/layout-01.webp',
-      '/images/services/layout-02.webp',
-      '/images/services/layout-03.webp',
-    ],
-  },
-  {
     id: 'apps',
     title: { en: 'Web Apps', es: 'Apps Web' },
     description: {

@@ -58,8 +58,8 @@ describe('content model', () => {
     }
   });
 
-  it('has three services', () => {
-    expect(services.map((service) => service.id)).toEqual(['layout', 'apps', 'deploy']);
+  it('has the two visible services', () => {
+    expect(services.map((service) => service.id)).toEqual(['apps', 'deploy']);
     for (const service of services) {
       expect(service.images).toHaveLength(3);
     }

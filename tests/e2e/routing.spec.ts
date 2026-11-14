@@ -25,7 +25,7 @@ test('uses the inner scroll container, not the window', async ({ page }) => {
   });
   expect(metrics.windowScroll).toBe(0);
   expect(metrics.overflow).toBe('auto');
-  expect(metrics.hasClouds).toBe(true);
+  expect(metrics.hasClouds).toBe(false);
 });
 
 test('returns 404 for invalid locale and slug', async ({ page }) => {

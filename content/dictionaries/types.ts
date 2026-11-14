@@ -53,5 +53,6 @@ export interface Dictionary {
     notFoundCta: string;
     localeLabel: string;
     backToTop: string;
+    backOnTop: string;
   };
 }

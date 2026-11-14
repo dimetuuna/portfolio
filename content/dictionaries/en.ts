@@ -65,5 +65,6 @@ export const en = {
     notFoundCta: 'Back to home',
     localeLabel: 'Language',
     backToTop: 'Back to top',
+    backOnTop: 'Back on top',
   },
 } satisfies Dictionary;
