@@ -28,7 +28,7 @@ test('skip link and keyboard navigation work', async ({ page }) => {
 
 test('dark CTA has a visible ink focus ring', async ({ page }) => {
   await page.goto('/en');
-  const cta = page.getByRole('link', { name: /Let's Talk/ }).first();
+  const cta = page.getByRole('link', { name: /Let's work together/ }).first();
   await cta.focus();
   await expect(cta).toHaveCSS('outline-color', 'rgb(10, 9, 9)');
 });

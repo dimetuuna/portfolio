@@ -14,11 +14,7 @@ describe('hero', () => {
       'href',
       '#contact',
     );
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/dimetuuna',
-    );
-    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
   });
 
   it('shows initials when the portrait is missing', () => {

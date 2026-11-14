@@ -3,7 +3,6 @@
 import { site } from '@/content/site';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
-import { SocialIcon } from '@/components/ui/SocialIcon';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { Portrait } from './Portrait';
 
@@ -57,7 +56,7 @@ export function Hero({
         <Portrait name={site.fullName} src="/images/portrait.webp" hasAsset={hasPortrait} />
       </div>
 
-      <div className="relative z-40 mt-auto flex flex-col gap-10 pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-24">
+      <div className="relative z-40 mt-auto flex flex-col gap-10 pt-8 lg:pb-24">
         <div className="max-w-[340px]">
           <p className="text-2xl font-semibold text-ink">{dictionary.hero.role}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{dictionary.hero.tagline}</p>
@@ -66,25 +65,6 @@ export function Hero({
               {dictionary.hero.cta}
             </ArrowButton>
           </Magnetic>
-        </div>
-
-        <div
-          role="group"
-          aria-label={dictionary.hero.socialsLabel}
-          className="grid max-w-[430px] grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:flex-col lg:items-end"
-        >
-          {site.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink shadow-[0_6px_18px_-14px_rgba(0,0,0,0.4)] transition-colors hover:border-ink/30"
-            >
-              <SocialIcon name={social.icon} size={16} />
-              <span>{social.label}</span>
-            </a>
-          ))}
         </div>
       </div>
     </section>

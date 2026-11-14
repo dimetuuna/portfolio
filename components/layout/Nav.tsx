@@ -3,7 +3,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { site } from '@/content/site';
-import { ArrowButton } from '@/components/ui/ArrowButton';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { useScrollRoot } from './ScrollRoot';
 import { LocaleSwitch } from './LocaleSwitch';
@@ -53,9 +52,6 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
           <div className="hidden md:block">
             <LocaleSwitch locale={locale} dictionary={dictionary} />
           </div>
-          <ArrowButton href="#contact" variant="dark" className="hidden sm:inline-flex">
-            {dictionary.nav.talk}
-          </ArrowButton>
           <MobileMenu locale={locale} dictionary={dictionary} />
         </div>
       </div>

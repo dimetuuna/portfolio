@@ -19,9 +19,8 @@ export const es = {
   status: { available: 'Abierto a nuevos proyectos' },
   hero: {
     role: 'Maquetador Web',
-    tagline: 'Maqueto webs y apps rápidas y responsive a partir del diseño.',
+    tagline: 'Interfaces rápidas y responsive desde el diseño.',
     cta: 'Trabajemos juntos',
-    socialsLabel: 'Enlaces',
   },
   work: {
     eyebrow: 'Trabajo seleccionado',

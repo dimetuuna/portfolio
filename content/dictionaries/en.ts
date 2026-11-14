@@ -19,9 +19,8 @@ export const en = {
   status: { available: 'Open to new projects' },
   hero: {
     role: 'Front-end Developer',
-    tagline: 'I build fast, responsive web and app interfaces from design.',
+    tagline: 'Fast, responsive interfaces from design.',
     cta: "Let's work together",
-    socialsLabel: 'Links',
   },
   work: {
     eyebrow: 'Selected Work',

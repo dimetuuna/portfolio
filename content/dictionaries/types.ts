@@ -14,7 +14,7 @@ export interface Dictionary {
     navLabel: string;
   };
   status: { available: string };
-  hero: { role: string; tagline: string; cta: string; socialsLabel: string };
+  hero: { role: string; tagline: string; cta: string };
   work: {
     eyebrow: string;
     ghost: string;
