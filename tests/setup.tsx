@@ -8,6 +8,18 @@ globalThis.ResizeObserver = class {
   disconnect() {}
 } as typeof ResizeObserver;
 
+globalThis.IntersectionObserver = class {
+  root = null;
+  rootMargin = '';
+  thresholds = [];
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+} as unknown as typeof IntersectionObserver;
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({
