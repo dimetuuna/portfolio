@@ -161,25 +161,6 @@ button:focus-visible,
   box-shadow: 0 0 0 5px var(--color-ink);
 }
 
-.text-outline {
-  color: var(--color-ink);
-}
-
-@supports (-webkit-text-stroke: 1px black) {
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 3px var(--color-ink);
-    paint-order: stroke fill;
-  }
-}
-
-@media (forced-colors: active) {
-  .text-outline {
-    color: CanvasText;
-    -webkit-text-stroke: 0;
-  }
-}
-
 @keyframes hero-name {
   from {
     transform: translateY(110%);

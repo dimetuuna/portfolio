@@ -38,6 +38,10 @@ test('unknown and invalid routes return a titled 404', async ({ page }) => {
 
 test('detail page starts at the top of the internal scroller', async ({ page }) => {
   await page.goto('/en');
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toHaveAttribute(
+    'data-hydrated',
+    'true',
+  );
   await page.locator('[data-testid="scroll-root"]').evaluate((el) => el.scrollTo(0, 600));
   await page.getByRole('link', { name: /REST Countries API/ }).first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'REST Countries API' })).toBeVisible();

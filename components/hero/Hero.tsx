@@ -12,7 +12,7 @@ function HeroName() {
   return (
     <h1
       aria-label={site.fullName}
-      className="relative z-30 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-[0.85] tracking-[-0.02em]"
+      className="relative z-30 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-[0.85] tracking-[-0.015em]"
     >
       {parts.map((part, index) => (
         <span
@@ -22,9 +22,7 @@ function HeroName() {
         >
           <span
             data-reveal
-            className={`hero-word inline-block ${
-              index === 0 ? 'text-outline' : 'text-ink hero-word-2'
-            }`}
+            className={`hero-word inline-block text-ink ${index === 1 ? 'hero-word-2' : ''}`}
           >
             {part}
           </span>
