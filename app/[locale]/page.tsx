@@ -1,7 +1,17 @@
-export default function Page() {
+import { notFound } from 'next/navigation';
+import { getDictionary } from '@/content/dictionaries';
+import { site } from '@/content/site';
+import { isLocale } from '@/lib/i18n';
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const dictionary = getDictionary(raw);
+
   return (
-    <main>
-      <h1>Portfolio</h1>
+    <main id="main" tabIndex={-1}>
+      <h1>{site.fullName}</h1>
+      <p>{dictionary.hero.role}</p>
     </main>
   );
 }
