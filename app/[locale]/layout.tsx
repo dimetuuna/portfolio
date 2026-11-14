@@ -1,13 +1,11 @@
-import { Inter, Inter_Tight } from 'next/font/google';
+import { Inter_Tight } from 'next/font/google';
 import { getDictionary } from '@/content/dictionaries';
 import { site } from '@/content/site';
 import { isLocale, locales } from '@/lib/i18n';
-import { MotionProvider } from '@/components/motion/MotionProvider';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const interTight = Inter_Tight({
   subsets: ['latin'],
   variable: '--font-inter-tight',
@@ -49,14 +47,12 @@ export default async function LocaleLayout({
   const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale} className={`${inter.variable} ${interTight.variable}`}>
+    <html lang={locale} className={interTight.variable}>
       <body>
         <a className="skip-link" href="#main">
           {dictionary.common.skipToContent}
         </a>
-        <MotionProvider>
-          <SiteShell>{children}</SiteShell>
-        </MotionProvider>
+        <SiteShell>{children}</SiteShell>
         <JsonLd locale={locale} />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>

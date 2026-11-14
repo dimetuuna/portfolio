@@ -7,7 +7,7 @@ type AdaptiveImageProps = ImageProps & {
   fallback: React.ReactNode;
 };
 
-export function AdaptiveImage({ fallback, onError, ...props }: AdaptiveImageProps) {
+export function AdaptiveImage({ fallback, onError, alt, ...props }: AdaptiveImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) return <>{fallback}</>;
@@ -15,6 +15,7 @@ export function AdaptiveImage({ fallback, onError, ...props }: AdaptiveImageProp
   return (
     <Image
       {...props}
+      alt={alt}
       onError={(event) => {
         onError?.(event);
         setFailed(true);

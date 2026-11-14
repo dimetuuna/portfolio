@@ -21,6 +21,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
   useEffect(() => {
     if (!open) return;
     const root = scrollRef.current;
+    const trigger = triggerRef.current;
     const previousOverflow = root?.style.overflow ?? '';
     if (root) root.style.overflow = 'hidden';
 
@@ -52,7 +53,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       if (root) root.style.overflow = previousOverflow;
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [open, scrollRef]);
 

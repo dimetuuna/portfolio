@@ -1,13 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import { motion } from 'motion/react';
 import { useScrollRoot } from '@/components/layout/ScrollRoot';
-import { useReducedMotion } from '@/lib/useReducedMotion';
-import { EASE_OUT } from '@/lib/motion';
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  const reduced = useReducedMotion();
   const scrollRef = useScrollRoot();
 
   useEffect(() => {
@@ -19,23 +15,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     }
   }, [scrollRef]);
 
-  if (reduced) {
-    return (
-      <div data-reveal data-motion="static">
-        {children}
-      </div>
-    );
-  }
-
   return (
-    <motion.div
-      data-reveal
-      data-motion="animated"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: EASE_OUT }}
-    >
+    <div data-reveal className="page-in">
       {children}
-    </motion.div>
+    </div>
   );
 }

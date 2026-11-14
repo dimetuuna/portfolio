@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
+import { site } from '@/content/site';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { useScrollRoot } from './ScrollRoot';
@@ -9,14 +10,18 @@ import { LocaleSwitch } from './LocaleSwitch';
 import { MobileMenu } from './MobileMenu';
 import { NavLinks } from './NavLinks';
 
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const scrollRef = useScrollRoot();
   const [scrolled, setScrolled] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
   useEffect(() => {
     const element = scrollRef.current;
@@ -38,6 +43,9 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
     >
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12">
         <StatusPill label={dictionary.status.available} className="max-sm:hidden" />
+        <span className="font-display text-sm font-semibold uppercase tracking-[-0.03em] sm:hidden">
+          {site.fullName}
+        </span>
         <div className="hidden lg:block">
           <NavLinks dictionary={dictionary} />
         </div>

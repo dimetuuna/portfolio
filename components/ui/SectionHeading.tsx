@@ -17,7 +17,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn('relative overflow-hidden', className)}>
       <GhostWord
         className={cn(
           '-top-[0.45em] left-1/2 z-0 -translate-x-1/2 text-[14vw]',

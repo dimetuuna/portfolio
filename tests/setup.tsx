@@ -44,7 +44,9 @@ vi.mock('next/image', () => ({
       priority?: boolean;
     },
   ) => {
-    const { fill: _fill, priority: _priority, ...rest } = props;
+    const rest = { ...props };
+    delete rest.fill;
+    delete rest.priority;
     return React.createElement('img', rest);
   },
 }));

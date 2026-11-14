@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { projects, type ProjectCategory } from '@/content/projects';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -35,27 +34,13 @@ export function WorkSection({ locale, dictionary }: { locale: Locale; dictionary
           </ArrowButton>
         </div>
 
-        <LayoutGroup>
-          <div
-            ref={gridRef}
-            tabIndex={-1}
-            className="mt-8 grid gap-5 outline-none md:grid-cols-2 lg:gap-7"
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((project, index) => (
-                <motion.div
-                  key={project.slug}
-                  layout
-                  initial={false}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <ProjectCard project={project} locale={locale} priority={index === 0} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-        </LayoutGroup>
+        <div ref={gridRef} tabIndex={-1} className="mt-8 grid gap-5 outline-none md:grid-cols-2 lg:gap-7">
+          {visible.map((project, index) => (
+            <div key={project.slug} className="card-in">
+              <ProjectCard project={project} locale={locale} priority={index === 0} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

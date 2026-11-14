@@ -1,17 +1,13 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { site } from '@/content/site';
-import { useReducedMotion } from '@/lib/useReducedMotion';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { SocialIcon } from '@/components/ui/SocialIcon';
-import { EASE_OUT } from '@/lib/motion';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { Portrait } from './Portrait';
 
 function HeroName() {
-  const reduced = useReducedMotion();
   const parts = [site.firstName, site.lastName];
 
   return (
@@ -25,26 +21,14 @@ function HeroName() {
           aria-hidden="true"
           className={`inline-block overflow-hidden align-bottom ${index === 0 ? 'mr-[0.1em]' : ''}`}
         >
-          {reduced ? (
-            <span
-              data-reveal
-              data-motion="static"
-              className={index === 0 ? 'text-outline inline-block' : 'inline-block text-ink'}
-            >
-              {part}
-            </span>
-          ) : (
-            <motion.span
-              data-reveal
-              data-motion="animated"
-              className={index === 0 ? 'text-outline inline-block' : 'inline-block text-ink'}
-              initial={{ y: '110%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 1.05, ease: EASE_OUT, delay: index * 0.12 }}
-            >
-              {part}
-            </motion.span>
-          )}
+          <span
+            data-reveal
+            className={`hero-word inline-block ${
+              index === 0 ? 'text-outline' : 'text-ink hero-word-2'
+            }`}
+          >
+            {part}
+          </span>
         </span>
       ))}
     </h1>
@@ -69,11 +53,7 @@ export function Hero({
       <HeroName />
 
       <div className="relative z-20 mx-auto mt-3 h-[420px] w-[82%] max-w-[430px] sm:h-[500px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[78%] lg:w-[44%] lg:max-w-[560px] lg:-translate-x-1/2">
-        <Portrait
-          name={site.fullName}
-          src="/images/portrait.webp"
-          hasAsset={hasPortrait}
-        />
+        <Portrait name={site.fullName} src="/images/portrait.webp" hasAsset={hasPortrait} />
       </div>
 
       <div className="relative z-30 mt-auto flex flex-col gap-10 pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">

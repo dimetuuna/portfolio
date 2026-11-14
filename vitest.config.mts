@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ['./tests/setup.tsx'],
     globals: true,
     css: true,
+    exclude: ['tests/e2e/**', 'node_modules/**'],
   },
   resolve: {
     alias: { '@': fileURLToPath(new URL('.', import.meta.url)) },

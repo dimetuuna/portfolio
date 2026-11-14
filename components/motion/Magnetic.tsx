@@ -1,9 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import { cn } from '@/lib/cn';
 import { useReducedMotion } from '@/lib/useReducedMotion';
+import { cn } from '@/lib/cn';
 
 export function Magnetic({
   children,
@@ -17,28 +16,32 @@ export function Magnetic({
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-
-  if (reduced) {
-    return <div className={cn(className)}>{children}</div>;
-  }
+  const [moving, setMoving] = useState(false);
 
   return (
-    <motion.div
+    <div
       ref={ref}
       className={cn('inline-block', className)}
-      animate={{ x: offset.x, y: offset.y }}
-      transition={{ type: 'spring', stiffness: 220, damping: 18, mass: 0.4 }}
+      style={{
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transition: moving ? 'transform 120ms ease-out' : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
       onPointerMove={(event) => {
-        if (event.pointerType === 'touch') return;
+        if (reduced || event.pointerType === 'touch') return;
         const rect = ref.current?.getBoundingClientRect();
         if (!rect) return;
-        const x = event.clientX - (rect.left + rect.width / 2);
-        const y = event.clientY - (rect.top + rect.height / 2);
-        setOffset({ x: x * strength, y: y * strength });
+        setMoving(true);
+        setOffset({
+          x: (event.clientX - (rect.left + rect.width / 2)) * strength,
+          y: (event.clientY - (rect.top + rect.height / 2)) * strength,
+        });
       }}
-      onPointerLeave={() => setOffset({ x: 0, y: 0 })}
+      onPointerLeave={() => {
+        setMoving(false);
+        setOffset({ x: 0, y: 0 });
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

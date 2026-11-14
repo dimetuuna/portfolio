@@ -1,9 +1,6 @@
 'use client';
 
-import { motion } from 'motion/react';
 import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
-import { useReducedMotion } from '@/lib/useReducedMotion';
-import { EASE_OUT } from '@/lib/motion';
 import { cn } from '@/lib/cn';
 
 function Monogram({ name }: { name: string }) {
@@ -53,33 +50,27 @@ export function Portrait({
   hasAsset: boolean;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
   const fallback = <Monogram name={name} />;
 
-  const content = hasAsset ? (
-    <AdaptiveImage
-      src={src}
-      alt={`Portrait of ${name}`}
-      fill
-      sizes="(max-width: 1024px) 82vw, 40vw"
-      priority
-      className="object-contain object-bottom grayscale"
-      fallback={fallback}
-    />
-  ) : (
-    fallback
-  );
-
   return (
-    <motion.div
+    <div
       data-reveal
-      data-motion={reduced ? 'static' : 'animated'}
-      className={cn('relative h-full w-full', className)}
-      initial={reduced ? false : { clipPath: 'inset(100% 0 0 0)', scale: 1.06 }}
-      animate={reduced ? undefined : { clipPath: 'inset(0% 0 0 0)', scale: 1 }}
-      transition={reduced ? undefined : { duration: 1.2, ease: EASE_OUT, delay: 0.25 }}
+      data-motion="css"
+      className={cn('portrait-reveal relative h-full w-full', className)}
     >
-      {content}
-    </motion.div>
+      {hasAsset ? (
+        <AdaptiveImage
+          src={src}
+          alt={`Portrait of ${name}`}
+          fill
+          sizes="(max-width: 1024px) 82vw, 40vw"
+          priority
+          className="object-contain object-bottom grayscale"
+          fallback={fallback}
+        />
+      ) : (
+        fallback
+      )}
+    </div>
   );
 }

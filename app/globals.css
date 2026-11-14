@@ -17,7 +17,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-inter-tight);
   --font-display: var(--font-inter-tight);
 }
 
@@ -51,7 +51,6 @@ body {
 .cloud {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
   will-change: transform;
 }
 
@@ -123,7 +122,7 @@ body {
 body {
   background: #d9d8d5;
   color: var(--color-ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -156,6 +155,164 @@ body {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--color-ink);
   paint-order: stroke fill;
+}
+
+@keyframes hero-name {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-word {
+  animation: hero-name 1.05s var(--ease-out) both;
+}
+
+.hero-word-2 {
+  animation-delay: 0.12s;
+}
+
+@keyframes portrait-reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.portrait-reveal {
+  animation: portrait-reveal 1.2s var(--ease-out) 0.25s both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-in {
+  animation: page-in 0.35s var(--ease-out) both;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+.cloud-a,
+.cloud-c,
+.cloud-e {
+  animation: cloud-drift 60s ease-in-out infinite alternate;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 28px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    animation: reveal-up 0.7s var(--ease-out) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-in {
+  animation: card-in 0.35s var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-in {
+  animation: panel-in 0.35s var(--ease-out) both;
+}
+
+@keyframes ghost-drift {
+  from {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+.ghost-word {
+  animation: ghost-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes split-in {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.split-word {
+  animation: split-in 0.7s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .portrait-reveal,
+  .page-in,
+  .reveal,
+  .card-in,
+  .panel-in,
+  .ghost-word,
+  .split-word,
+  .cloud-a,
+  .cloud-c,
+  .cloud-e {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+  }
 }
 
 .eyebrow {

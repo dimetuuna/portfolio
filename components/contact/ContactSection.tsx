@@ -9,6 +9,7 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
   return (
     <section
       id="contact"
+      data-locale={locale}
       className="relative scroll-mt-0 overflow-hidden bg-[#d9d8d5] px-5 pb-16 pt-24 text-center sm:px-8 lg:px-12 lg:pt-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

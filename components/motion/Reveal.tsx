@@ -1,8 +1,3 @@
-'use client';
-
-import { motion } from 'motion/react';
-import { DURATION, EASE_OUT, VIEWPORT_ONCE } from '@/lib/motion';
-import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/cn';
 
 export function Reveal({
@@ -16,27 +11,13 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-
-  if (reduced) {
-    return (
-      <div data-reveal data-motion="static" className={className}>
-        {children}
-      </div>
-    );
-  }
-
   return (
-    <motion.div
+    <div
       data-reveal
-      data-motion="animated"
-      className={cn(className)}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT_ONCE}
-      transition={{ duration: DURATION.base, ease: EASE_OUT, delay }}
+      className={cn('reveal', className)}
+      style={{ animationDelay: delay ? `${delay}s` : undefined, '--reveal-y': `${y}px` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

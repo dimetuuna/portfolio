@@ -1,38 +1,17 @@
 import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { Reveal } from './Reveal';
 import { SplitText } from './SplitText';
 
-const { reduced } = vi.hoisted(() => ({ reduced: { value: false } }));
-
-vi.mock('@/lib/useReducedMotion', () => ({
-  useReducedMotion: () => reduced.value,
-}));
-
 describe('motion primitives', () => {
-  beforeEach(() => {
-    reduced.value = false;
-  });
-
-  it('renders animated content', () => {
+  it('renders reveal content with a CSS animation hook', () => {
     render(
       <Reveal>
         <p>Visible content</p>
       </Reveal>,
     );
     const wrapper = screen.getByText('Visible content').closest('[data-reveal]');
-    expect(wrapper).toHaveAttribute('data-motion', 'animated');
-  });
-
-  it('renders static content under reduced motion', () => {
-    reduced.value = true;
-    render(
-      <Reveal>
-        <p>Static content</p>
-      </Reveal>,
-    );
-    const wrapper = screen.getByText('Static content').closest('[data-reveal]');
-    expect(wrapper).toHaveAttribute('data-motion', 'static');
+    expect(wrapper).toHaveClass('reveal');
   });
 
   it('keeps the accessible name of split text', () => {
