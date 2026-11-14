@@ -28,7 +28,7 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
           className="mt-7 max-w-[820px] font-display text-[clamp(2.75rem,7vw,6.5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.055em] text-ink"
         />
 
-        <p className="mt-6 max-w-[560px] text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-6 max-w-[560px] text-sm leading-relaxed text-ink/75 sm:text-base">
           {dictionary.contact.body}
         </p>
 

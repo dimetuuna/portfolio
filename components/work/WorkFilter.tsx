@@ -25,7 +25,7 @@ export function WorkFilter({
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors ${
+          className={`min-h-11 min-w-11 rounded-full px-3.5 text-sm font-medium transition-colors ${
             value === option.value
               ? 'bg-ink text-paper'
               : 'text-muted hover:bg-panel hover:text-ink'

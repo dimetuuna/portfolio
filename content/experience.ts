@@ -15,7 +15,7 @@ export const experience: ExperienceItem[] = [
     end: null,
   },
   {
-    company: 'Mikan Team',
+    company: 'Lumen Co.',
     role: { en: 'Creative Director', es: 'Director Creativo' },
     start: 'Aug 2025',
     end: null,

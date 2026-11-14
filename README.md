@@ -103,4 +103,4 @@ Antes de publicar, revisa `docs/content-checklist.md`.
 
 ## Nota legal
 
-El diseño se inspira en un shot público de Dribbble, pero el código, los textos placeholder, el retrato y los covers son originales o suministrados por el propietario del proyecto. No reutilices el nombre, la foto ni los casos de estudio del autor de la referencia.
+El diseño se inspira en un shot público de Dribbble, pero el código, los textos placeholder, el retrato y los covers son originales o suministrados por el propietario del proyecto. Se sustituyeron los nombres de estudio/equipo de la referencia por nombres ficticios. No reutilices el nombre, la foto ni los casos de estudio del autor de la referencia al publicar.

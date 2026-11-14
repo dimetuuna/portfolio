@@ -10,13 +10,17 @@ export function CloudBackdrop() {
   const layerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (reduced) return;
     const root = scrollRef.current;
     const layer = layerRef.current;
+    if (reduced) {
+      if (layer) layer.style.transform = '';
+      return;
+    }
     if (!root || !layer) return;
 
     const onScroll = () => {
-      layer.style.transform = `translate3d(0, ${-root.scrollTop * 0.025}px, 0)`;
+      const offset = Math.max(-60, Math.min(0, -root.scrollTop * 0.025));
+      layer.style.transform = `translate3d(0, ${offset}px, 0)`;
     };
 
     onScroll();

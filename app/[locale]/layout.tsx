@@ -19,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
-  if (!isLocale(raw)) return {};
+  if (!isLocale(raw)) return { title: 'Page not found' };
   const dictionary = getDictionary(raw);
   return {
     metadataBase: new URL(site.url),

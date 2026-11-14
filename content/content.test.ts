@@ -58,6 +58,11 @@ describe('content model', () => {
     }
   });
 
+  it('does not reuse reference studio or team names', () => {
+    const payload = JSON.stringify({ projects, services, experience, site });
+    expect(payload).not.toMatch(/Mikan|Kumpin/i);
+  });
+
   it('has a complete site identity', () => {
     expect(site.fullName).toBe('Alex Rivera');
     expect(site.email).toBe('hello@alexrivera.design');

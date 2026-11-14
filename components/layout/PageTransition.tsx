@@ -11,7 +11,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     if (hash) {
       document.getElementById(hash)?.scrollIntoView();
     } else {
-      scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+      scrollRef.current?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, [scrollRef]);
 

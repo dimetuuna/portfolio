@@ -14,9 +14,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale: raw, slug } = await params;
-  if (!isLocale(raw)) return {};
+  if (!isLocale(raw)) return { title: 'Page not found' };
   const project = getProject(slug);
-  if (!project) return {};
+  if (!project) return { title: 'Page not found' };
   return {
     title: project.title,
     description: project.summary[raw],
@@ -25,7 +25,15 @@ export async function generateMetadata({
       languages: {
         en: `/en/work/${slug}`,
         es: `/es/work/${slug}`,
+        'x-default': `/en/work/${slug}`,
       },
+    },
+    openGraph: {
+      type: 'article',
+      url: `/${raw}/work/${slug}`,
+      title: project.title,
+      description: project.summary[raw],
+      images: [{ url: project.cover, width: 1600, height: 1000, alt: project.title }],
     },
   };
 }

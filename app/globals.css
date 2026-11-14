@@ -146,9 +146,19 @@ body {
   top: 12px;
 }
 
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid currentColor;
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--color-paper);
+}
+
+.bg-night a:focus-visible,
+.bg-night button:focus-visible,
+.bg-night [tabindex]:focus-visible {
+  outline-color: var(--color-paper);
+  box-shadow: 0 0 0 5px var(--color-ink);
 }
 
 .text-outline {
@@ -167,7 +177,7 @@ body {
 }
 
 .hero-word {
-  animation: hero-name 1.05s var(--ease-out) both;
+  animation: hero-name 0.9s var(--ease-out) both;
 }
 
 .hero-word-2 {
@@ -176,17 +186,15 @@ body {
 
 @keyframes portrait-reveal {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: scale(1.06);
+    transform: scale(1.035);
   }
   to {
-    clip-path: inset(0 0 0 0);
     transform: scale(1);
   }
 }
 
 .portrait-reveal {
-  animation: portrait-reveal 1.2s var(--ease-out) 0.25s both;
+  animation: portrait-reveal 0.7s var(--ease-out) 0.02s both;
 }
 
 @keyframes page-in {
@@ -291,8 +299,9 @@ body {
   }
 }
 
-.split-word {
+.split-text[data-visible='true'] .split-word {
   animation: split-in 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--word-index, 0) * 45ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

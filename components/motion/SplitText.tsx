@@ -1,4 +1,7 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { cn } from '@/lib/cn';
 
 type SplitTag = 'span' | 'h1' | 'h2' | 'h3';
@@ -12,8 +15,28 @@ export function SplitText({
   className?: string;
   as?: SplitTag;
 }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
   const words = text.split(/\s+/).filter(Boolean);
   const isHeading = as === 'h1' || as === 'h2' || as === 'h3';
+
+  useEffect(() => {
+    if (reduced) return;
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [reduced]);
 
   const content = words.map((word, index) => (
     <React.Fragment key={`${word}-${index}`}>
@@ -21,7 +44,7 @@ export function SplitText({
         <span
           data-reveal
           className="split-word inline-block"
-          style={{ animationDelay: `${index * 45}ms` }}
+          style={{ '--word-index': index } as React.CSSProperties}
         >
           {word}
         </span>
@@ -33,10 +56,12 @@ export function SplitText({
   return React.createElement(
     as,
     {
+      ref: ref as React.Ref<HTMLElement>,
       'aria-label': text,
       role: isHeading ? undefined : 'group',
       'data-reveal': true,
-      className: cn('inline-block', className),
+      'data-visible': visible ? 'true' : 'false',
+      className: cn('split-text inline-block', className),
     },
     content,
   );

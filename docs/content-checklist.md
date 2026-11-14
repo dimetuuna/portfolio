@@ -9,6 +9,7 @@ Marca cada punto antes de publicar. Mientras estén pendientes, el sitio usa pla
 - [ ] Ubicación y años de experiencia.
 - [ ] Rol, tagline y bio en `content/dictionaries/en.ts` y `es.ts`.
 - [ ] URLs reales de Dribbble, Instagram, LinkedIn y Behance.
+- [ ] Sin nombres de estudio/equipo tomados de la referencia (Mikan, Kumpin u otros).
 - [ ] Dominio real en `site.url` y en `README.md`.
 - [ ] Meta título y descripción en ambos idiomas.
 
@@ -30,6 +31,7 @@ Para cada proyecto:
 - [ ] Cover 1600×1000 en `public/images/work/{slug}.webp`.
 - [ ] Galería `{slug}-01.webp` y `{slug}-02.webp` (opcional).
 - [ ] Revisar que el detalle `/en/work/{slug}` y `/es/work/{slug}` se ve bien.
+- [ ] Sustituir también los nombres de proyecto/slug heredados de la referencia si se publican como casos propios.
 
 ## Servicios (3)
 

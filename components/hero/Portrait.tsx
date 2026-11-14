@@ -65,6 +65,7 @@ export function Portrait({
           fill
           sizes="(max-width: 1024px) 82vw, 40vw"
           priority
+          fetchPriority="high"
           className="object-contain object-bottom grayscale"
           fallback={fallback}
         />

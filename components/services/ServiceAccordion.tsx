@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, X } from '@phosphor-icons/react';
+import { ArrowUpRight, Plus } from '@phosphor-icons/react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import type { Service } from '@/content/services';
 import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
@@ -32,7 +32,7 @@ export function ServiceAccordion({
                 type="button"
                 id={`trigger-${service.id}`}
                 aria-expanded={open}
-                aria-controls={open ? panelId : undefined}
+                aria-controls={panelId}
                 onClick={() => setOpenId(service.id)}
                 className="flex w-full items-center justify-between gap-6 py-6 text-left"
               >
@@ -40,26 +40,29 @@ export function ServiceAccordion({
                   {service.title[locale]}
                 </span>
                 {open ? (
-                  <X aria-hidden="true" size={26} className="shrink-0" />
+                  <Plus aria-hidden="true" size={26} className="shrink-0 rotate-45" />
                 ) : (
                   <ArrowUpRight aria-hidden="true" size={26} className="shrink-0" />
                 )}
               </button>
             </h3>
 
-            {open ? (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={`trigger-${service.id}`}
-                className="panel-in overflow-hidden"
-              >
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={`trigger-${service.id}`}
+              aria-hidden={!open}
+              className={`grid transition-[grid-template-rows] duration-500 ease-out ${
+                open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+              }`}
+            >
+              <div className="overflow-hidden" inert={!open ? true : undefined}>
                 <div className="grid gap-8 bg-panel-strong px-6 py-8 text-paper sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
                   <div>
                     <p className="max-w-[420px] text-sm leading-relaxed text-paper/90">
                       {service.description[locale]}
                     </p>
-                    <p className="mt-6 text-[11px] uppercase tracking-[0.16em] text-paper/70">
+                    <p className="mt-6 text-[11px] uppercase tracking-[0.16em] text-paper">
                       {dictionary.services.hint}
                     </p>
                   </div>
@@ -93,7 +96,7 @@ export function ServiceAccordion({
                   </div>
                 </div>
               </div>
-            ) : null}
+            </div>
           </div>
         );
       })}

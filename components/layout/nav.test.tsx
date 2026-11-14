@@ -7,10 +7,13 @@ import { LocaleSwitch } from './LocaleSwitch';
 import { MobileMenu } from './MobileMenu';
 import { NavLinks } from './NavLinks';
 
-const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+const { push, pathname } = vi.hoisted(() => ({
+  push: vi.fn(),
+  pathname: { value: '/en/work/fragwater' },
+}));
 
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/en/work/fragwater',
+  usePathname: () => pathname.value,
   useRouter: () => ({ push }),
 }));
 
@@ -31,7 +34,16 @@ describe('navigation', () => {
   });
 
   it('points the locale switch at the counterpart route', () => {
+    pathname.value = '/en/work/fragwater';
     render(<LocaleSwitch locale="en" dictionary={en} />);
+    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es/work/fragwater');
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en/work/fragwater');
+  });
+
+  it('switches ES back to EN', () => {
+    pathname.value = '/es/work/fragwater';
+    render(<LocaleSwitch locale="es" dictionary={en} />);
+    expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en/work/fragwater');
     expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es/work/fragwater');
   });
 

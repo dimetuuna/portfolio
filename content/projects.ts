@@ -25,7 +25,7 @@ export const projects: Project[] = [
     title: 'BloomCare',
     year: '2025',
     category: 'real',
-    tags: ['Landing Page', 'Kumpin Studio'],
+    tags: ['Landing Page', 'Northline Studio'],
     summary: {
       en: 'A calm, conversion-focused landing page for a mental health app that makes daily care feel approachable and human.',
       es: 'Una landing calmada y enfocada en conversión para una app de salud mental que hace que el cuidado diario se sienta cercano y humano.',
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: 'FragWater',
     year: '2025',
     category: 'real',
-    tags: ['Landing Page', 'Kumpin Studio'],
+    tags: ['Landing Page', 'Northline Studio'],
     summary: {
       en: 'A modern luxury fragrance brand brought to life through a clean, elegant and high-end landing page experience.',
       es: 'Una marca moderna de perfumes de lujo llevada a una experiencia web limpia, elegante y de alta gama.',

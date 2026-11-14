@@ -39,10 +39,10 @@ describe('service accordion', () => {
     expect(web).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('renders three decorative service images', () => {
+  it('renders three decorative images for each service', () => {
     const { container } = render(
       <ServiceAccordion services={services} locale="en" dictionary={en} />,
     );
-    expect(container.querySelectorAll('img')).toHaveLength(3);
+    expect(container.querySelectorAll('img')).toHaveLength(9);
   });
 });

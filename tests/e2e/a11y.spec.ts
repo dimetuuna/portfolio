@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 5000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
@@ -23,4 +24,27 @@ test('skip link and keyboard navigation work', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
   await expect(page.locator('#main')).toBeVisible();
+});
+
+test('dark CTA has a visible ink focus ring', async ({ page }) => {
+  await page.goto('/en');
+  const cta = page.getByRole('link', { name: /Let's Talk/ }).first();
+  await cta.focus();
+  await expect(cta).toHaveCSS('outline-color', 'rgb(10, 9, 9)');
+});
+
+test('footer and filter targets meet the 44px minimum', async ({ page }) => {
+  await page.goto('/en');
+  const tooSmall = await page.evaluate(() => {
+    const nodes = Array.from(
+      document.querySelectorAll('footer a, [role="group"] a, [role="group"] button'),
+    );
+    return nodes
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return { text: element.textContent?.trim().slice(0, 24), width: rect.width, height: rect.height };
+      })
+      .filter((item) => item.width < 44 || item.height < 44);
+  });
+  expect(tooSmall).toEqual([]);
 });
