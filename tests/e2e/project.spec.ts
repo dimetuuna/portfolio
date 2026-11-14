@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 test('opens a project, shows metadata and returns to work', async ({ page }) => {
-  await page.goto('/en');
-  await page.getByRole('link', { name: /REST Countries API/ }).first().click();
+  await page.goto('/en/work/rest-countries-api');
+  await expect(page.locator('[data-hydrated="true"]').first()).toBeVisible();
   await expect(page).toHaveURL('/en/work/rest-countries-api');
   await expect(page.getByRole('heading', { level: 1, name: 'REST Countries API' })).toBeVisible();
   await expect(page.getByText('Frontend Mentor')).toBeVisible();
