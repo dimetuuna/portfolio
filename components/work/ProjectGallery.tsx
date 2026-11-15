@@ -21,31 +21,6 @@ export function ProjectGallery({ project }: { project: Project }) {
           }
         />
       </div>
-      {project.gallery.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {project.gallery.map((src, index) => (
-            <div
-              key={src}
-              className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-panel"
-            >
-              <AdaptiveImage
-                src={src}
-                alt={`${project.title} — view ${index + 1}`}
-                fill
-                sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover"
-                fallback={
-                  <ArtworkPlaceholder
-                    label={`${project.title} 0${index + 1}`}
-                    accent={project.accent}
-                    className="absolute inset-0"
-                  />
-                }
-              />
-            </div>
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }

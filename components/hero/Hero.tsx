@@ -54,12 +54,12 @@ export function Hero({
     >
       <HeroName />
 
-      <div className="relative z-20 mx-auto mt-3 h-[420px] w-[82%] max-w-[430px] sm:h-[500px] lg:absolute lg:bottom-0 lg:left-[53%] lg:mt-0 lg:h-[88%] lg:w-[52%] lg:max-w-[660px] lg:-translate-x-1/2">
+      <div className="relative z-20 mx-auto mt-3 h-[420px] w-[82%] max-w-[430px] sm:h-[500px] lg:absolute lg:bottom-0 lg:left-[57%] lg:mt-0 lg:h-[73%] lg:w-[46%] lg:max-w-[600px] lg:-translate-x-1/2">
         <Portrait name={site.fullName} src="/images/portrait.webp" hasAsset={hasPortrait} />
       </div>
 
       <div className="relative z-40 mt-auto flex flex-col gap-10 pt-8 lg:pb-24">
-        <div className="max-w-[340px]">
+        <div className="max-w-[340px] lg:ml-12">
           <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
             {dictionary.hero.role}
           </p>
