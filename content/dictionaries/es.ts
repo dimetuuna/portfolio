@@ -37,6 +37,14 @@ export const es = {
     intro:
       'Autonomía, atención al detalle y resolución de incidencias de mi etapa anterior, ahora aplicadas al desarrollo frontend.',
   },
+  stack: {
+    eyebrow: 'Herramientas',
+    ghost: 'Stack',
+    note: 'Con lo que construyo.',
+    intro:
+      'Los lenguajes, frameworks y herramientas detrás de cada proyecto: del primer layout a la interfaz desplegada.',
+    spoken: 'Idiomas',
+  },
   contact: {
     heading: '¿Tienes una web o una app en mente?',
     body: 'Cuéntame qué necesitas y lo convierto en una interfaz clara y responsive, lista para publicar.',

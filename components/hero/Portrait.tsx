@@ -1,6 +1,6 @@
 'use client';
 
-import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 
 function Monogram({ name }: { name: string }) {
@@ -51,6 +51,25 @@ export function Portrait({
   className?: string;
 }) {
   const fallback = <Monogram name={name} />;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      if (query.matches) {
+        video.pause();
+      } else {
+        const played = video.play();
+        if (played && typeof played.catch === 'function') void played.catch(() => {});
+      }
+    };
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, [hasAsset, failed]);
 
   return (
     <div
@@ -58,16 +77,18 @@ export function Portrait({
       data-motion="css"
       className={cn('portrait-reveal relative h-full w-full', className)}
     >
-      {hasAsset ? (
-        <AdaptiveImage
+      {hasAsset && !failed ? (
+        <video
+          ref={videoRef}
           src={src}
-          alt={`Portrait of ${name}`}
-          fill
-          sizes="(max-width: 1024px) 82vw, 40vw"
-          priority
-          fetchPriority="high"
-          className="object-contain object-bottom grayscale [mask-image:radial-gradient(ellipse_72%_70%_at_50%_36%,#000_42%,transparent_94%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_36%,#000_42%,transparent_94%)]"
-          fallback={fallback}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`Portrait of ${name}`}
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full rounded-xl bg-ink object-cover grayscale"
         />
       ) : (
         fallback

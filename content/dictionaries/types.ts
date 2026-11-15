@@ -29,6 +29,13 @@ export interface Dictionary {
     education: string;
     intro: string;
   };
+  stack: {
+    eyebrow: string;
+    ghost: string;
+    note: string;
+    intro: string;
+    spoken: string;
+  };
   contact: {
     heading: string;
     body: string;

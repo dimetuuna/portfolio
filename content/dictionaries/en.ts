@@ -37,6 +37,14 @@ export const en = {
     intro:
       'Autonomy, attention to detail and incident resolution from my previous trade, now applied to front-end development.',
   },
+  stack: {
+    eyebrow: 'Toolkit',
+    ghost: 'Stack',
+    note: 'What I build with.',
+    intro:
+      'The languages, frameworks and tools behind every project here — from the first layout to the deployed interface.',
+    spoken: 'Spoken languages',
+  },
   contact: {
     heading: 'Have a web or an app in mind?',
     body: "Tell me what you need and I'll turn it into a clear, responsive interface, ready to deploy.",

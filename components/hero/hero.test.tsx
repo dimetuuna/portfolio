@@ -31,9 +31,12 @@ describe('hero', () => {
     expect(screen.getByText('PB')).toBeVisible();
   });
 
-  it('falls back if the portrait fails to load', () => {
-    render(<Portrait name="Pablo Bermejo Pérez" src="/images/portrait.webp" hasAsset />);
-    fireEvent.error(screen.getByRole('img', { name: 'Portrait of Pablo Bermejo Pérez' }));
+  it('falls back if the portrait video fails to load', () => {
+    render(<Portrait name="Pablo Bermejo Pérez" src="/videos/portrait.mp4" hasAsset />);
+    const video = document.querySelector('video');
+    expect(video).not.toBeNull();
+    expect(video).toHaveAttribute('loop');
+    fireEvent.error(video as HTMLVideoElement);
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
   });
 });

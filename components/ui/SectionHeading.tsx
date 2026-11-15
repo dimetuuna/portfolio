@@ -33,7 +33,6 @@ export function SectionHeading({
             tone === 'dark' ? 'text-paper' : 'text-ink',
           )}
         >
-          <span className={tone === 'dark' ? 'text-paper/45' : 'text-muted'}>/</span>
           {eyebrow}
         </h2>
         {right ? (

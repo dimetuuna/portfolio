@@ -54,8 +54,8 @@ export function Hero({
     >
       <HeroName />
 
-      <div className="relative z-20 mx-auto mt-3 h-[420px] w-[82%] max-w-[430px] sm:h-[500px] lg:absolute lg:bottom-0 lg:left-[57%] lg:mt-0 lg:h-[73%] lg:w-[46%] lg:max-w-[600px] lg:-translate-x-1/2">
-        <Portrait name={site.fullName} src="/images/portrait.webp" hasAsset={hasPortrait} />
+      <div className="relative z-20 mx-auto mt-3 aspect-square w-[82%] max-w-[430px] lg:absolute lg:bottom-[4%] lg:left-[58%] lg:mt-0 lg:aspect-square lg:h-auto lg:w-[46%] lg:max-w-[600px] lg:-translate-x-1/2">
+        <Portrait name={site.fullName} src="/videos/portrait.mp4" hasAsset={hasPortrait} />
       </div>
 
       <div className="relative z-40 mt-auto flex flex-col gap-10 pt-8 lg:pb-24">

@@ -32,14 +32,8 @@ export function NavLinks({
           }
         >
           {link.label}
-          {link.count !== null ? (
-            <span
-              className={
-                stacked
-                  ? 'ml-2 align-super text-[0.32em] font-medium text-ink/60'
-                  : 'ml-1 align-super text-[9px] text-ink/70'
-              }
-            >
+          {!stacked && link.count !== null ? (
+            <span className="ml-1 align-super text-[9px] text-ink/70">
               [{String(link.count).padStart(2, '0')}]
             </span>
           ) : null}

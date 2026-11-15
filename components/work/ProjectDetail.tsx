@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRef } from 'react';
 import { ArrowLeft, ArrowUpRight } from '@phosphor-icons/react';
 import { site } from '@/content/site';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
@@ -8,6 +9,7 @@ import type { Project } from '@/content/projects';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { Tag } from '@/components/ui/Tag';
+import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
 import { LocaleSwitch } from '@/components/layout/LocaleSwitch';
 import { ProjectGallery } from './ProjectGallery';
 import { ProjectMeta } from './ProjectMeta';
@@ -24,6 +26,15 @@ export function ProjectDetail({
   nextProject: Project;
 }) {
   const type = dictionary.work.types[project.category];
+  const previewRef = useRef<HTMLSpanElement>(null);
+
+  const movePreview = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const preview = previewRef.current;
+    if (!preview) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    preview.style.left = `${event.clientX - rect.left}px`;
+    preview.style.top = `${event.clientY - rect.top}px`;
+  };
 
   return (
     <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 sm:px-8 lg:px-12">
@@ -84,8 +95,23 @@ export function ProjectDetail({
 
         <Link
           href={`/${locale}/work/${nextProject.slug}`}
-          className="group mt-14 flex items-center justify-between gap-6 border-t border-line pt-6"
+          onMouseMove={movePreview}
+          className="group relative mt-14 flex items-center justify-between gap-6 border-t border-line pt-6"
         >
+          <span
+            ref={previewRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] -translate-x-1/2 -translate-y-1/2 scale-95 overflow-hidden rounded-xl border border-line bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 lg:block"
+          >
+            <AdaptiveImage
+              src={nextProject.cover}
+              alt=""
+              fill
+              sizes="240px"
+              className="object-cover"
+              fallback={null}
+            />
+          </span>
           <span>
             <span className="eyebrow block">{dictionary.common.nextProject}</span>
             <span className="mt-2 block font-display text-3xl font-medium uppercase tracking-[-0.04em]">
