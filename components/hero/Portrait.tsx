@@ -66,16 +66,12 @@ export function Portrait({
           sizes="(max-width: 1024px) 82vw, 40vw"
           priority
           fetchPriority="high"
-          className="object-contain object-bottom grayscale"
+          className="object-contain object-bottom grayscale [mask-image:radial-gradient(ellipse_72%_70%_at_50%_36%,#000_42%,transparent_94%)] [-webkit-mask-image:radial-gradient(ellipse_72%_70%_at_50%_36%,#000_42%,transparent_94%)]"
           fallback={fallback}
         />
       ) : (
         fallback
       )}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_70%_at_50%_34%,transparent_34%,#FDFDFD_88%)]"
-      />
     </div>
   );
 }
