@@ -50,25 +50,26 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 sm:px-8 lg:min-h-[calc(100dvh-80px)] lg:px-12"
+      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12"
     >
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
         <HeroName />
 
-        <div className="relative z-20 mx-auto mt-3 aspect-square w-full max-w-[430px] lg:absolute lg:bottom-[4%] lg:left-auto lg:right-0 lg:mt-0 lg:w-[min(52%,60vh)] lg:max-w-[620px] lg:translate-x-0">
-          <Portrait
-            name={site.fullName}
-            src="/videos/portrait.mp4"
-            hasAsset={hasPortrait}
-            labels={{
-              play: dictionary.common.playPortrait,
-              pause: dictionary.common.pausePortrait,
-            }}
-          />
-        </div>
+        <div className="relative mt-3 flex flex-1 flex-col min-[920px]:block">
+          <div className="mx-auto aspect-square w-full max-w-[430px] min-[920px]:absolute min-[920px]:right-0 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none">
+            <Portrait
+              name={site.fullName}
+              src="/videos/portrait.mp4"
+              hasAsset={hasPortrait}
+              labels={{
+                play: dictionary.common.playPortrait,
+                pause: dictionary.common.pausePortrait,
+              }}
+            />
+          </div>
 
-        <div className="relative z-40 mt-8 flex flex-col gap-10 pt-4 lg:mt-auto lg:pb-20 lg:pt-8">
-          <div className="max-w-[340px]">
+          <div className="relative z-40 mt-8 flex flex-col gap-10 pt-4 min-[920px]:absolute min-[920px]:bottom-20 min-[920px]:left-0 min-[920px]:mt-0 min-[920px]:pt-0">
+            <div className="max-w-[340px]">
             <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
               {dictionary.hero.role}
             </p>
@@ -97,6 +98,7 @@ export function Hero({
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
