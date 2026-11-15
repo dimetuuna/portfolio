@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from '@phosphor-icons/react';
 import { cn } from '@/lib/cn';
 
 function Monogram({ name }: { name: string }) {
@@ -44,52 +45,78 @@ export function Portrait({
   src,
   hasAsset,
   className,
+  labels,
 }: {
   name: string;
   src: string;
   hasAsset: boolean;
   className?: string;
+  labels: { play: string; pause: string };
 }) {
   const fallback = <Monogram name={name} />;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      if (query.matches) {
-        video.pause();
-      } else {
-        const played = video.play();
-        if (played && typeof played.catch === 'function') void played.catch(() => {});
-      }
-    };
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
+
+    const started = video.play();
+    if (started && typeof started.then === 'function') {
+      started.then(() => setPlaying(true)).catch(() => {});
+    } else {
+      setPlaying(!video.paused);
+    }
   }, [hasAsset, failed]);
+
+  const toggle = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      const started = video.play();
+      if (started && typeof started.catch === 'function') void started.catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
 
   return (
     <div
       data-reveal
       data-motion="css"
-      className={cn('portrait-reveal relative h-full w-full', className)}
+      className={cn('portrait-reveal group relative h-full w-full', className)}
     >
       {hasAsset && !failed ? (
-        <video
-          ref={videoRef}
-          src={src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={`Portrait of ${name}`}
-          onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full rounded-xl bg-ink object-cover grayscale"
-        />
+        <>
+          <video
+            ref={videoRef}
+            src={src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={`Portrait of ${name}`}
+            onError={() => setFailed(true)}
+            onPlay={() => setPlaying(true)}
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            className="absolute inset-0 h-full w-full rounded-xl bg-ink object-cover grayscale"
+          />
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={playing ? labels.pause : labels.play}
+            className="absolute bottom-3 right-3 z-10 inline-flex size-10 items-center justify-center rounded-full bg-paper/90 text-ink opacity-100 transition-opacity hover:bg-paper focus-visible:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
+          >
+            {playing ? (
+              <Pause aria-hidden="true" size={14} weight="fill" />
+            ) : (
+              <Play aria-hidden="true" size={14} weight="fill" />
+            )}
+          </button>
+        </>
       ) : (
         fallback
       )}

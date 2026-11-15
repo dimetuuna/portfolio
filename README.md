@@ -1,6 +1,6 @@
 # Portafolio editorial — Pablo Bermejo
 
-Portafolio personal bilingüe (EN/ES) construido con Next.js 16, React 19, Tailwind CSS v4 y animaciones CSS. Composición editorial a pantalla completa: hero con nombre y retrato, trabajo seleccionado, experiencia/formación y cierre de contacto.
+Portafolio personal bilingüe (EN/ES) construido con Next.js 16, React 19, Tailwind CSS v4 y animaciones CSS. Composición editorial a pantalla completa: hero con nombre y retrato animado, trabajo seleccionado, experiencia/formación, herramientas y cierre de contacto.
 
 ## Requisitos
 
@@ -45,6 +45,7 @@ Todo el contenido vive en `content/`:
 | `content/dictionaries/es.ts` | Copy en español. |
 | `content/projects.ts` | 6 proyectos, resúmenes, servicios, contexto, herramientas, covers y enlaces a demo/repo. |
 | `content/experience.ts` | Experiencia profesional y formación (CV). |
+| `content/stack.ts` | Lenguajes, frameworks, herramientas, testing e idiomas hablados. |
 
 El contenido es real, basado en el CV y en los repositorios públicos de `github.com/dimetuuna`. Los covers son capturas de las demos desplegadas en Vercel/Netlify. Solo queda actualizar `site.url` cuando esté publicado en Vercel.
 
@@ -52,13 +53,13 @@ El contenido es real, basado en el CV y en los repositorios públicos de `github
 
 1. Edita `content/site.ts` (`firstName`, `lastName`, `displayName`, `fullName`, `email`, `location`, `url`, `github`, `socials`).
 2. Actualiza `content/dictionaries/*` (rol, tagline, meta título/descripción, copy de contacto).
-3. Sustituye `public/images/portrait.webp` por tu retrato con fondo transparente (mín. 1200×1600, encuadre cabeza y hombros).
+3. Sustituye `public/videos/portrait.mp4` por tu retrato animado (cuadrado, sin audio; el hero lo reproduce en bucle y lo pausa con `prefers-reduced-motion`). El antiguo `public/images/portrait.webp` se conserva como respaldo estático.
 4. Cambia `app/icon.svg` y el texto de la OG en `app/[locale]/opengraph-image.tsx` si quieres una imagen social propia.
 
 ### Añadir o cambiar un proyecto
 
 1. Añade una entrada en `content/projects.ts` con un `slug` único.
-2. Coloca el cover en `public/images/work/{slug}.webp` (1600×1000) y las galerías en `{slug}-01.webp` y `{slug}-02.webp`.
+2. Coloca el cover en `public/images/work/{slug}.webp` (1600×1000).
 3. Añade `summary` y `services` en EN y ES, más `liveUrl` (demo) y `repoUrl` (GitHub).
 4. Si falta la imagen, se muestra un artwork de respaldo; no se rompe el layout.
 

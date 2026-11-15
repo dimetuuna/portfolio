@@ -59,5 +59,7 @@ export interface Dictionary {
     localeLabel: string;
     backToTop: string;
     backOnTop: string;
+    playPortrait: string;
+    pausePortrait: string;
   };
 }

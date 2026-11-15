@@ -26,16 +26,31 @@ describe('hero', () => {
   });
 
   it('shows initials when the portrait is missing', () => {
-    render(<Portrait name="Pablo Bermejo Pérez" src="/images/portrait.webp" hasAsset={false} />);
+    render(
+      <Portrait
+        name="Pablo Bermejo Pérez"
+        src="/videos/portrait.mp4"
+        hasAsset={false}
+        labels={{ play: 'Play portrait animation', pause: 'Pause portrait animation' }}
+      />,
+    );
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
     expect(screen.getByText('PB')).toBeVisible();
   });
 
   it('falls back if the portrait video fails to load', () => {
-    render(<Portrait name="Pablo Bermejo Pérez" src="/videos/portrait.mp4" hasAsset />);
+    render(
+      <Portrait
+        name="Pablo Bermejo Pérez"
+        src="/videos/portrait.mp4"
+        hasAsset
+        labels={{ play: 'Play portrait animation', pause: 'Pause portrait animation' }}
+      />,
+    );
     const video = document.querySelector('video');
     expect(video).not.toBeNull();
     expect(video).toHaveAttribute('loop');
+    expect(screen.getByRole('button', { name: 'Play portrait animation' })).toBeVisible();
     fireEvent.error(video as HTMLVideoElement);
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
   });

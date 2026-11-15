@@ -68,5 +68,7 @@ export const en = {
     localeLabel: 'Language',
     backToTop: 'Back to top',
     backOnTop: 'Back on top',
+    playPortrait: 'Play portrait animation',
+    pausePortrait: 'Pause portrait animation',
   },
 } satisfies Dictionary;
