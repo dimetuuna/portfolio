@@ -102,7 +102,7 @@ export function Portrait({
             onPlay={() => setPlaying(true)}
             onPlaying={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            className="absolute inset-0 h-full w-full rounded-xl bg-ink object-cover grayscale"
+            className="absolute inset-0 h-full w-full scale-[1.12] rounded-xl bg-ink object-cover grayscale"
           />
           <button
             type="button"

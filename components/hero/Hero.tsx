@@ -50,14 +50,14 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12"
+      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2"
     >
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
         <HeroName />
 
         <div className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:block">
           <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[320px] min-[920px]:right-0 min-[920px]:w-auto">
-            <div className="mx-auto aspect-square w-full max-w-[430px] min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
+            <div className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
               <Portrait
                 name={site.fullName}
                 src="/videos/portrait.mp4"
