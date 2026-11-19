@@ -56,7 +56,7 @@ export function Hero({
         <HeroName />
 
         <div className="relative mt-3 flex flex-1 flex-col min-[920px]:block">
-          <div className="mx-auto aspect-square w-full max-w-[430px] min-[920px]:absolute min-[920px]:right-0 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none">
+          <div className="mx-auto aspect-square w-full max-w-[430px] min-[920px]:absolute min-[920px]:right-0 min-[920px]:top-0 min-[920px]:h-auto min-[920px]:w-[min(60%,78vh)] min-[920px]:max-w-none">
             <Portrait
               name={site.fullName}
               src="/videos/portrait.mp4"
