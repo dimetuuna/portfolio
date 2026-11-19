@@ -55,50 +55,54 @@ export function Hero({
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
         <HeroName />
 
-        <div className="relative mt-3 flex flex-1 flex-col min-[920px]:block">
-          <div className="mx-auto aspect-square w-full max-w-[430px] min-[920px]:absolute min-[920px]:right-0 min-[920px]:top-0 min-[920px]:h-auto min-[920px]:w-[min(60%,78vh)] min-[920px]:max-w-none">
-            <Portrait
-              name={site.fullName}
-              src="/videos/portrait.mp4"
-              hasAsset={hasPortrait}
-              labels={{
-                play: dictionary.common.playPortrait,
-                pause: dictionary.common.pausePortrait,
-              }}
-            />
+        <div className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:block">
+          <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[320px] min-[920px]:right-0 min-[920px]:w-auto">
+            <div className="mx-auto aspect-square w-full max-w-[430px] min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
+              <Portrait
+                name={site.fullName}
+                src="/videos/portrait.mp4"
+                hasAsset={hasPortrait}
+                labels={{
+                  play: dictionary.common.playPortrait,
+                  pause: dictionary.common.pausePortrait,
+                }}
+              />
+            </div>
           </div>
 
-          <div className="relative z-40 mt-8 flex flex-col gap-10 pt-4 min-[920px]:absolute min-[920px]:bottom-20 min-[920px]:left-0 min-[920px]:mt-0 min-[920px]:pt-0">
-            <div className="max-w-[340px]">
-            <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
-              {dictionary.hero.role}
-            </p>
-            <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">{dictionary.hero.tagline}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
-              <Magnetic>
-                <ArrowButton href="#contact" variant="dark">
-                  {dictionary.hero.cta}
-                </ArrowButton>
-              </Magnetic>
-              <div className="flex items-center gap-4">
-                {site.socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
-                  >
-                    {social.label}
-                    <span aria-hidden="true" className="text-[0.85em]">
-                      ↗
-                    </span>
-                  </a>
-                ))}
+          <div className="relative z-40 flex w-full max-w-[340px] flex-col gap-10 pt-2 min-[920px]:absolute min-[920px]:bottom-24 min-[920px]:left-0 min-[920px]:w-[320px] min-[920px]:pt-0">
+            <div>
+              <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
+                {dictionary.hero.role}
+              </p>
+              <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">
+                {dictionary.hero.tagline}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
+                <Magnetic>
+                  <ArrowButton href="#contact" variant="dark">
+                    {dictionary.hero.cta}
+                  </ArrowButton>
+                </Magnetic>
+                <div className="flex items-center gap-4">
+                  {site.socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
+                      className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                    >
+                      {social.label}
+                      <span aria-hidden="true" className="text-[0.85em]">
+                        ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
   );
