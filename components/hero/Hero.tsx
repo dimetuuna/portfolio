@@ -50,13 +50,13 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2"
+      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2 min-[920px]:pt-4"
     >
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
         <HeroName />
 
-        <div className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:block">
-          <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[320px] min-[920px]:right-0 min-[920px]:w-auto">
+        <div className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:mt-1 min-[920px]:block">
+          <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[300px] min-[920px]:right-0 min-[920px]:w-auto">
             <div className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
               <Portrait
                 name={site.fullName}
@@ -70,7 +70,7 @@ export function Hero({
             </div>
           </div>
 
-          <div className="relative z-40 flex w-full max-w-[340px] flex-col gap-10 pt-2 min-[920px]:absolute min-[920px]:bottom-24 min-[920px]:left-0 min-[920px]:w-[320px] min-[920px]:pt-0">
+          <div className="relative z-40 flex w-full max-w-[340px] flex-col gap-10 pt-2 min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:w-[300px] min-[920px]:-translate-y-1/2 min-[920px]:pt-0 min-[960px]:left-4 min-[1100px]:w-[320px]">
             <div>
               <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
                 {dictionary.hero.role}
