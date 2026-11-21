@@ -29,7 +29,7 @@ export function ArrowButton({
   className,
 }: ArrowButtonProps) {
   const classes = cn(
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300',
+    'group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-18px_rgba(10,9,9,0.45)]',
     variants[variant],
     className,
   );
@@ -44,7 +44,7 @@ export function ArrowButton({
         rel={external ? 'noreferrer' : undefined}
       >
         <span>{children}</span>
-        <ArrowUpRight aria-hidden="true" size={16} weight="bold" />
+        <ArrowUpRight aria-hidden="true" size={16} weight="bold" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
       </a>
     );
   }
