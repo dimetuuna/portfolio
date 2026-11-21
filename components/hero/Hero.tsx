@@ -71,7 +71,7 @@ export function Hero({
       }
       const rowRect = row.getBoundingClientRect();
       const plateRect = plate.getBoundingClientRect();
-      const width = Math.max(240, plateRect.left - rowRect.left - 20);
+      const width = Math.max(240, plateRect.left - rowRect.left - 120);
       copy.style.left = '0px';
       copy.style.width = `${width}px`;
     };
@@ -94,7 +94,7 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2 min-[920px]:pt-4 min-[1200px]:px-[100px]"
+      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2 min-[920px]:pt-4 min-[1200px]:px-[120px]"
     >
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col min-[1200px]:max-w-none">
         <HeroName />
