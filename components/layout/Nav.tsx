@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
-import { site } from '@/content/site';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { useScrollRoot } from './ScrollRoot';
 import { LocaleSwitch } from './LocaleSwitch';
@@ -54,10 +53,7 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
       }`}
     >
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-4 sm:px-8 min-[920px]:px-12">
-        <StatusPill label={dictionary.status.available} className="max-sm:hidden" />
-        <span className="font-display text-sm font-semibold uppercase tracking-[-0.03em] sm:hidden">
-          {site.fullName}
-        </span>
+        <StatusPill label={dictionary.status.available} />
         <div className="hidden min-[920px]:block">
           <NavLinks dictionary={dictionary} tone={overDark ? 'dark' : 'light'} />
         </div>

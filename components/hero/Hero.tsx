@@ -66,12 +66,14 @@ export function Hero({
     const update = () => {
       if (!query.matches) {
         copy.style.left = '';
+        copy.style.width = '';
         return;
       }
       const rowRect = row.getBoundingClientRect();
       const plateRect = plate.getBoundingClientRect();
-      const left = Math.max(0, plateRect.left - rowRect.left - 20 - copy.offsetWidth);
-      copy.style.left = `${left}px`;
+      const width = Math.max(240, plateRect.left - rowRect.left - 20);
+      copy.style.left = '0px';
+      copy.style.width = `${width}px`;
     };
 
     update();
@@ -99,7 +101,7 @@ export function Hero({
 
         <div ref={rowRef} className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:mt-1 min-[920px]:block">
           <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[300px] min-[920px]:right-0 min-[920px]:w-auto">
-            <div ref={plateRef} className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
+            <div ref={plateRef} className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:right-0 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none">
               <Portrait
                 name={site.fullName}
                 src="/videos/portrait.mp4"
@@ -112,7 +114,7 @@ export function Hero({
             </div>
           </div>
 
-          <div ref={copyRef} className="relative z-40 flex w-full max-w-[430px] flex-col sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-auto min-[920px]:max-w-[320px] min-[920px]:-translate-y-1/2">
+          <div ref={copyRef} className="relative z-40 flex w-full max-w-[430px] flex-col sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-y-1/2">
             <p className="font-display text-[clamp(1.9rem,2.4vw,2.6rem)] font-black uppercase leading-[1.05] tracking-[-0.03em] text-ink">
               {dictionary.hero.role}
             </p>

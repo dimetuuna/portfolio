@@ -6,7 +6,6 @@ import { List, X } from '@phosphor-icons/react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { useScrollRoot } from './ScrollRoot';
 import { ArrowButton } from '@/components/ui/ArrowButton';
-import { StatusPill } from '@/components/ui/StatusPill';
 import { LocaleSwitch } from './LocaleSwitch';
 import { NavLinks } from './NavLinks';
 
@@ -81,8 +80,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
               aria-label={dictionary.nav.menu}
               className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-paper px-5 pb-8 pt-5 sm:px-8"
             >
-              <div className="flex items-center justify-between gap-3">
-                <StatusPill label={dictionary.status.available} />
+              <div className="flex items-center justify-end gap-3">
                 <button
                   type="button"
                   aria-label={dictionary.nav.close}
