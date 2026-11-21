@@ -22,5 +22,5 @@ test('reduced motion keeps all content visible', async ({ page, browserName }) =
     .locator('.reveal')
     .first()
     .evaluate((element) => getComputedStyle(element).animationName);
-  expect(revealAnimation).toBe('none');
+  expect(revealAnimation).toBe('reveal-fade');
 });

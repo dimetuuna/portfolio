@@ -9,36 +9,34 @@ export function Typewriter({ text, className }: { text: string; className?: stri
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
     let cancelled = false;
     let timeoutId: number | undefined;
 
     const start = () => {
-      console.log('Typewriter start:', text);
-      setDisplayed('');
-      setTyping(true);
-      let index = 0;
-      const step = () => {
+      const begin = () => {
         if (cancelled) return;
-        if (index >= text.length) {
-          setTyping(false);
-          console.log('Typewriter done:', text);
-          return;
-        }
-        index += 1;
-        setDisplayed(text.slice(0, index));
-        timeoutId = window.setTimeout(step, 45);
+        setDisplayed('');
+        setTyping(true);
+        let index = 0;
+        const step = () => {
+          if (cancelled) return;
+          if (index >= text.length) {
+            setTyping(false);
+            return;
+          }
+          index += 1;
+          setDisplayed(text.slice(0, index));
+          timeoutId = window.setTimeout(step, 50);
+        };
+        // Small pause so the empty heading is visible before typing begins.
+        timeoutId = window.setTimeout(step, 200);
       };
-      step();
+      begin();
     };
 
     const root = document.querySelector('[data-testid="scroll-root"]') as HTMLElement | null;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        console.log('Typewriter IO:', text, entry.isIntersecting, entry.intersectionRatio);
         if (entry.isIntersecting) {
           observer.disconnect();
           start();
