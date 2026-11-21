@@ -9,7 +9,7 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
     <section
       id="contact"
       data-locale={locale}
-      className="relative scroll-mt-[80px] overflow-hidden bg-[#d9d8d5] px-5 pb-16 pt-24 text-center sm:px-8 min-[920px]:px-12 min-[1024px]:px-[120px] lg:pt-32"
+      className="relative scroll-mt-[80px] overflow-hidden bg-[#d9d8d5] px-5 pb-16 pt-24 text-center min-[640px]:px-8 min-[920px]:px-12 min-[1024px]:px-[120px] lg:pt-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-24 top-[28%] h-[380px] w-[560px] rounded-full bg-white/75 blur-[70px]" />
@@ -45,6 +45,7 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
     </section>
   );
 }
+
 
 
 
