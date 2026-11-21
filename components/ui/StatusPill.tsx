@@ -11,7 +11,7 @@ export function StatusPill({ label, className }: { label: string; className?: st
       <span
         data-testid="status-dot"
         aria-hidden="true"
-        className="size-2 rounded-full bg-status shadow-[0_0_0_3px_rgba(53,199,89,0.14)]"
+        className="size-2 rounded-full bg-status shadow-[0_0_0_3px_rgba(53,199,89,0.14)] status-dot"
       />
       {label}
     </span>
