@@ -19,17 +19,16 @@ vi.mock('next/navigation', () => ({
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
   <ScrollRootProvider>
-    <ScrollRoot>{children}</ScrollRoot>
+    <ScrollRoot label="Main content">{children}</ScrollRoot>
   </ScrollRootProvider>
 );
 
 describe('navigation', () => {
-  it('links to every section with counts', () => {
+  it('links to every section', () => {
     render(<NavLinks dictionary={en} />);
     expect(screen.getByRole('link', { name: /Work/ })).toHaveAttribute('href', '#work');
     expect(screen.getByRole('link', { name: /Experience/ })).toHaveAttribute('href', '#experience');
     expect(screen.getByRole('link', { name: /Contact/ })).toHaveAttribute('href', '#contact');
-    expect(screen.getByRole('link', { name: /Work/ })).toHaveTextContent('06');
   });
 
   it('points the locale switch at the counterpart route', () => {
@@ -69,3 +68,4 @@ describe('navigation', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+

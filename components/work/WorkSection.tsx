@@ -17,7 +17,7 @@ export function WorkSection({ locale, dictionary }: { locale: Locale; dictionary
     filter === 'all' ? projects : projects.filter((project) => project.category === filter);
 
   return (
-    <section id="work" className="scroll-mt-0 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section id="work" className="scroll-mt-[80px] px-5 py-20 sm:px-8 min-[920px]:px-12 lg:py-28">
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading eyebrow={dictionary.work.eyebrow} ghost={dictionary.work.ghost} />
 
@@ -39,3 +39,4 @@ export function WorkSection({ locale, dictionary }: { locale: Locale; dictionary
     </section>
   );
 }
+

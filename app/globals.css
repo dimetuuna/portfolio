@@ -315,6 +315,10 @@ button:focus-visible,
   .reveal {
     opacity: 1;
   }
+
+  .scroll-root {
+    scroll-behavior: auto;
+  }
 }
 
 .eyebrow {

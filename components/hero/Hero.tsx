@@ -92,12 +92,14 @@ export function Hero({
                       key={social.label}
                       href={social.href}
                       {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
                     >
                       {social.label}
-                      <span aria-hidden="true" className="text-[0.85em]">
-                        ↗
-                      </span>
+                      {social.icon === 'github' ? (
+                        <span aria-hidden="true" className="text-[0.85em]">
+                          ↗
+                        </span>
+                      ) : null}
                     </a>
                   ))}
                 </div>

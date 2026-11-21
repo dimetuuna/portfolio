@@ -5,7 +5,7 @@ import { Reveal } from '@/components/motion/Reveal';
 
 export function StackSection({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   return (
-    <section id="toolkit" className="scroll-mt-0 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section id="toolkit" className="scroll-mt-[80px] px-5 py-20 sm:px-8 min-[920px]:px-12 lg:py-28">
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading
           eyebrow={dictionary.stack.eyebrow}
@@ -13,8 +13,8 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
           right={dictionary.stack.note}
         />
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-          <div className="lg:sticky lg:top-24 lg:self-start">
+        <div className="mt-12 grid gap-12 min-[920px]:grid-cols-[0.72fr_1.28fr] min-[920px]:gap-20">
+          <div className="min-[920px]:sticky min-[920px]:top-24 min-[920px]:self-start">
             <p className="max-w-[380px] text-sm leading-relaxed text-muted">
               {dictionary.stack.intro}
             </p>
@@ -65,3 +65,5 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
     </section>
   );
 }
+
+

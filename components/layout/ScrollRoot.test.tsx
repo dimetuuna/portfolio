@@ -4,7 +4,7 @@ import { ScrollRoot, ScrollRootProvider, useScrollRoot } from './ScrollRoot';
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
   <ScrollRootProvider>
-    <ScrollRoot>{children}</ScrollRoot>
+    <ScrollRoot label="Main content">{children}</ScrollRoot>
   </ScrollRootProvider>
 );
 
@@ -25,7 +25,7 @@ describe('ScrollRoot', () => {
   it('renders children', () => {
     render(
       <ScrollRootProvider>
-        <ScrollRoot>
+        <ScrollRoot label="Main content">
           <p>Contenido</p>
         </ScrollRoot>
       </ScrollRootProvider>,
@@ -33,3 +33,4 @@ describe('ScrollRoot', () => {
     expect(screen.getByText('Contenido')).toBeVisible();
   });
 });
+

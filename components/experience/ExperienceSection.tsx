@@ -35,7 +35,7 @@ export function ExperienceSection({ locale, dictionary }: { locale: Locale; dict
   return (
     <section
       id="experience"
-      className="scroll-mt-0 bg-night px-5 py-20 text-paper sm:px-8 lg:px-12 lg:py-28"
+      className="scroll-mt-[80px] bg-night px-5 py-20 text-paper sm:px-8 min-[920px]:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading
@@ -72,3 +72,4 @@ export function ExperienceSection({ locale, dictionary }: { locale: Locale; dict
     </section>
   );
 }
+

@@ -52,7 +52,7 @@ export default async function LocaleLayout({
         <a className="skip-link" href="#main">
           {dictionary.common.skipToContent}
         </a>
-        <SiteShell>{children}</SiteShell>
+        <SiteShell scrollLabel={dictionary.common.mainContent}>{children}</SiteShell>
         <JsonLd locale={locale} />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>

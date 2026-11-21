@@ -70,5 +70,6 @@ export const en = {
     backOnTop: 'Back on top',
     playPortrait: 'Play portrait animation',
     pausePortrait: 'Pause portrait animation',
+    mainContent: 'Main content',
   },
 } satisfies Dictionary;

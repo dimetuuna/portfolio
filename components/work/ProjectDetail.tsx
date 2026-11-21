@@ -38,7 +38,7 @@ export function ProjectDetail({
   };
 
   return (
-    <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 sm:px-8 lg:px-12">
+    <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 sm:px-8 min-[920px]:px-12">
       <div className="mx-auto max-w-[1180px]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
           <Link
@@ -127,3 +127,4 @@ export function ProjectDetail({
     </main>
   );
 }
+

@@ -70,5 +70,6 @@ export const es = {
     backOnTop: 'Volver arriba',
     playPortrait: 'Reproducir la animación del retrato',
     pausePortrait: 'Pausar la animación del retrato',
+    mainContent: 'Contenido principal',
   },
 } satisfies Dictionary;

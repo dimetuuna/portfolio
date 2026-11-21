@@ -66,7 +66,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
         aria-controls={open ? 'mobile-menu' : undefined}
         aria-label={dictionary.nav.menu}
         onClick={() => setOpen(true)}
-        className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink min-[920px]:hidden"
       >
         <List aria-hidden="true" size={20} />
       </button>
