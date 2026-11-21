@@ -38,8 +38,8 @@ export function ProjectDetail({
   };
 
   return (
-    <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 sm:px-8 min-[920px]:px-12 min-[1200px]:px-[120px]">
-      <div className="mx-auto max-w-[1180px] min-[1200px]:max-w-none">
+    <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 sm:px-8 min-[920px]:px-12 min-[1024px]:px-[120px]">
+      <div className="mx-auto max-w-[1180px] min-[1024px]:max-w-none">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
           <Link
             href={`/${locale}#work`}
@@ -127,6 +127,7 @@ export function ProjectDetail({
     </main>
   );
 }
+
 
 
 
