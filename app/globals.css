@@ -410,7 +410,7 @@ button:focus-visible,
 }
 
 .is-pulsing .cta-standout {
-  animation: cta-standout 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1;
+  animation: cta-standout 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 .eyebrow {
