@@ -5,8 +5,8 @@ import { Reveal } from '@/components/motion/Reveal';
 
 export function StackSection({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   return (
-    <section id="toolkit" className="scroll-mt-[80px] px-5 py-20 sm:px-8 min-[920px]:px-12 lg:py-28">
-      <div className="mx-auto max-w-[1180px]">
+    <section id="toolkit" className="scroll-mt-[80px] px-5 py-20 sm:px-8 min-[920px]:px-12 min-[1200px]:px-[120px] lg:py-28">
+      <div className="mx-auto max-w-[1180px] min-[1200px]:max-w-none">
         <SectionHeading
           eyebrow={dictionary.stack.eyebrow}
           ghost={dictionary.stack.ghost}
@@ -65,5 +65,7 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
     </section>
   );
 }
+
+
 
 

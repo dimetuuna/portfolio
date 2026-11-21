@@ -52,7 +52,7 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
             : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-4 sm:px-8 min-[920px]:px-12">
+      <div className="mx-auto flex max-w-[1180px] min-[1200px]:max-w-none items-center justify-between gap-3 px-5 py-4 sm:px-8 min-[920px]:px-12 min-[1200px]:px-[120px]">
         <StatusPill label={dictionary.status.available} />
         <div className="hidden min-[920px]:block">
           <NavLinks dictionary={dictionary} tone={overDark ? 'dark' : 'light'} />
@@ -67,3 +67,5 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
     </nav>
   );
 }
+
+

@@ -8,8 +8,8 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line px-5 py-7 sm:px-8 min-[920px]:px-12">
-      <div className="mx-auto flex max-w-[1180px] flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-line px-5 py-7 sm:px-8 min-[920px]:px-12 min-[1200px]:px-[120px]">
+      <div className="mx-auto flex max-w-[1180px] min-[1200px]:max-w-none flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <p className="text-xs text-muted">
             © {year} {site.fullName}. {dictionary.contact.rights}
@@ -69,4 +69,6 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
     </footer>
   );
 }
+
+
 
