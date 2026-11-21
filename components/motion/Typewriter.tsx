@@ -17,6 +17,7 @@ export function Typewriter({ text, className }: { text: string; className?: stri
     let timeoutId: number | undefined;
 
     const start = () => {
+      console.log('Typewriter start:', text);
       setDisplayed('');
       setTyping(true);
       let index = 0;
@@ -24,23 +25,26 @@ export function Typewriter({ text, className }: { text: string; className?: stri
         if (cancelled) return;
         if (index >= text.length) {
           setTyping(false);
+          console.log('Typewriter done:', text);
           return;
         }
         index += 1;
         setDisplayed(text.slice(0, index));
-        timeoutId = window.setTimeout(step, 28);
+        timeoutId = window.setTimeout(step, 45);
       };
       step();
     };
 
+    const root = document.querySelector('[data-testid="scroll-root"]') as HTMLElement | null;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        console.log('Typewriter IO:', text, entry.isIntersecting, entry.intersectionRatio);
         if (entry.isIntersecting) {
           observer.disconnect();
           start();
         }
       },
-      { threshold: 0.4 },
+      { root, threshold: 0.1 },
     );
 
     if (ref.current) observer.observe(ref.current);
@@ -55,7 +59,7 @@ export function Typewriter({ text, className }: { text: string; className?: stri
   return (
     <span ref={ref} className={cn('typewriter', className)} aria-label={text}>
       {displayed}
-      {typing ? <span aria-hidden="true" className="typewriter-cursor">|</span> : null}
+      {typing ? <span aria-hidden="true" className="typewriter-cursor" /> : null}
     </span>
   );
 }
