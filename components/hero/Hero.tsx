@@ -1,5 +1,6 @@
 'use client';
 
+import { useLayoutEffect, useRef } from 'react';
 import { site } from '@/content/site';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
@@ -48,6 +49,45 @@ export function Hero({
   dictionary: Dictionary;
   hasPortrait: boolean;
 }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const plateRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    const plate = plateRef.current;
+    const copy = copyRef.current;
+    if (!row || !plate || !copy) return;
+    if (typeof window.matchMedia !== 'function' || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const query = window.matchMedia('(min-width: 920px)');
+    const update = () => {
+      if (!query.matches) {
+        copy.style.left = '';
+        return;
+      }
+      const rowRect = row.getBoundingClientRect();
+      const plateRect = plate.getBoundingClientRect();
+      const left = Math.max(0, plateRect.left - rowRect.left - 20 - copy.offsetWidth);
+      copy.style.left = `${left}px`;
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    observer.observe(plate);
+    observer.observe(copy);
+    query.addEventListener('change', update);
+    void document.fonts?.ready.then(update).catch(() => {});
+
+    return () => {
+      observer.disconnect();
+      query.removeEventListener('change', update);
+    };
+  }, [locale]);
+
   return (
     <section
       id="hero"
@@ -57,9 +97,9 @@ export function Hero({
       <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
         <HeroName />
 
-        <div className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:mt-1 min-[920px]:block">
+        <div ref={rowRef} className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:mt-1 min-[920px]:block">
           <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[300px] min-[920px]:right-0 min-[920px]:w-auto">
-            <div className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
+            <div ref={plateRef} className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:left-1/2 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-x-1/2">
               <Portrait
                 name={site.fullName}
                 src="/videos/portrait.mp4"
@@ -72,7 +112,7 @@ export function Hero({
             </div>
           </div>
 
-          <div className="relative z-40 flex w-full max-w-[430px] flex-col border-t border-line pt-6 sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-[300px] min-[920px]:-translate-y-1/2 min-[920px]:pt-5 min-[1100px]:w-[320px]">
+          <div ref={copyRef} className="relative z-40 flex w-full max-w-[430px] flex-col sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-auto min-[920px]:max-w-[320px] min-[920px]:-translate-y-1/2">
             <p className="text-[1.7rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
               {dictionary.hero.role}
             </p>
@@ -109,3 +149,5 @@ export function Hero({
     </section>
   );
 }
+
+
