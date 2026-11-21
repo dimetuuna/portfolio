@@ -8,7 +8,7 @@ const icons = {
   email: EnvelopeSimple,
 };
 
-export function SocialIcon({ name, size = 18 }: { name: SocialLink['icon']; size?: number }) {
+export function SocialIcon({ name, size = 18, className }: { name: SocialLink['icon']; size?: number; className?: string }) {
   const Icon = icons[name];
-  return <Icon aria-hidden="true" size={size} weight="regular" />;
+  return <Icon aria-hidden="true" size={size} weight="regular" className={className} />;
 }

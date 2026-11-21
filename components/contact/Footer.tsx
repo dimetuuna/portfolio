@@ -14,12 +14,6 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
           <p className="text-xs text-muted">
             © {year} {site.fullName}. {dictionary.contact.rights}
           </p>
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex min-h-11 items-center text-xs text-muted underline-offset-4 hover:underline"
-          >
-            {site.email}
-          </a>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
@@ -28,12 +22,18 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
               <a
                 key={social.label}
                 href={social.href}
-                target="_blank"
-                rel="noreferrer"
+                target={social.icon === 'github' ? '_blank' : undefined}
+                rel={social.icon === 'github' ? 'noreferrer' : undefined}
                 aria-label={social.label}
-                className="inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
+                className="group relative inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
               >
-                <SocialIcon name={social.icon} size={17} />
+                <SocialIcon name={social.icon} size={17} className="transition-transform duration-200 ease-out group-hover:scale-110" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  {social.label}
+                </span>
               </a>
             ))}
           </div>

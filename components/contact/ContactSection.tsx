@@ -31,7 +31,7 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
 
         <div className="mt-10 reveal">
           <Magnetic>
-            <ArrowButton href={`mailto:${site.email}`} variant="dark" className="px-7 py-3.5 text-base">
+            <ArrowButton href={`mailto:${site.email}`} variant="dark" className="cta-standout px-7 py-3.5 text-base">
               {dictionary.contact.cta}
             </ArrowButton>
           </Magnetic>
