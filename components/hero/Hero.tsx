@@ -113,35 +113,37 @@ export function Hero({
           </div>
 
           <div ref={copyRef} className="relative z-40 flex w-full max-w-[430px] flex-col sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-auto min-[920px]:max-w-[320px] min-[920px]:-translate-y-1/2">
-            <p className="text-[1.7rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
+            <p className="font-display text-[clamp(1.9rem,2.4vw,2.6rem)] font-semibold uppercase leading-[1.05] tracking-[-0.03em] text-ink">
               {dictionary.hero.role}
             </p>
-            <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">
+            <p className="mt-4 max-w-[34ch] text-base leading-[1.55] text-ink/75">
               {dictionary.hero.tagline}
             </p>
-            <div className="mt-7 flex flex-col items-start gap-5">
-              <Magnetic>
-                <ArrowButton href="#contact" variant="dark" className="px-6 py-3">
-                  {dictionary.hero.cta}
-                </ArrowButton>
-              </Magnetic>
-              <div className="flex items-center gap-5">
-                {site.socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
-                  >
-                    {social.label}
-                    {social.icon === 'github' ? (
-                      <span aria-hidden="true" className="text-[0.85em]">
-                        ↗
-                      </span>
-                    ) : null}
-                  </a>
-                ))}
-              </div>
+            <Magnetic className="mt-6 w-full">
+              <ArrowButton
+                href="#contact"
+                variant="dark"
+                className="w-full justify-between px-5 py-3.5 text-base"
+              >
+                {dictionary.hero.cta}
+              </ArrowButton>
+            </Magnetic>
+            <div className="mt-5 flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">
+              {site.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                >
+                  {social.label}
+                  {social.icon === 'github' ? (
+                    <span aria-hidden="true" className="text-[0.85em]">
+                      ↗
+                    </span>
+                  ) : null}
+                </a>
+              ))}
             </div>
           </div>
         </div>
