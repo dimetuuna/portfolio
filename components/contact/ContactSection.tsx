@@ -3,6 +3,7 @@ import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { SplitText } from '@/components/motion/SplitText';
 import { Magnetic } from '@/components/motion/Magnetic';
+import { ScrollPulse } from '@/components/motion/ScrollPulse';
 
 export function ContactSection({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   return (
@@ -29,13 +30,13 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
           {dictionary.contact.body}
         </p>
 
-        <div className="mt-10 reveal">
+        <ScrollPulse className="mt-10 reveal">
           <Magnetic>
             <ArrowButton href={`mailto:${site.email}`} variant="dark" className="cta-standout px-7 py-3.5 text-base">
               {dictionary.contact.cta}
             </ArrowButton>
           </Magnetic>
-        </div>
+        </ScrollPulse>
 
         <a
           href={`mailto:${site.email}`}
