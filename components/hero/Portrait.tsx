@@ -55,6 +55,7 @@ export function Portrait({
 }) {
   const fallback = <Monogram name={name} />;
   const videoRef = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -62,21 +63,43 @@ export function Portrait({
     const video = videoRef.current;
     if (!video) return;
 
-    const started = video.play();
-    if (started && typeof started.then === 'function') {
-      started.then(() => setPlaying(true)).catch(() => {});
-    } else {
-      setPlaying(!video.paused);
-    }
+    const play = () => {
+      const started = video.play();
+      if (started && typeof started.then === 'function') {
+        started.then(() => setPlaying(true)).catch(() => {});
+      } else {
+        setPlaying(!video.paused);
+      }
+    };
+
+    play();
+
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!userPaused.current) play();
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
   }, [hasAsset, failed]);
 
   const toggle = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
+      userPaused.current = false;
       const started = video.play();
       if (started && typeof started.catch === 'function') void started.catch(() => {});
     } else {
+      userPaused.current = true;
       video.pause();
     }
   };
@@ -92,6 +115,7 @@ export function Portrait({
           <video
             ref={videoRef}
             src={src}
+            poster="/images/portrait-poster.webp"
             autoPlay
             muted
             loop

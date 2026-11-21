@@ -18,14 +18,16 @@ function HeroName() {
         <span
           key={part}
           aria-hidden="true"
-          className={`inline-block overflow-hidden align-bottom ${index === 0 ? 'mr-[0.12em]' : ''}`}
+          className={`inline-block align-bottom ${
+            index === 0
+              ? 'hero-plate mr-[0.12em] overflow-hidden bg-ink px-[0.08em] py-[0.02em]'
+              : 'overflow-hidden'
+          }`}
         >
           <span
             data-reveal
             className={`hero-word inline-block ${
-              index === 0
-                ? 'bg-ink px-[0.08em] py-[0.02em] text-paper'
-                : 'text-ink hero-word-2'
+              index === 0 ? 'text-paper' : 'text-ink hero-word-2'
             }`}
           >
             {part}

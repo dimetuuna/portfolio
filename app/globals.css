@@ -161,6 +161,19 @@ button:focus-visible,
   box-shadow: 0 0 0 5px var(--color-ink);
 }
 
+@keyframes plate-print {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-plate {
+  animation: plate-print 0.5s var(--ease-out) both;
+}
+
 @keyframes hero-name {
   from {
     transform: translateY(110%);
@@ -171,24 +184,26 @@ button:focus-visible,
 }
 
 .hero-word {
-  animation: hero-name 0.9s var(--ease-out) both;
+  animation: hero-name 0.75s var(--ease-out) 0.12s both;
 }
 
 .hero-word-2 {
-  animation-delay: 0.12s;
+  animation-delay: 0.24s;
 }
 
 @keyframes portrait-reveal {
   from {
     opacity: 0;
+    transform: translateY(14px) scale(1.015);
   }
   to {
     opacity: 1;
+    transform: none;
   }
 }
 
 .portrait-reveal {
-  animation: portrait-reveal 0.6s var(--ease-out) 0.02s both;
+  animation: portrait-reveal 0.7s var(--ease-out) 0.3s both;
 }
 
 @keyframes page-in {
@@ -271,19 +286,6 @@ button:focus-visible,
   animation: panel-in 0.35s var(--ease-out) both;
 }
 
-@keyframes ghost-drift {
-  from {
-    transform: translate3d(-1.5%, 0, 0);
-  }
-  to {
-    transform: translate3d(1.5%, 0, 0);
-  }
-}
-
-.ghost-word {
-  animation: ghost-drift 16s ease-in-out infinite alternate;
-}
-
 @keyframes split-in {
   from {
     transform: translateY(110%);
@@ -299,17 +301,14 @@ button:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-plate,
   .hero-word,
   .portrait-reveal,
   .page-in,
   .reveal,
   .card-in,
   .panel-in,
-  .ghost-word,
-  .split-word,
-  .cloud-a,
-  .cloud-c,
-  .cloud-e {
+  .split-word {
     animation: none;
   }
 
