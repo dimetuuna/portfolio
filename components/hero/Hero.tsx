@@ -13,7 +13,7 @@ function HeroName() {
   return (
     <h1
       aria-label={site.fullName}
-      className="relative z-10 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-[0.85] tracking-[-0.015em]"
+      className="relative z-10 whitespace-nowrap text-center font-display text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-[0.85] tracking-[-0.015em] min-[920px]:mb-[50px]"
     >
       {parts.map((part, index) => (
         <span
@@ -94,12 +94,12 @@ export function Hero({
     <section
       id="hero"
       data-locale={locale}
-      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2 min-[920px]:pt-4"
+      className="relative flex min-h-[calc(100dvh-77px)] flex-col overflow-hidden px-5 pb-8 pt-10 min-[640px]:px-8 min-[920px]:min-h-[calc(100dvh-80px)] min-[920px]:px-12 min-[920px]:pb-2 min-[920px]:pt-4 min-[1200px]:px-[100px]"
     >
-      <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
+      <div className="relative mx-auto flex w-full max-w-[1180px] flex-1 flex-col min-[1200px]:max-w-none">
         <HeroName />
 
-        <div ref={rowRef} className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:mt-1 min-[920px]:block">
+        <div ref={rowRef} className="relative mt-3 flex flex-1 flex-col items-start gap-8 min-[920px]:mt-0 min-[920px]:block">
           <div className="w-full min-[920px]:absolute min-[920px]:inset-y-0 min-[920px]:left-[300px] min-[920px]:right-0 min-[920px]:w-auto">
             <div ref={plateRef} className="mx-auto aspect-square w-full max-w-[430px] overflow-hidden rounded-xl min-[920px]:absolute min-[920px]:right-0 min-[920px]:top-0 min-[920px]:h-full min-[920px]:w-auto min-[920px]:max-w-none">
               <Portrait
@@ -153,5 +153,6 @@ export function Hero({
     </section>
   );
 }
+
 
 
