@@ -72,37 +72,35 @@ export function Hero({
             </div>
           </div>
 
-          <div className="relative z-40 flex w-full max-w-[340px] flex-col gap-10 pt-2 min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:w-[300px] min-[920px]:-translate-y-1/2 min-[920px]:pt-0 min-[960px]:left-4 min-[1100px]:w-[320px]">
-            <div>
-              <p className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-ink">
-                {dictionary.hero.role}
-              </p>
-              <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">
-                {dictionary.hero.tagline}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
-                <Magnetic>
-                  <ArrowButton href="#contact" variant="dark">
-                    {dictionary.hero.cta}
-                  </ArrowButton>
-                </Magnetic>
-                <div className="flex items-center gap-4">
-                  {site.socials.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
-                    >
-                      {social.label}
-                      {social.icon === 'github' ? (
-                        <span aria-hidden="true" className="text-[0.85em]">
-                          ↗
-                        </span>
-                      ) : null}
-                    </a>
-                  ))}
-                </div>
+          <div className="relative z-40 flex w-full max-w-[430px] flex-col border-t border-line pt-6 sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-[300px] min-[920px]:-translate-y-1/2 min-[920px]:pt-5 min-[1100px]:w-[320px]">
+            <p className="text-[1.7rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
+              {dictionary.hero.role}
+            </p>
+            <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink/75">
+              {dictionary.hero.tagline}
+            </p>
+            <div className="mt-7 flex flex-col items-start gap-5">
+              <Magnetic>
+                <ArrowButton href="#contact" variant="dark" className="px-6 py-3">
+                  {dictionary.hero.cta}
+                </ArrowButton>
+              </Magnetic>
+              <div className="flex items-center gap-5">
+                {site.socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 text-xs font-medium text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                  >
+                    {social.label}
+                    {social.icon === 'github' ? (
+                      <span aria-hidden="true" className="text-[0.85em]">
+                        ↗
+                      </span>
+                    ) : null}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
