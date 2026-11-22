@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import { List, X } from '@phosphor-icons/react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { useScrollRoot } from './ScrollRoot';
-import { ArrowButton } from '@/components/ui/ArrowButton';
 import { LocaleSwitch } from './LocaleSwitch';
 import { NavLinks } from './NavLinks';
 
@@ -85,7 +84,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                   type="button"
                   aria-label={dictionary.nav.close}
                   onClick={() => setOpen(false)}
-                  className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink cursor-pointer"
                 >
                   <X aria-hidden="true" size={20} />
                 </button>
@@ -96,6 +95,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                   <NavLinks
                     dictionary={dictionary}
                     variant="stacked"
+                    stagger
                     onNavigate={() => setOpen(false)}
                   />
                   <LocaleSwitch
@@ -104,10 +104,6 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                     onNavigate={() => setOpen(false)}
                   />
                 </div>
-
-                <ArrowButton href="#contact" onClick={() => setOpen(false)}>
-                  {dictionary.nav.talk}
-                </ArrowButton>
               </div>
             </div>,
             document.body,
@@ -116,3 +112,9 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
     </>
   );
 }
+
+
+
+
+
+

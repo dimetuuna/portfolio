@@ -6,11 +6,13 @@ export function NavLinks({
   onNavigate,
   variant = 'inline',
   tone = 'light',
+  stagger = false,
 }: {
   dictionary: Dictionary;
   onNavigate?: () => void;
   variant?: 'inline' | 'stacked';
   tone?: 'light' | 'dark';
+  stagger?: boolean;
 }) {
   const stacked = variant === 'stacked';
   const links = [
@@ -21,7 +23,7 @@ export function NavLinks({
 
   return (
     <div className={stacked ? 'flex flex-col items-start gap-1' : 'flex items-center gap-6'}>
-      {links.map((link) => (
+      {links.map((link, index) => (
         <a
           key={link.href}
           href={link.href}
@@ -32,7 +34,9 @@ export function NavLinks({
               ? 'inline-flex min-h-11 items-center font-display text-[clamp(2rem,9vw,3.5rem)] font-semibold uppercase leading-[1.05] tracking-[-0.04em] text-ink'
               : 'inline-flex min-h-11 items-center text-sm font-medium transition-colors',
             !stacked && (tone === 'dark' ? 'text-paper/80 hover:text-paper' : 'text-ink/80 hover:text-ink'),
+            stagger && 'menu-item-in',
           )}
+          style={stagger ? { animationDelay: `${index * 70}ms` } : undefined}
         >
           {link.label}
         </a>

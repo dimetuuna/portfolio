@@ -33,8 +33,7 @@ test('mobile menu is viewport-fixed, dismisses and is reachable', async ({ page 
   await expect(dialog).toBeVisible();
   expect(await dialog.boundingBox()).toMatchObject({ x: 0, y: 0, width: 390, height: 844 });
   await expect(dialog.getByRole('button', { name: /Close/ })).toBeVisible();
-  await expect(dialog.getByRole('link', { name: /Let's Talk/ })).toBeVisible();
-
+  await expect(dialog.getByRole('link', { name: /Work/ })).toBeVisible();
   await page.getByRole('link', { name: /Work/ }).click();
   await expect(dialog).toBeHidden();
 
