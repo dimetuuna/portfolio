@@ -37,13 +37,6 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
             </ArrowButton>
           </Magnetic>
         </ScrollPulse>
-
-        <a
-          href={`mailto:${site.email}`}
-          className="mt-5 text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
-        >
-          {site.email}
-        </a>
       </div>
     </section>
   );
