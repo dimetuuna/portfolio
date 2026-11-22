@@ -6,6 +6,7 @@ import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { Portrait } from './Portrait';
+import { ScrollPulse } from '@/components/motion/ScrollPulse';
 
 function HeroName() {
   const parts = [site.firstName, site.lastName];
@@ -121,22 +122,24 @@ export function Hero({
             <p className="mt-4 max-w-[34ch] text-base leading-[1.55] text-ink/75">
               {dictionary.hero.tagline}
             </p>
-            <Magnetic className="mt-6 w-full">
-              <ArrowButton
-                href="#contact"
-                variant="dark"
-                className="w-full justify-between px-5 py-3.5 text-base"
-              >
-                {dictionary.hero.cta}
-              </ArrowButton>
-            </Magnetic>
+            <ScrollPulse className="mt-6 w-full">
+              <Magnetic className="w-full">
+                <ArrowButton
+                  href="#contact"
+                  variant="dark"
+                  className="cta-standout w-full justify-between px-5 py-3.5 text-base"
+                >
+                  {dictionary.hero.cta}
+                </ArrowButton>
+              </Magnetic>
+            </ScrollPulse>
             <div className="mt-5 flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">
               {site.socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                  className="inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-2 py-1 underline-offset-4 transition-all duration-200 hover:bg-ink hover:text-paper hover:underline"
                 >
                   {social.label}
                   {social.icon === 'github' ? (
