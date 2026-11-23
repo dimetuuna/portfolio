@@ -70,7 +70,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
         <List aria-hidden="true" size={20} />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           {dictionary.nav.menu}
         </span>
