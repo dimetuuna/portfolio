@@ -15,11 +15,11 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
 
         <div className="mt-12 grid gap-12 min-[920px]:grid-cols-[0.72fr_1.28fr] min-[920px]:gap-20">
           <div className="min-[920px]:sticky min-[920px]:top-24 min-[920px]:self-start">
-            <p className="max-w-[380px] text-sm leading-relaxed text-muted">
+            <p className="max-w-full text-sm leading-relaxed text-muted min-[920px]:max-w-[380px]">
               {dictionary.stack.intro}
             </p>
 
-            <div className="mt-10 max-w-[380px]">
+            <div className="mt-10 max-w-full min-[920px]:max-w-[380px]">
               <h3 className="text-[11px] uppercase tracking-[0.18em] text-muted">
                 {dictionary.stack.spoken}
               </h3>
