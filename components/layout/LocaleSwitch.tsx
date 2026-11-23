@@ -35,7 +35,7 @@ export function LocaleSwitch({
     <div
       role="group"
       aria-label={dictionary.common.localeLabel}
-      className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-paper/70 px-2.5 py-1 text-[11px] font-medium"
+      className="group relative inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-paper/70 px-2.5 py-1 text-[11px] font-medium"
     >
       {options.map((option, index) => {
         const active = option.code === locale;
@@ -63,6 +63,12 @@ export function LocaleSwitch({
           </span>
         );
       })}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+      >
+        {dictionary.common.localeLabel}
+      </span>
     </div>
   );
 }
