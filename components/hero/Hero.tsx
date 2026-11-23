@@ -114,11 +114,14 @@ export function Hero({
           </div>
 
           <div ref={copyRef} className="relative z-40 flex w-full max-w-[430px] flex-col sm:mx-auto min-[920px]:absolute min-[920px]:left-0 min-[920px]:top-1/2 min-[920px]:mx-0 min-[920px]:w-auto min-[920px]:max-w-none min-[920px]:-translate-y-1/2">
-            <p className="font-display text-[clamp(2rem,2.6vw,2.9rem)] font-black uppercase leading-[1.05] tracking-[-0.03em] text-ink">
+            <p className="text-sm text-ink/60">
+              {dictionary.hero.greeting}
+            </p>
+            <p className="mt-1 font-display text-[clamp(2rem,2.6vw,2.9rem)] font-black uppercase leading-[1.05] tracking-[-0.03em] text-ink">
               {dictionary.hero.role}
             </p>
             <p className="mt-4 max-w-[34ch] text-base leading-[1.55] text-ink/75">
-              {dictionary.hero.tagline}
+              {dictionary.hero.description}
             </p>
             <ArrowButton
               href="#contact"

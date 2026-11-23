@@ -17,8 +17,11 @@ export const en = {
   },
   status: { available: 'Open to new projects' },
   hero: {
+    greeting: 'Hi, I’m Pablo.',
     role: 'Front-end Developer',
     tagline: 'Fast, responsive interfaces from design.',
+    description:
+      'Front-end developer in training, focused on building responsive web interfaces with HTML, CSS, JavaScript and React. I enjoy turning designs into clean, accessible and functional web experiences.',
     cta: "Let's work together",
   },
   work: {
