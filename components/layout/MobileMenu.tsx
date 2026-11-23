@@ -65,9 +65,15 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
         aria-controls={open ? 'mobile-menu' : undefined}
         aria-label={dictionary.nav.menu}
         onClick={() => setOpen(true)}
-        className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper text-ink min-[920px]:hidden cursor-pointer"
+        className="group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-paper text-ink min-[920px]:hidden"
       >
         <List aria-hidden="true" size={20} />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+          {dictionary.nav.menu}
+        </span>
       </button>
 
       {open

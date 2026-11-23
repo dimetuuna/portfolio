@@ -29,10 +29,16 @@ export function ThemeToggle({ dictionary }: { dictionary: Dictionary }) {
       onClick={toggle}
       aria-label={dictionary.common.theme}
       className={cn(
-        'inline-flex size-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink',
+        'group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink',
       )}
     >
       {dark ? <Sun aria-hidden="true" size={17} /> : <Moon aria-hidden="true" size={17} />}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-[10px] text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+      >
+        {dictionary.common.theme}
+      </span>
     </button>
   );
 }
