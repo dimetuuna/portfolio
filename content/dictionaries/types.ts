@@ -52,6 +52,7 @@ export interface Dictionary {
     service: string;
     timeline: string;
     tools: string;
+    learned: string;
     skipToContent: string;
     notFoundTitle: string;
     notFoundBody: string;

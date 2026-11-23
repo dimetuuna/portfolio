@@ -50,6 +50,8 @@ describe('content model', () => {
     for (const project of projects) {
       expect(project.summary.en.length).toBeGreaterThan(40);
       expect(project.summary.es.length).toBeGreaterThan(40);
+      expect(project.learned.en.length).toBeGreaterThan(20);
+      expect(project.learned.es.length).toBeGreaterThan(20);
       expect(project.services.en.length).toBeGreaterThan(0);
       expect(project.services.es.length).toBe(project.services.en.length);
       expect(project.repoUrl).toMatch(/^https:\/\/github\.com\/dimetuuna\//);

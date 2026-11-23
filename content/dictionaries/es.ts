@@ -64,6 +64,7 @@ export const es = {
     service: 'Servicio',
     timeline: 'Contexto',
     tools: 'Herramientas',
+    learned: 'Qué aprendí',
     skipToContent: 'Saltar al contenido',
     notFoundTitle: 'Página no encontrada',
     notFoundBody: 'La página que buscas no existe.',

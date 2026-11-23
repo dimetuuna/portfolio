@@ -94,6 +94,11 @@ export function ProjectDetail({
 
         <ProjectGallery project={project} />
 
+        <section className="mt-12 max-w-[720px]">
+          <h2 className="eyebrow text-muted mb-3">{dictionary.common.learned}</h2>
+          <p className="text-base leading-relaxed text-ink/80">{project.learned[locale]}</p>
+        </section>
+
         <Link
           href={`/${locale}/work/${nextProject.slug}`}
           onMouseMove={movePreview}

@@ -21,6 +21,7 @@ export interface Project {
   category: ProjectCategory;
   tags: string[];
   summary: Record<Locale, string>;
+  learned: Record<Locale, string>;
   services: Record<Locale, string[]>;
   timeline: string;
   tools: ToolId[];
@@ -41,6 +42,10 @@ export const projects: Project[] = [
     summary: {
       en: 'A country explorer with search, region filters, detail pages and a persistent light/dark theme, built with React, TypeScript and the REST Countries API.',
       es: 'Un explorador de países con búsqueda, filtros por región, páginas de detalle y tema claro/oscuro persistente, hecho con React, TypeScript y la API REST Countries.',
+    },
+    learned: {
+      en: 'How to fetch and combine REST data, type API responses in TypeScript, and keep a theme preference in localStorage without a framework.',
+      es: 'Cómo obtener y combinar datos REST, tipar respuestas de API en TypeScript y mantener una preferencia de tema en localStorage sin framework.',
     },
     services: {
       en: ['Front-end Development', 'API Integration'],
@@ -67,6 +72,10 @@ export const projects: Project[] = [
       en: 'A responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
       es: 'Un formulario de suscripción por pasos con validación, selección de plan y resumen final, hecho con Vite y TypeScript sin framework de UI.',
     },
+    learned: {
+      en: 'How to manage multi-step state and validation by hand, and how much accessibility work a form needs before any library touches it.',
+      es: 'Cómo gestionar estado y validación de un formulario por pasos a mano, y cuánto trabajo de accesibilidad necesita antes de que cualquier librería intervenga.',
+    },
     services: {
       en: ['Front-end Development', 'Accessible Forms'],
       es: ['Desarrollo Front-end', 'Formularios Accesibles'],
@@ -89,6 +98,10 @@ export const projects: Project[] = [
       en: 'A responsive weather app with autocomplete search, 7-day and hourly forecasts, unit switching, geolocation and localStorage persistence, built with vanilla JavaScript and Vite.',
       es: 'Una app del tiempo responsive con búsqueda autocompletada, pronóstico de 7 días y por horas, cambio de unidades, geolocalización y persistencia en localStorage, hecha con JavaScript vanilla y Vite.',
     },
+    learned: {
+      en: 'How to handle async data, loading and error states, and how to map weather codes to readable UI.',
+      es: 'Cómo manejar datos asíncronos, estados de carga y error, y cómo mapear códigos de tiempo a una interfaz legible.',
+    },
     services: {
       en: ['Front-end Development', 'API Integration', 'Accessibility'],
       es: ['Desarrollo Front-end', 'Integración de API', 'Accesibilidad'],
@@ -110,6 +123,10 @@ export const projects: Project[] = [
     summary: {
       en: 'A Rock Paper Scissors game with score persistence and a rules modal, built with React and Vite from a Frontend Mentor challenge.',
       es: 'Un juego de piedra, papel o tijera con puntuación persistente y modal de reglas, hecho con React y Vite a partir de un reto de Frontend Mentor.',
+    },
+    learned: {
+      en: 'How to model game state in React, persist a score with localStorage, and build an accessible modal.',
+      es: 'Cómo modelar el estado de un juego en React, persistir una puntuación con localStorage y construir un modal accesible.',
     },
     services: {
       en: ['Front-end Development', 'State Management'],
@@ -136,6 +153,10 @@ export const projects: Project[] = [
       en: 'A responsive intro section with dropdown navigation for desktop and mobile, semantic HTML, modern CSS and vanilla JavaScript for menus and focus states.',
       es: 'Una sección introductoria responsive con navegación desplegable en escritorio y móvil, HTML semántico, CSS moderno y JavaScript vanilla para menús y estados de foco.',
     },
+    learned: {
+      en: 'How to build responsive dropdown navigation with semantic HTML and vanilla JavaScript, managing focus and keyboard.',
+      es: 'Cómo construir una navegación desplegable responsive con HTML semántico y JavaScript vanilla, gestionando foco y teclado.',
+    },
     services: {
       en: ['Front-end Development', 'Responsive Navigation'],
       es: ['Desarrollo Front-end', 'Navegación Responsive'],
@@ -157,6 +178,10 @@ export const projects: Project[] = [
     summary: {
       en: 'A responsive blog preview card with semantic HTML, modern CSS, hover/focus states, fluid typography and accessible markup.',
       es: 'Una tarjeta de vista previa de blog responsive con HTML semántico, CSS moderno, estados hover/focus, tipografía fluida y marcado accesible.',
+    },
+    learned: {
+      en: 'How to refine spacing, typography and hover/focus states on a small component until it feels finished.',
+      es: 'Cómo refinar espaciado, tipografía y estados hover/focus en un componente pequeño hasta que se sienta terminado.',
     },
     services: {
       en: ['Front-end Development', 'Accessible Markup'],

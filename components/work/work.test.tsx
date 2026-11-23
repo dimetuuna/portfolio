@@ -13,6 +13,7 @@ const mockProject: Project = {
   category: 'real',
   tags: ['React', 'TypeScript'],
   summary: { en: 'Summary', es: 'Resumen' },
+  learned: { en: 'Learned', es: 'Aprendido' },
   services: { en: ['Front-end Development'], es: ['Desarrollo Front-end'] },
   timeline: 'Frontend Mentor',
   tools: ['react', 'typescript', 'vercel'],

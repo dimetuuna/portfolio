@@ -64,6 +64,7 @@ export const en = {
     service: 'Service',
     timeline: 'Context',
     tools: 'Tools',
+    learned: 'What I learned',
     skipToContent: 'Skip to content',
     notFoundTitle: 'Page not found',
     notFoundBody: 'The page you are looking for does not exist.',
