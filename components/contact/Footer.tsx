@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import { site } from '@/content/site';
-import type { Dictionary, Locale } from '@/content/dictionaries/types';
+import type { Dictionary } from '@/content/dictionaries/types';
 import { SocialIcon } from '@/components/ui/SocialIcon';
-import { LocaleSwitch } from '@/components/layout/LocaleSwitch';
-import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
-export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
+export function Footer({ dictionary }: { dictionary: Dictionary }) {
   const year = new Date().getFullYear();
 
   return (
@@ -38,8 +36,6 @@ export function Footer({ locale, dictionary }: { locale: Locale; dictionary: Dic
               </a>
             ))}
           </div>
-          <ThemeToggle dictionary={dictionary} />
-          <LocaleSwitch locale={locale} dictionary={dictionary} />
           <Link
             href="#main"
             aria-label={dictionary.common.backToTop}

@@ -27,7 +27,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <StackSection locale={raw} dictionary={dictionary} />
         <ContactSection locale={raw} dictionary={dictionary} />
       </main>
-      <Footer locale={raw} dictionary={dictionary} />
+      <Footer dictionary={dictionary} />
     </>
   );
 }

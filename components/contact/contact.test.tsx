@@ -21,10 +21,9 @@ describe('contact', () => {
     );
   });
 
-  it('renders the footer with rights and locale switch', () => {
-    render(<Footer locale="en" dictionary={en} />);
+  it('renders the footer with rights and socials', () => {
+    render(<Footer dictionary={en} />);
     expect(screen.getByText(/Pablo Bermejo Pérez/)).toBeVisible();
-    expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('href', '/es');
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/dimetuuna',
