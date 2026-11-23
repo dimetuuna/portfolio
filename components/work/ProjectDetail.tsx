@@ -107,7 +107,7 @@ export function ProjectDetail({
           <span
             ref={previewRef}
             aria-hidden="true"
-            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] -translate-x-1/2 -translate-y-[calc(100%+16px)] scale-95 overflow-hidden rounded-xl bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 lg:block"
+            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] -translate-x-1/2 -translate-y-[calc(100%+16px)] scale-95 overflow-hidden rounded-xl bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 md:block"
           >
             <AdaptiveImage
               src={nextProject.cover}
