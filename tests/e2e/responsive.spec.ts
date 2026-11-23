@@ -49,7 +49,7 @@ test('mobile menu is viewport-fixed, dismisses and is reachable', async ({ page 
   await page.keyboard.press('Escape');
 
   await root.evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  await expect(page.getByRole('link', { name: /Email me/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Contact me/ })).toBeVisible();
 });
 
 test('locale switch preserves the project route in both directions', async ({ page }) => {

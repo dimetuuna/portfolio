@@ -17,7 +17,7 @@ test('reduced motion keeps all content visible', async ({ page, browserName }) =
   await page.goto('/en');
   await expect(page.getByRole('heading', { level: 1, name: 'Pablo Bermejo Pérez' })).toBeVisible();
   await page.locator('[data-testid="scroll-root"]').evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  await expect(page.getByRole('heading', { level: 2, name: /Have a web or an app in mind/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: /Have a project in mind/i })).toBeVisible();
   const revealAnimation = await page
     .locator('.reveal')
     .first()

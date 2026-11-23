@@ -49,9 +49,9 @@ export const es = {
     spoken: 'Idiomas',
   },
   contact: {
-    heading: '¿Tienes una web o una app en mente?',
-    body: 'Cuéntame qué necesitas y lo convierto en una interfaz clara y responsive, lista para publicar.',
-    cta: 'Escríbeme',
+    heading: '¿Tienes un proyecto en mente?',
+    body: 'Estoy abierto a oportunidades de trabajo, colaboraciones y proyectos freelance. Puedes escribirme y hablamos.',
+    cta: 'Contáctame',
     emailLabel: 'Email',
     rights: 'Todos los derechos reservados.',
   },
@@ -75,5 +75,6 @@ export const es = {
     pausePortrait: 'Pausar la animación del retrato',
     mainContent: 'Contenido principal',
     theme: 'Tema',
+    comingSoon: 'próximamente',
   },
 } satisfies Dictionary;

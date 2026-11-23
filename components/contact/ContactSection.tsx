@@ -37,6 +37,19 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
             </ArrowButton>
           </Magnetic>
         </ScrollPulse>
+
+        <p className="mt-6 text-sm text-ink/60">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+          >
+            GitHub
+          </a>
+          <span className="mx-2 text-ink/30">·</span>
+          <span>LinkedIn ({dictionary.common.comingSoon})</span>
+        </p>
       </div>
     </section>
   );
