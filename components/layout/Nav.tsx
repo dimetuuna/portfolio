@@ -7,6 +7,7 @@ import { useScrollRoot } from './ScrollRoot';
 import { LocaleSwitch } from './LocaleSwitch';
 import { MobileMenu } from './MobileMenu';
 import { NavLinks } from './NavLinks';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
@@ -60,6 +61,9 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden md:block">
             <LocaleSwitch locale={locale} dictionary={dictionary} />
+          </div>
+          <div className="hidden min-[640px]:block">
+            <ThemeToggle dictionary={dictionary} />
           </div>
           <MobileMenu locale={locale} dictionary={dictionary} />
         </div>

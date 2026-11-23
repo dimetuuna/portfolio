@@ -71,5 +71,6 @@ export const es = {
     playPortrait: 'Reproducir la animación del retrato',
     pausePortrait: 'Pausar la animación del retrato',
     mainContent: 'Contenido principal',
+    theme: 'Tema',
   },
 } satisfies Dictionary;

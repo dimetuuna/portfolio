@@ -114,7 +114,7 @@ export function ProjectDetail({
             />
           </span>
           <span>
-            <span className="eyebrow block">{dictionary.common.nextProject}</span>
+            <span className="eyebrow block text-muted">{dictionary.common.nextProject}</span>
             <span className="mt-2 block font-display text-3xl font-medium uppercase tracking-[-0.04em]">
               {nextProject.title}
             </span>
@@ -127,6 +127,7 @@ export function ProjectDetail({
     </main>
   );
 }
+
 
 
 

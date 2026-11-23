@@ -71,5 +71,6 @@ export const en = {
     playPortrait: 'Play portrait animation',
     pausePortrait: 'Pause portrait animation',
     mainContent: 'Main content',
+    theme: 'Theme',
   },
 } satisfies Dictionary;

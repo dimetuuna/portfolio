@@ -27,15 +27,15 @@ export function ProjectMeta({
   return (
     <dl className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
       <div>
-        <dt className="eyebrow">{dictionary.common.service}</dt>
+        <dt className="eyebrow text-muted">{dictionary.common.service}</dt>
         <dd className="mt-2 text-sm text-ink">{project.services[locale].join(', ')}</dd>
       </div>
       <div>
-        <dt className="eyebrow">{dictionary.common.timeline}</dt>
+        <dt className="eyebrow text-muted">{dictionary.common.timeline}</dt>
         <dd className="mt-2 text-sm text-ink">{project.timeline}</dd>
       </div>
       <div>
-        <dt className="eyebrow">{dictionary.common.tools}</dt>
+        <dt className="eyebrow text-muted">{dictionary.common.tools}</dt>
         <dd className="mt-2 flex flex-wrap gap-2">
           {project.tools.map((tool) => (
             <span
@@ -50,3 +50,4 @@ export function ProjectMeta({
     </dl>
   );
 }
+

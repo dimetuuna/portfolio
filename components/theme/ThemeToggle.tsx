@@ -1,0 +1,38 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Moon, Sun } from '@phosphor-icons/react';
+import { cn } from '@/lib/cn';
+import type { Dictionary } from '@/content/dictionaries/types';
+
+export function ThemeToggle({ dictionary }: { dictionary: Dictionary }) {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const id = setTimeout(() => setDark(document.documentElement.classList.contains('dark')), 0);
+    return () => clearTimeout(id);
+  }, []);
+
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    document.documentElement.style.colorScheme = next ? 'dark' : 'light';
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {}
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dictionary.common.theme}
+      className={cn(
+        'inline-flex size-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink',
+      )}
+    >
+      {dark ? <Sun aria-hidden="true" size={17} /> : <Moon aria-hidden="true" size={17} />}
+    </button>
+  );
+}

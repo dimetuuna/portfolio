@@ -7,6 +7,7 @@ import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { useScrollRoot } from './ScrollRoot';
 import { LocaleSwitch } from './LocaleSwitch';
 import { NavLinks } from './NavLinks';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const [open, setOpen] = useState(false);
@@ -98,6 +99,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                     stagger
                     onNavigate={() => setOpen(false)}
                   />
+                  <ThemeToggle dictionary={dictionary} />
                   <LocaleSwitch
                     locale={locale}
                     dictionary={dictionary}

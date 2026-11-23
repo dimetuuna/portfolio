@@ -19,7 +19,7 @@ function ExperienceRow({
   return (
     <div
       data-testid={testId}
-      className="grid gap-2 border-b border-white/10 py-6 md:grid-cols-[1.1fr_1.2fr_auto] md:items-baseline"
+      className="grid gap-2 border-b border-white/10 py-6 dark:border-ink/10 md:grid-cols-[1.1fr_1.2fr_auto] md:items-baseline"
     >
       <p className="font-medium text-paper">{item.company}</p>
       <div>
@@ -35,7 +35,7 @@ export function ExperienceSection({ locale, dictionary }: { locale: Locale; dict
   return (
     <section
       id="experience"
-      className="scroll-mt-[80px] bg-night px-5 py-20 text-paper min-[640px]:px-8 min-[920px]:px-12 min-[1024px]:px-[120px] lg:py-28"
+      className="scroll-mt-[80px] bg-night px-5 py-20 text-paper min-[640px]:px-8 min-[920px]:px-12 min-[1024px]:px-[120px] dark:border-ink/10 lg:py-28"
     >
       <div className="mx-auto max-w-[1180px] min-[1024px]:max-w-none">
         <SectionHeading

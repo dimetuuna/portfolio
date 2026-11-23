@@ -62,5 +62,6 @@ export interface Dictionary {
     playPortrait: string;
     pausePortrait: string;
     mainContent: string;
+    theme: string;
   };
 }

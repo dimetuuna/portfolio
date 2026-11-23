@@ -18,7 +18,7 @@ export default function NotFound() {
       className="grid min-h-[80dvh] place-items-center bg-paper p-8 text-center"
     >
       <div>
-        <p className="eyebrow">404</p>
+        <p className="eyebrow text-muted">404</p>
         <h1 className="mt-4 font-display text-5xl font-semibold">{dictionary.common.notFoundTitle}</h1>
         <p className="mt-3 text-muted">{dictionary.common.notFoundBody}</p>
         <Link className="mt-8 inline-flex underline" href={`/${locale}`}>
