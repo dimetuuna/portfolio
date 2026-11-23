@@ -32,26 +32,27 @@ export function ProjectDetail({
     const preview = previewRef.current;
     if (!preview) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(130, Math.min(rect.width - 130, event.clientX - rect.left));
-    preview.style.left = `${x}px`;
-    preview.style.top = `${event.clientY - rect.top}px`;
+    const x = Math.min(rect.width - 256, event.clientX - rect.left + 16);
+    const y = Math.min(rect.height - 160, event.clientY - rect.top + 16);
+    preview.style.left = `${Math.max(0, x)}px`;
+    preview.style.top = `${Math.max(0, y)}px`;
   };
 
   return (
     <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 min-[640px]:px-8 min-[920px]:px-12 min-[1024px]:px-[120px]">
       <div className="mx-auto max-w-[1180px] min-[1024px]:max-w-none">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-          <Link
-            href={`/${locale}#work`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-ink"
-          >
-            <ArrowLeft aria-hidden="true" size={16} />
-            {dictionary.common.back}
-          </Link>
           <div className="flex items-center gap-2">
+            <Link
+              href={`/${locale}#work`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-ink"
+            >
+              <ArrowLeft aria-hidden="true" size={16} />
+              {dictionary.common.back}
+            </Link>
             <StatusPill label={dictionary.status.available} />
-            <LocaleSwitch locale={locale} dictionary={dictionary} />
           </div>
+          <LocaleSwitch locale={locale} dictionary={dictionary} />
         </div>
 
         <header className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
@@ -107,7 +108,7 @@ export function ProjectDetail({
           <span
             ref={previewRef}
             aria-hidden="true"
-            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] -translate-x-1/2 -translate-y-[calc(100%+16px)] scale-95 overflow-hidden rounded-xl bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 lg:block"
+            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] scale-95 overflow-hidden rounded-xl bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 lg:block"
           >
             <AdaptiveImage
               src={nextProject.cover}
