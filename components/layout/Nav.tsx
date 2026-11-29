@@ -4,10 +4,10 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { useScrollRoot } from './ScrollRoot';
-import { LocaleSwitch } from './LocaleSwitch';
 import { MobileMenu } from './MobileMenu';
 import { NavLinks } from './NavLinks';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { LocaleToggle } from './LocaleToggle';
 
 const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
@@ -59,13 +59,11 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
           <NavLinks dictionary={dictionary} tone={overDark ? 'dark' : 'light'} />
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <div className="hidden md:block">
-            <LocaleSwitch locale={locale} dictionary={dictionary} />
-          </div>
+          <LocaleToggle locale={locale} dictionary={dictionary} />
           <div className="hidden min-[640px]:block">
             <ThemeToggle dictionary={dictionary} />
           </div>
-          <MobileMenu locale={locale} dictionary={dictionary} />
+          <MobileMenu dictionary={dictionary} />
         </div>
       </div>
     </nav>

@@ -1,12 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AdaptiveImage } from './AdaptiveImage';
 import { ArrowButton } from './ArrowButton';
 import { ArtworkPlaceholder } from './ArtworkPlaceholder';
 import { GhostWord } from './GhostWord';
 import { SectionHeading } from './SectionHeading';
 import { StatusPill } from './StatusPill';
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('UI primitives', () => {
   it('renders the availability pill', () => {
@@ -38,6 +42,23 @@ describe('UI primitives', () => {
   it('derives initials for artwork placeholders', () => {
     render(<ArtworkPlaceholder label="Northwind Analytics" accent="clay" />);
     expect(screen.getByText('NA')).toBeVisible();
+  });
+
+  it('prefixes local image sources with the configured base path', () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/portfolio');
+    render(
+      <AdaptiveImage
+        src="/images/work/rest-countries-api.webp"
+        alt="Cover"
+        width={800}
+        height={500}
+        fallback={null}
+      />,
+    );
+    expect(screen.getByRole('img', { name: 'Cover' })).toHaveAttribute(
+      'src',
+      '/portfolio/images/work/rest-countries-api.webp',
+    );
   });
 
   it('falls back when an image fails', () => {

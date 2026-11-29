@@ -1,17 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Moon, Sun } from '@phosphor-icons/react';
 import { cn } from '@/lib/cn';
 import type { Dictionary } from '@/content/dictionaries/types';
 
 export function ThemeToggle({ dictionary }: { dictionary: Dictionary }) {
+  const pathname = usePathname();
   const [dark, setDark] = useState(false);
 
-  useEffect(() => {
-    const id = setTimeout(() => setDark(document.documentElement.classList.contains('dark')), 0);
-    return () => clearTimeout(id);
-  }, []);
+  useLayoutEffect(() => {
+    const id = window.setTimeout(() => setDark(document.documentElement.classList.contains('dark')), 0);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
 
   const toggle = () => {
     const next = !dark;
@@ -29,7 +31,7 @@ export function ThemeToggle({ dictionary }: { dictionary: Dictionary }) {
       onClick={toggle}
       aria-label={dictionary.common.theme}
       className={cn(
-        'group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink',
+        'group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-paper/70 text-ink transition-colors hover:text-ink/80',
       )}
     >
       {dark ? <Sun aria-hidden="true" size={17} /> : <Moon aria-hidden="true" size={17} />}

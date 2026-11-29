@@ -11,7 +11,7 @@ export const site = {
   fullName: 'Pablo Bermejo Pérez',
   email: 'dimetuuna@gmail.com',
   location: 'A Coruña, Galicia',
-  url: 'https://portfolio-dimetuuna.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-dimetuuna.vercel.app',
   github: 'https://github.com/dimetuuna',
   socials: [
     { label: 'GitHub', href: 'https://github.com/dimetuuna', icon: 'github' },

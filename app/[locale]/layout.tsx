@@ -1,9 +1,10 @@
 import { Inter_Tight } from 'next/font/google';
-import Script from 'next/script';
 import { getDictionary } from '@/content/dictionaries';
 import { site } from '@/content/site';
 import { isLocale, locales } from '@/lib/i18n';
 import { SiteShell } from '@/components/layout/SiteShell';
+import { ThemeSync } from '@/components/theme/ThemeSync';
+import { ThemeInitScript } from '@/components/theme/ThemeInitScript';
 import { JsonLd } from '@/components/seo/JsonLd';
 import '../globals.css';
 
@@ -50,15 +51,10 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={interTight.variable} suppressHydrationWarning>
       <head>
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
-          }}
-        />
+        <ThemeInitScript />
       </head>
       <body>
+        <ThemeSync />
         <a className="skip-link" href="#main">
           {dictionary.common.skipToContent}
         </a>

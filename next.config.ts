@@ -1,11 +1,14 @@
 import type { NextConfig } from 'next';
 
+const isGithubPages = process.env.GITHUB_PAGES === 'true';
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'portfolio';
+
 const nextConfig: NextConfig = {
+  output: isGithubPages ? 'export' : undefined,
+  trailingSlash: isGithubPages ? true : undefined,
+  basePath: isGithubPages ? `/${repositoryName}` : undefined,
   turbopack: { root: process.cwd() },
-  images: { formats: ['image/avif', 'image/webp'] },
-  async redirects() {
-    return [{ source: '/', destination: '/en', permanent: false }];
-  },
+  images: { unoptimized: isGithubPages, formats: ['image/avif', 'image/webp'] },
 };
 
 export default nextConfig;

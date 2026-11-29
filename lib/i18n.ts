@@ -16,6 +16,10 @@ export function otherLocale(locale: Locale): Locale {
   return locale === 'en' ? 'es' : 'en';
 }
 
+export function preferredLocale(language: string): Locale {
+  return language.trim().toLowerCase().startsWith('es') ? 'es' : 'en';
+}
+
 export function switchLocalePath(pathname: string, target: Locale, hash = '') {
   const [path, existingHash = ''] = pathname.split('#');
   const [, first, ...rest] = path.split('/');

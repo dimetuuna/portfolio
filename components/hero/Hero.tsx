@@ -132,21 +132,19 @@ export function Hero({
               {dictionary.hero.cta}
             </ArrowButton>
             <div className="mt-5 flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">
-              {site.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  {...(social.icon === 'github' ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1"
-                >
-                  {social.label}
-                  {social.icon === 'github' ? (
-                    <span aria-hidden="true" className="text-[0.85em]">
-                      ↗
-                    </span>
-                  ) : null}
-                </a>
-              ))}
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 transition-colors hover:text-ink hover:underline"
+              >
+                GitHub
+                <span aria-hidden="true" className="text-[0.85em]">
+                  ↗
+                </span>
+              </a>
+              <span className="text-ink/30">·</span>
+              <span>LinkedIn ({dictionary.common.comingSoon})</span>
             </div>
           </div>
         </div>

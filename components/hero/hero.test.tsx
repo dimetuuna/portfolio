@@ -1,8 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { en } from '@/content/dictionaries/en';
 import { Hero } from './Hero';
 import { Portrait } from './Portrait';
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('hero', () => {
   it('renders the name as the only h1 with links', () => {
@@ -18,11 +22,7 @@ describe('hero', () => {
       'href',
       'https://github.com/dimetuuna',
     );
-    expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
-      'href',
-      'mailto:dimetuuna@gmail.com',
-    );
-    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
   it('shows initials when the portrait is missing', () => {
@@ -36,6 +36,21 @@ describe('hero', () => {
     );
     expect(screen.getByTestId('portrait-fallback')).toBeVisible();
     expect(screen.getByText('PB')).toBeVisible();
+  });
+
+  it('prefixes the portrait video and poster with the configured base path', () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/portfolio');
+    render(
+      <Portrait
+        name="Pablo Bermejo Pérez"
+        src="/videos/portrait.mp4"
+        hasAsset
+        labels={{ play: 'Play portrait animation', pause: 'Pause portrait animation' }}
+      />,
+    );
+    const video = document.querySelector('video');
+    expect(video).toHaveAttribute('src', '/portfolio/videos/portrait.mp4');
+    expect(video).toHaveAttribute('poster', '/portfolio/images/portrait-poster.webp');
   });
 
   it('falls back if the portrait video fails to load', () => {

@@ -3,13 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { List, X } from '@phosphor-icons/react';
-import type { Dictionary, Locale } from '@/content/dictionaries/types';
+import type { Dictionary } from '@/content/dictionaries/types';
 import { useScrollRoot } from './ScrollRoot';
-import { LocaleSwitch } from './LocaleSwitch';
 import { NavLinks } from './NavLinks';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
-export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
+export function MobileMenu({ dictionary }: { dictionary: Dictionary }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -87,6 +86,7 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
               className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-paper px-5 pb-8 pt-5 sm:px-8"
             >
               <div className="flex items-center justify-end gap-3">
+                <ThemeToggle dictionary={dictionary} />
                 <button
                   type="button"
                   aria-label={dictionary.nav.close}
@@ -103,12 +103,6 @@ export function MobileMenu({ locale, dictionary }: { locale: Locale; dictionary:
                     dictionary={dictionary}
                     variant="stacked"
                     stagger
-                    onNavigate={() => setOpen(false)}
-                  />
-                  <ThemeToggle dictionary={dictionary} />
-                  <LocaleSwitch
-                    locale={locale}
-                    dictionary={dictionary}
                     onNavigate={() => setOpen(false)}
                   />
                 </div>

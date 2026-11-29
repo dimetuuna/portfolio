@@ -3,6 +3,8 @@ import { projects } from '@/content/projects';
 import { site } from '@/content/site';
 import { locales } from '@/lib/i18n';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return locales.flatMap((locale) => [

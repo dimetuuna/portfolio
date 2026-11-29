@@ -459,9 +459,26 @@ button:focus-visible,
   animation: menu-item-in 0.35s var(--ease-out) both;
 }
 
+@keyframes shared-axis-z {
+  from {
+    opacity: 0;
+    transform: translateZ(-220px) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
+}
+
+.shared-axis-z {
+  animation: shared-axis-z 0.55s var(--ease-out) both;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-panel-in,
-  .menu-item-in {
+  .menu-item-in,
+  .shared-axis-z {
     animation: none;
     opacity: 1;
     transform: none;

@@ -57,8 +57,15 @@ describe('navigation', () => {
     );
   });
 
+  it('keeps theme switching available in the mobile menu', async () => {
+    render(<MobileMenu dictionary={en} />, { wrapper });
+    await userEvent.click(screen.getByRole('button', { name: en.nav.menu }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: en.common.theme })).toBeVisible();
+  });
+
   it('opens and closes the mobile menu with Escape', async () => {
-    render(<MobileMenu locale="en" dictionary={en} />, { wrapper });
+    render(<MobileMenu dictionary={en} />, { wrapper });
     const trigger = screen.getByRole('button', { name: en.nav.menu });
     await userEvent.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');

@@ -32,9 +32,10 @@ export function ProjectDetail({
     const preview = previewRef.current;
     if (!preview) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(130, Math.min(rect.width - 130, event.clientX - rect.left));
-    preview.style.left = `${x}px`;
-    preview.style.top = `${event.clientY - rect.top}px`;
+    const x = Math.min(rect.width - 256, event.clientX - rect.left + 16);
+    const y = Math.min(rect.height - 160, event.clientY - rect.top + 16);
+    preview.style.left = `${Math.max(0, x)}px`;
+    preview.style.top = `${Math.max(0, y)}px`;
   };
 
   return (
@@ -107,7 +108,7 @@ export function ProjectDetail({
           <span
             ref={previewRef}
             aria-hidden="true"
-            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] -translate-x-1/2 -translate-y-[calc(100%+16px)] scale-95 overflow-hidden rounded-xl bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 sm:block"
+            className="pointer-events-none absolute z-20 hidden aspect-[16/10] w-[240px] scale-95 overflow-hidden rounded-xl bg-panel opacity-0 shadow-[0_18px_40px_-24px_rgba(15,15,14,0.45)] transition duration-300 group-hover:scale-100 group-hover:opacity-100 sm:block"
           >
             <AdaptiveImage
               src={nextProject.cover}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from '@phosphor-icons/react';
 import { cn } from '@/lib/cn';
+import { withBasePath } from '@/lib/basePath';
 
 function Monogram({ name }: { name: string }) {
   const initials = name
@@ -114,8 +115,8 @@ export function Portrait({
         <>
           <video
             ref={videoRef}
-            src={src}
-            poster="/images/portrait-poster.webp"
+            src={withBasePath(src)}
+            poster={withBasePath('/images/portrait-poster.webp')}
             autoPlay
             muted
             loop

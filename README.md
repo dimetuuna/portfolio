@@ -47,7 +47,7 @@ Todo el contenido vive en `content/`:
 | `content/experience.ts` | Experiencia profesional y formación (CV). |
 | `content/stack.ts` | Lenguajes, frameworks, herramientas, testing e idiomas hablados. |
 
-El contenido es real, basado en el CV y en los repositorios públicos de `github.com/dimetuuna`. Los covers son capturas de las demos desplegadas en Vercel/Netlify. Solo queda actualizar `site.url` cuando esté publicado en Vercel.
+El contenido es real, basado en el CV y en los repositorios públicos de `github.com/dimetuuna`. Los covers son capturas de las demos desplegadas en Vercel/Netlify. La URL pública se configura con `NEXT_PUBLIC_SITE_URL`; el workflow de GitHub Pages la establece automáticamente.
 
 ### Cambiar el nombre y la identidad
 
@@ -87,11 +87,13 @@ El contenido es real, basado en el CV y en los repositorios públicos de `github
 
 ## Deploy
 
-```bash
-npx vercel
-```
+El sitio se publica en GitHub Pages mediante `.github/workflows/deploy-pages.yml` al hacer push a `master`. El workflow ejecuta lint, typecheck, tests y una exportación estática de Next.js.
 
-Framework detectado: Next.js. No hay variables de entorno obligatorias. Para producción, ejecuta `npx vercel --prod` después de autenticarte.
+Dominio del repositorio `dimetuuna/portfolio`:
+
+**https://dimetuuna.github.io/portfolio/**
+
+Para activar el despliegue, GitHub Pages debe usar **GitHub Actions** como fuente. No hay variables de entorno obligatorias fuera del workflow.
 
 ## Checklist de contenido
 
