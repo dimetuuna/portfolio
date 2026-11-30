@@ -12,7 +12,7 @@ function HeroName() {
   return (
     <h1
       aria-label={site.fullName}
-      className="relative z-10 whitespace-nowrap text-center font-display text-[clamp(2.5rem,9vw,9rem)] font-black uppercase leading-[0.85] tracking-[-0.015em] min-[920px]:mb-[50px]"
+      className="relative z-10 break-words text-center font-display text-[clamp(2.5rem,9vw,9rem)] font-black uppercase leading-[0.85] tracking-[-0.015em] min-[920px]:mb-[50px]"
     >
       {parts.map((part, index) => (
         <span

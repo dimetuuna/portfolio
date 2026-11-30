@@ -11,8 +11,7 @@ export function ThemeToggle({ dictionary }: { dictionary: Dictionary }) {
   const [dark, setDark] = useState(false);
 
   useLayoutEffect(() => {
-    const id = window.setTimeout(() => setDark(document.documentElement.classList.contains('dark')), 0);
-    return () => window.clearTimeout(id);
+    setDark(document.documentElement.classList.contains('dark'));
   }, [pathname]);
 
   const toggle = () => {
