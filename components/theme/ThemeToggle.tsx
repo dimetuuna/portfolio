@@ -32,7 +32,7 @@ export function ThemeToggle({ dictionary }: { dictionary: Dictionary }) {
       onClick={toggle}
       aria-label={dictionary.common.theme}
       className={cn(
-        'group relative inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-paper/70 text-ink transition-colors hover:text-ink/80',
+        'group relative inline-flex size-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-line bg-paper/70 text-ink transition-colors hover:text-ink/80',
       )}
     >
       {dark ? <Sun aria-hidden="true" size={17} /> : <Moon aria-hidden="true" size={17} />}
