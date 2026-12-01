@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
   extractCoveredRepos,
@@ -22,6 +23,7 @@ describe('selectPortfolioRepos', () => {
   it('keeps only public, non-fork, non-archived repos tagged with the portfolio topic', () => {
     const repos = [
       repo('dimetuuna/tagged'),
+      repo('dimetuuna/portfolio'),
       repo('dimetuuna/fork', { fork: true }),
       repo('dimetuuna/archived', { archived: true }),
       repo('dimetuuna/hidden', { private: true }),
@@ -52,7 +54,7 @@ describe('extractCoveredRepos', () => {
   });
 
   it('covers every project in the real content file', async () => {
-    const source = await readFile(new URL('../content/projects.ts', import.meta.url), 'utf8');
+    const source = await readFile(path.join(process.cwd(), 'content', 'projects.ts'), 'utf8');
 
     expect(extractCoveredRepos(source).size).toBe(6);
   });

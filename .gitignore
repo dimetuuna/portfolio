@@ -9,4 +9,5 @@ lighthouse*.json
 .env*
 .DS_Store
 .superpowers
+missing-projects.md
 *.tsbuildinfo

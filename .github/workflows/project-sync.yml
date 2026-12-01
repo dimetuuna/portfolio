@@ -1,0 +1,70 @@
+name: Sync project listings
+
+on:
+  schedule:
+    # Every Monday at 08:00 UTC.
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: project-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compare GitHub repos with content/projects.ts
+        id: check
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-projects.mjs --body-file missing-projects.md
+
+      - name: Open or update the tracking issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f missing-projects.md ]; then
+            echo "::error::El script fallo sin generar la lista de repos pendientes. Revisa el paso anterior."
+            exit 1
+          fi
+
+          gh label create project-sync \
+            --color FBCA04 \
+            --description "Repos de GitHub sin ficha en el portfolio" \
+            --force
+
+          number=$(gh issue list --label project-sync --state open --limit 1 --json number --jq '.[0].number // empty')
+
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file missing-projects.md
+            echo "Issue #$number actualizado."
+          else
+            gh issue create \
+              --title "Repos de GitHub sin ficha en el portfolio" \
+              --label project-sync \
+              --body-file missing-projects.md
+          fi
+
+      - name: Close the tracking issue when everything is covered
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for number in $(gh issue list --label project-sync --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "Todos los repos con el topic \`portfolio\` tienen ficha."
+          done
