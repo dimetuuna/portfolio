@@ -10,6 +10,7 @@ import { ExperienceSection } from '@/components/experience/ExperienceSection';
 import { StackSection } from '@/components/stack/StackSection';
 import { ContactSection } from '@/components/contact/ContactSection';
 import { Footer } from '@/components/contact/Footer';
+import { PersonJsonLd } from '@/components/seo/JsonLd';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -28,6 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <ContactSection locale={raw} dictionary={dictionary} />
       </main>
       <Footer dictionary={dictionary} />
+      <PersonJsonLd locale={raw} />
     </>
   );
 }

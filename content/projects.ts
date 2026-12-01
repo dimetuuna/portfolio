@@ -21,6 +21,7 @@ export interface Project {
   category: ProjectCategory;
   tags: string[];
   summary: Record<Locale, string>;
+  metaDescription: Record<Locale, string>;
   learned: Record<Locale, string>;
   services: Record<Locale, string[]>;
   timeline: string;
@@ -42,6 +43,10 @@ export const projects: Project[] = [
     summary: {
       en: 'A country explorer with search, region filters, detail pages and a persistent light/dark theme, built with React, TypeScript and the REST Countries API.',
       es: 'Un explorador de países con búsqueda, filtros por región, páginas de detalle y tema claro/oscuro persistente, hecho con React, TypeScript y la API REST Countries.',
+    },
+    metaDescription: {
+      en: 'Country explorer with search, region filters, detail pages and persistent dark mode. Built with React, TypeScript and the REST Countries API.',
+      es: 'Explorador de países con búsqueda, filtros por región, páginas de detalle y modo oscuro persistente. Hecho con React, TypeScript y REST Countries.',
     },
     learned: {
       en: 'How to fetch and combine REST data, type API responses in TypeScript, and keep a theme preference in localStorage without a framework.',
@@ -72,6 +77,10 @@ export const projects: Project[] = [
       en: 'A responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
       es: 'Un formulario de suscripción por pasos con validación, selección de plan y resumen final, hecho con Vite y TypeScript sin framework de UI.',
     },
+    metaDescription: {
+      en: 'Responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
+      es: 'Formulario de suscripción por pasos con validación, selección de plan y resumen final, hecho con Vite y TypeScript sin framework de UI.',
+    },
     learned: {
       en: 'How to manage multi-step state and validation by hand, and how much accessibility work a form needs before any library touches it.',
       es: 'Cómo gestionar estado y validación de un formulario por pasos a mano, y cuánto trabajo de accesibilidad necesita antes de que cualquier librería intervenga.',
@@ -98,6 +107,10 @@ export const projects: Project[] = [
       en: 'A responsive weather app with autocomplete search, 7-day and hourly forecasts, unit switching, geolocation and localStorage persistence, built with vanilla JavaScript and Vite.',
       es: 'Una app del tiempo responsive con búsqueda autocompletada, pronóstico de 7 días y por horas, cambio de unidades, geolocalización y persistencia en localStorage, hecha con JavaScript vanilla y Vite.',
     },
+    metaDescription: {
+      en: 'Responsive weather app with autocomplete search, 7-day and hourly forecasts, geolocation and unit switching, built with vanilla JavaScript and Vite.',
+      es: 'App del tiempo responsive con búsqueda autocompletada, pronóstico de 7 días y por horas, geolocalización y cambio de unidades. JavaScript y Vite.',
+    },
     learned: {
       en: 'How to handle async data, loading and error states, and how to map weather codes to readable UI.',
       es: 'Cómo manejar datos asíncronos, estados de carga y error, y cómo mapear códigos de tiempo a una interfaz legible.',
@@ -123,6 +136,10 @@ export const projects: Project[] = [
     summary: {
       en: 'A Rock Paper Scissors game with score persistence and a rules modal, built with React and Vite from a Frontend Mentor challenge.',
       es: 'Un juego de piedra, papel o tijera con puntuación persistente y modal de reglas, hecho con React y Vite a partir de un reto de Frontend Mentor.',
+    },
+    metaDescription: {
+      en: 'Rock Paper Scissors game with score persistence and a rules modal, built with React and Vite from a Frontend Mentor challenge.',
+      es: 'Juego de piedra, papel o tijera con puntuación persistente y modal de reglas, hecho con React y Vite a partir de un reto de Frontend Mentor.',
     },
     learned: {
       en: 'How to model game state in React, persist a score with localStorage, and build an accessible modal.',
@@ -153,6 +170,10 @@ export const projects: Project[] = [
       en: 'A responsive intro section with dropdown navigation for desktop and mobile, semantic HTML, modern CSS and vanilla JavaScript for menus and focus states.',
       es: 'Una sección introductoria responsive con navegación desplegable en escritorio y móvil, HTML semántico, CSS moderno y JavaScript vanilla para menús y estados de foco.',
     },
+    metaDescription: {
+      en: 'Responsive intro section with desktop and mobile dropdown navigation, semantic HTML, modern CSS and vanilla JavaScript for menus and focus states.',
+      es: 'Sección introductoria responsive con navegación desplegable en escritorio y móvil, HTML semántico, CSS moderno y JavaScript para menús y foco.',
+    },
     learned: {
       en: 'How to build responsive dropdown navigation with semantic HTML and vanilla JavaScript, managing focus and keyboard.',
       es: 'Cómo construir una navegación desplegable responsive con HTML semántico y JavaScript vanilla, gestionando foco y teclado.',
@@ -178,6 +199,10 @@ export const projects: Project[] = [
     summary: {
       en: 'A responsive blog preview card with semantic HTML, modern CSS, hover/focus states, fluid typography and accessible markup.',
       es: 'Una tarjeta de vista previa de blog responsive con HTML semántico, CSS moderno, estados hover/focus, tipografía fluida y marcado accesible.',
+    },
+    metaDescription: {
+      en: 'Responsive blog preview card with semantic HTML, modern CSS, hover and focus states, fluid typography and accessible markup.',
+      es: 'Tarjeta de vista previa de blog responsive con HTML semántico, CSS moderno, estados hover y focus, tipografía fluida y marcado accesible.',
     },
     learned: {
       en: 'How to refine spacing, typography and hover/focus states on a small component until it feels finished.',

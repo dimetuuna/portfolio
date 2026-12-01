@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation';
 import { getProject, projects } from '@/content/projects';
 import { getDictionary } from '@/content/dictionaries';
 import { isLocale, locales } from '@/lib/i18n';
+import { buildProjectMetadata } from '@/lib/seo';
 import { ProjectDetail } from '@/components/work/ProjectDetail';
+import { ProjectJsonLd } from '@/components/seo/JsonLd';
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => projects.map((project) => ({ locale, slug: project.slug })));
@@ -17,25 +19,7 @@ export async function generateMetadata({
   if (!isLocale(raw)) return { title: 'Page not found' };
   const project = getProject(slug);
   if (!project) return { title: 'Page not found' };
-  return {
-    title: project.title,
-    description: project.summary[raw],
-    alternates: {
-      canonical: `/${raw}/work/${slug}`,
-      languages: {
-        en: `/en/work/${slug}`,
-        es: `/es/work/${slug}`,
-        'x-default': `/en/work/${slug}`,
-      },
-    },
-    openGraph: {
-      type: 'article',
-      url: `/${raw}/work/${slug}`,
-      title: project.title,
-      description: project.summary[raw],
-      images: [{ url: project.cover, width: 1600, height: 1000, alt: project.title }],
-    },
-  };
+  return buildProjectMetadata(project, raw);
 }
 
 export default async function ProjectPage({
@@ -52,11 +36,14 @@ export default async function ProjectPage({
   const nextProject = projects[(index + 1) % projects.length];
 
   return (
-    <ProjectDetail
-      project={project}
-      locale={raw}
-      dictionary={getDictionary(raw)}
-      nextProject={nextProject}
-    />
+    <>
+      <ProjectDetail
+        project={project}
+        locale={raw}
+        dictionary={getDictionary(raw)}
+        nextProject={nextProject}
+      />
+      <ProjectJsonLd project={project} locale={raw} />
+    </>
   );
 }

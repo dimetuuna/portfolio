@@ -5,7 +5,7 @@ import {
   buildBreadcrumbSchema,
   buildPersonSchema,
   buildProjectSchema,
-} from './jsonld';
+} from './JsonLd';
 
 describe('structured data', () => {
   it('describes the home page as a person profile', () => {

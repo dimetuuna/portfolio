@@ -1,11 +1,10 @@
 import { Inter_Tight } from 'next/font/google';
 import { getDictionary } from '@/content/dictionaries';
-import { site } from '@/content/site';
 import { isLocale, locales } from '@/lib/i18n';
+import { buildHomeMetadata } from '@/lib/seo';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { ThemeSync } from '@/components/theme/ThemeSync';
 import { ThemeInitScript } from '@/components/theme/ThemeInitScript';
-import { JsonLd } from '@/components/seo/JsonLd';
 import '../globals.css';
 
 const interTight = Inter_Tight({
@@ -22,17 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) return { title: 'Page not found' };
-  const dictionary = getDictionary(raw);
-  return {
-    metadataBase: new URL(site.url),
-    title: { default: dictionary.meta.title, template: `%s — ${site.fullName}` },
-    description: dictionary.meta.description,
-    alternates: {
-      canonical: `/${raw}`,
-      languages: { en: '/en', es: '/es', 'x-default': '/en' },
-    },
-    openGraph: { type: 'website' as const, locale: raw, url: `/${raw}`, siteName: site.fullName },
-  };
+  return buildHomeMetadata(raw);
 }
 
 export default async function LocaleLayout({
@@ -59,7 +48,6 @@ export default async function LocaleLayout({
           {dictionary.common.skipToContent}
         </a>
         <SiteShell scrollLabel={dictionary.common.mainContent}>{children}</SiteShell>
-        <JsonLd locale={locale} />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>

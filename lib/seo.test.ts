@@ -48,7 +48,9 @@ describe('seo helpers', () => {
       width: 1200,
       height: 630,
     });
-    expect(metadata.twitter?.card).toBe('summary_large_image');
+    expect((metadata.twitter as { card?: string } | undefined)?.card).toBe(
+      'summary_large_image',
+    );
   });
 
   it('builds project metadata from the dedicated description', () => {

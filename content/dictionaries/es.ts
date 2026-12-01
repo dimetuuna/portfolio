@@ -4,7 +4,7 @@ export const es = {
   meta: {
     title: 'Pablo Bermejo — Maquetador Web',
     description:
-      'Portafolio de Pablo Bermejo, maquetador web que crea interfaces web y apps rápidas y responsive.',
+      'Portafolio de Pablo Bermejo, maquetador web en A Coruña que crea interfaces rápidas, accesibles y responsive con React, TypeScript y CSS moderno.',
   },
   nav: {
     work: 'Trabajo',

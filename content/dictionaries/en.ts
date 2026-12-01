@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: 'Pablo Bermejo — Front-end Developer',
     description:
-      'Portfolio of Pablo Bermejo, a front-end developer building fast, responsive web and app interfaces.',
+      'Portfolio of Pablo Bermejo, a front-end developer in A Coruña building fast, accessible, responsive web interfaces with React, TypeScript and modern CSS.',
   },
   nav: {
     work: 'Work',
