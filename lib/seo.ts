@@ -4,6 +4,9 @@ import type { Locale } from '@/content/dictionaries/types';
 import type { Project } from '@/content/projects';
 import { site } from '@/content/site';
 
+// GitHub Pages no asigna content-type a las rutas sin extension, asi que la
+// imagen OG vive en /public con extension .png. Si cambia el diseno, sustituye
+// public/images/og.png a mano (1200x630).
 export const OG_IMAGE = {
   url: '/images/og.png',
   width: 1200,
