@@ -9,7 +9,6 @@ export const PORTFOLIO_TOPIC = 'portfolio';
 export const SELF_REPO = 'portfolio';
 
 const API_ROOT = 'https://api.github.com';
-const ISSUE_TITLE = 'Repos de GitHub sin ficha en el portfolio';
 
 // `import.meta.url` no siempre es una URL file (por ejemplo bajo vitest), asi que
 // la resolucion del root se hace en tiempo de ejecucion, nunca al importar el modulo.
@@ -86,13 +85,9 @@ export function renderIssueBody(missing) {
         `- [ ] [${repo.full_name}](https://github.com/${repo.full_name})${repo.description ? ` — ${repo.description}` : ''}`,
     ),
     '',
-    'Para anadir uno: crea la entrada en `content/projects.ts` (slug, textos en/es, portada en `public/images/work/` y `repoUrl`) y haz push.',
-    'Cuando todos tengan ficha, este issue se cierra solo en la siguiente ejecucion.',
+    'Para añadir uno: crea la entrada en `content/projects.ts` (slug, textos en/es, portada en `public/images/work/` y `repoUrl`) y haz push.',
+    'Cuando todos tengan ficha, este issue se cierra solo en la siguiente ejecución.',
   ].join('\n');
-}
-
-export function issueTitle() {
-  return ISSUE_TITLE;
 }
 
 export async function fetchUserRepos({ owner = DEFAULT_OWNER, token, fetchImpl = fetch } = {}) {
@@ -111,13 +106,13 @@ export async function fetchUserRepos({ owner = DEFAULT_OWNER, token, fetchImpl =
 
     if (!response.ok) {
       throw new Error(
-        `GitHub API respondio ${response.status}${response.statusText ? ` ${response.statusText}` : ''} al listar repos de ${owner}`,
+        `GitHub API respondió ${response.status}${response.statusText ? ` ${response.statusText}` : ''} al listar repos de ${owner}`,
       );
     }
 
     const batch = await response.json();
     if (!Array.isArray(batch)) {
-      throw new Error('GitHub API devolvio una respuesta inesperada (no es un array de repos)');
+      throw new Error('GitHub API devolvió una respuesta inesperada (no es un array de repos)');
     }
 
     repos.push(...batch);

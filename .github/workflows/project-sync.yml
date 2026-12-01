@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ ! -f missing-projects.md ]; then
-            echo "::error::El script fallo sin generar la lista de repos pendientes. Revisa el paso anterior."
+            echo "::error::El script falló sin generar la lista de repos pendientes. Revisa el paso anterior."
             exit 1
           fi
 
