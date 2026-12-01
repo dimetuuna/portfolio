@@ -59,6 +59,22 @@ describe('content model', () => {
     }
   });
 
+  it('keeps search descriptions inside the snippet window', () => {
+    for (const project of projects) {
+      for (const locale of ['en', 'es'] as const) {
+        const length = project.metaDescription[locale].length;
+        expect(length).toBeGreaterThanOrEqual(100);
+        expect(length).toBeLessThanOrEqual(160);
+      }
+    }
+
+    for (const dictionary of [en, es]) {
+      const length = dictionary.meta.description.length;
+      expect(length).toBeGreaterThanOrEqual(120);
+      expect(length).toBeLessThanOrEqual(160);
+    }
+  });
+
   it('has real work and education entries', () => {
     expect(experience).toHaveLength(7);
     expect(workExperience).toHaveLength(3);
