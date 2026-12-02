@@ -26,9 +26,12 @@ describe('global not found', () => {
     render(<GlobalNotFound />);
 
     const heading = screen.getByRole('heading', { level: 1, name: '404' });
-    const plate = heading.querySelector('.bg-ink');
+    const plate = heading.querySelector('.hero-plate');
 
-    expect(plate).toHaveTextContent('40');
+    // La placa debe ser una caja directa del h1, como en el hero: envolverla
+    // en otra caja desplaza la linea base respecto al digito macizo.
+    expect(heading.querySelector(':scope > .hero-plate')).toHaveClass('bg-ink');
+    expect(plate?.querySelector('.hero-word')).toHaveTextContent('40');
     expect(plate?.querySelector('.text-paper')).toBeInTheDocument();
   });
 

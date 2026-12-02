@@ -58,10 +58,11 @@ export default function GlobalNotFound() {
             aria-label="404"
             className="relative z-10 font-display text-[clamp(64px,13vw,10rem)] font-black uppercase leading-[0.85] tracking-[-0.015em]"
           >
-            <span aria-hidden="true" className="inline-block align-bottom overflow-hidden">
-              <span className="hero-plate mr-[0.06em] inline-block overflow-hidden bg-ink px-[0.08em] py-[0.02em]">
-                <span className="hero-word inline-block text-paper">40</span>
-              </span>
+            <span
+              aria-hidden="true"
+              className="hero-plate mr-[0.06em] inline-block align-bottom overflow-hidden bg-ink px-[0.08em] py-[0.02em]"
+            >
+              <span className="hero-word inline-block text-paper">40</span>
             </span>
             <span aria-hidden="true" className="inline-block align-bottom overflow-hidden">
               <span className="hero-word hero-word-2 inline-block text-ink">4</span>
