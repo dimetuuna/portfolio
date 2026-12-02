@@ -35,7 +35,7 @@ export function LocaleSwitch({
     <div
       role="group"
       aria-label={dictionary.common.localeLabel}
-      className="group relative inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-paper/70 px-2.5 py-1 text-[11px] font-medium"
+      className="group relative inline-flex min-h-11 items-center gap-1 rounded-full border border-line bg-paper/70 px-2.5 py-1 text-[12px] font-semibold"
     >
       {options.map((option, index) => {
         const active = option.code === locale;

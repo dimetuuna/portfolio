@@ -115,7 +115,7 @@ function NotFoundBlock({ locale }: { locale: 'en' | 'es' }) {
           {dictionary.common.notFoundCta}
         </ArrowButton>
 
-        <div className="mt-5 flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">
+        <div className="mt-5 flex items-center gap-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/60">
           <a
             href={withBasePath(copy.alt.href)}
             hrefLang={copy.alt.lang}

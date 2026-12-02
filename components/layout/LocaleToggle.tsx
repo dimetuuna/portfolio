@@ -23,7 +23,7 @@ export function LocaleToggle({ locale, dictionary }: { locale: Locale; dictionar
       href={switchLocalePath(pathname, target)}
       aria-label={`${dictionary.common.localeLabel}: ${label}`}
       onClick={handleClick}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper/70 text-[11px] font-medium text-ink transition-colors hover:text-ink/80"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper/70 text-[12px] font-semibold text-ink transition-colors hover:text-ink/80"
     >
       {label}
     </Link>

@@ -4,7 +4,7 @@ export function StatusPill({ label, className }: { label: string; className?: st
   return (
     <span
       className={cn(
-        'inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-[11px] font-medium text-ink shadow-[0_4px_14px_-8px_rgba(0,0,0,0.35)] sm:text-xs',
+        'inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-[12px] font-semibold text-ink shadow-[0_4px_14px_-8px_rgba(0,0,0,0.35)]',
         className,
       )}
     >

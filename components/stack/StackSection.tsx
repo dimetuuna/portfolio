@@ -20,7 +20,7 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
             </p>
 
             <div className="mt-10 max-w-full min-[920px]:max-w-[380px]">
-              <h3 className="text-[11px] uppercase tracking-[0.18em] text-muted">
+              <h3 className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">
                 {dictionary.stack.spoken}
               </h3>
               <dl className="mt-3 border-t border-line">
@@ -30,7 +30,7 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
                     className="flex items-baseline justify-between gap-4 border-b border-line py-3"
                   >
                     <dt className="text-sm font-medium text-ink">{language.name[locale]}</dt>
-                    <dd className="text-[11px] uppercase tracking-[0.16em] text-muted">
+                    <dd className="text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">
                       {language.level[locale]}
                     </dd>
                   </div>
@@ -43,7 +43,7 @@ export function StackSection({ locale, dictionary }: { locale: Locale; dictionar
             {stackGroups.map((group, index) => (
               <Reveal key={group.id} delay={index * 0.04}>
                 <div className={index === 0 ? 'pb-7' : 'border-t border-line py-7'}>
-                  <h3 className="text-[11px] uppercase tracking-[0.18em] text-muted">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.18em] text-muted">
                     {group.label[locale]}
                   </h3>
                   <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
