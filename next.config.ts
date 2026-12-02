@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   output: isGithubPages ? 'export' : undefined,
   trailingSlash: isGithubPages ? true : undefined,
   basePath: isGithubPages ? `/${repositoryName}` : undefined,
+  experimental: { globalNotFound: true },
   turbopack: { root: process.cwd() },
   images: { unoptimized: isGithubPages, formats: ['image/avif', 'image/webp'] },
 };

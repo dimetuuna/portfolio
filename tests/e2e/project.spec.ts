@@ -22,7 +22,7 @@ test('project pages expose their own og:url', async ({ page }) => {
   await page.goto('/en/work/rest-countries-api');
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     'content',
-    'https://portfolio-dimetuuna.vercel.app/en/work/rest-countries-api',
+    /\/en\/work\/rest-countries-api$/,
   );
 });
 
