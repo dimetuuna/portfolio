@@ -38,4 +38,18 @@ describe('seo routes', () => {
   it('does not rely on the extensionless generated og route', () => {
     expect(existsSync('app/[locale]/opengraph-image.tsx')).toBe(false);
   });
+
+  it('falls back to the deployed github pages origin when no site url is set', async () => {
+    const original = process.env.NEXT_PUBLIC_SITE_URL;
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    vi.resetModules();
+
+    const { site: freshSite } = await import('@/content/site');
+
+    expect(freshSite.url).toBe('https://dimetuuna.github.io/portfolio');
+
+    if (original === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = original;
+    vi.resetModules();
+  });
 });
