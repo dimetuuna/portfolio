@@ -19,38 +19,61 @@ describe('global not found', () => {
 
   it('keeps the exported 404 out of the index', () => {
     expect(metadata.robots).toEqual({ index: false, follow: false });
-    expect(metadata.title).toMatch(/Page not found/);
   });
 
   it('reuses the hero headline with the inverted plate', () => {
-    render(<GlobalNotFound />);
+    const { container } = render(<GlobalNotFound />);
 
-    const heading = screen.getByRole('heading', { level: 1, name: '404' });
-    const plate = heading.querySelector('.hero-plate');
+    const headings = container.querySelectorAll('h1');
+    expect(headings).toHaveLength(2);
 
-    // La placa debe ser una caja directa del h1, como en el hero: envolverla
-    // en otra caja desplaza la linea base respecto al digito macizo.
-    expect(heading.querySelector(':scope > .hero-plate')).toHaveClass('bg-ink');
-    expect(plate?.querySelector('.hero-word')).toHaveTextContent('40');
-    expect(plate?.querySelector('.text-paper')).toBeInTheDocument();
+    for (const heading of headings) {
+      const plate = heading.querySelector('.hero-plate');
+
+      // La placa debe ser una caja directa del h1, como en el hero: envolverla
+      // en otra caja desplaza la linea base respecto al digito macizo.
+      expect(heading.querySelector(':scope > .hero-plate')).toHaveClass('bg-ink');
+      expect(plate?.querySelector('.hero-word')).toHaveTextContent('40');
+      expect(plate?.querySelector('.text-paper')).toBeInTheDocument();
+    }
   });
 
-  it('keeps the hero copy structure', () => {
-    render(<GlobalNotFound />);
+  it('carries both locales so the path can pick one', () => {
+    const { container } = render(<GlobalNotFound />);
 
-    expect(screen.getByText('Nothing here. Yet.')).toBeInTheDocument();
-    expect(screen.getByText(/page not found/i)).toBeInTheDocument();
-    expect(screen.getByText(/leads nowhere/i)).toBeInTheDocument();
+    const en = container.querySelector('[data-lang="en"]');
+    const es = container.querySelector('[data-lang="es"]');
+
+    expect(en).toHaveTextContent('Page not found');
+    expect(en).toHaveTextContent('Back to home');
+    expect(en?.querySelector('a[href^="/es"]')).toBeInTheDocument();
+
+    expect(es).toHaveTextContent('Página no encontrada');
+    expect(es).toHaveTextContent('Volver al inicio');
+    expect(es?.querySelector('a[href^="/en"]')).toBeInTheDocument();
   });
 
-  it('offers a way back to the portfolio and to the spanish version', () => {
+  it('detects the locale from the path before paint', () => {
     render(<GlobalNotFound />);
 
-    expect(screen.getByRole('link', { name: /back to the portfolio/i })).toHaveAttribute(
+    const scripts = [...document.querySelectorAll('script')].map((el) => el.textContent ?? '');
+    const localeScript = scripts.find((code) => code.includes('data-locale'));
+
+    expect(localeScript).toBeDefined();
+    expect(localeScript).toContain('data-locale');
+    expect(localeScript).toContain("'es'");
+  });
+
+  it('offers a way back to the portfolio', () => {
+    render(<GlobalNotFound />);
+
+    // El bloque que no toca el idioma queda oculto por CSS, asi que las
+    // queries por rol necesitan incluir los elementos ocultos.
+    expect(screen.getByRole('link', { name: /back to home/i, hidden: true })).toHaveAttribute(
       'href',
       expect.stringContaining('/en'),
     );
-    expect(screen.getByRole('link', { name: /ver en español/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /volver al inicio/i, hidden: true })).toHaveAttribute(
       'href',
       expect.stringContaining('/es'),
     );
