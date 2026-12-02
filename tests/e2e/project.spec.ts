@@ -36,6 +36,15 @@ test('unknown and invalid routes return a titled 404', async ({ page }) => {
   await expect(page).toHaveTitle(/Page not found/);
 });
 
+test('the 404 language link keeps the path', async ({ page }) => {
+  const response = await page.goto('/es/no-existe');
+  expect(response?.status()).toBe(404);
+
+  await page.getByRole('link', { name: /english/i }).click();
+  await expect(page).toHaveURL(/\/en\/no-existe$/);
+  await expect(page.getByText('Nothing here. Yet.')).toBeVisible();
+});
+
 test('detail page starts at the top of the internal scroller', async ({ page }) => {
   await page.goto('/en');
   await expect(page.getByRole('navigation', { name: 'Primary' })).toHaveAttribute(

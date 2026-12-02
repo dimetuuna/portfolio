@@ -47,10 +47,12 @@ describe('global not found', () => {
     expect(en).toHaveTextContent('Page not found');
     expect(en).toHaveTextContent('Back to home');
     expect(en?.querySelector('a[href^="/es"]')).toBeInTheDocument();
+    expect(en?.querySelector('[data-locale-link="es"]')).toBeInTheDocument();
 
     expect(es).toHaveTextContent('Página no encontrada');
     expect(es).toHaveTextContent('Volver al inicio');
     expect(es?.querySelector('a[href^="/en"]')).toBeInTheDocument();
+    expect(es?.querySelector('[data-locale-link="en"]')).toBeInTheDocument();
   });
 
   it('detects the locale from the path before paint', () => {

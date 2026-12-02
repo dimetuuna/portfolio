@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Inter_Tight } from 'next/font/google';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { LocaleTitle } from '@/components/seo/LocaleTitle';
@@ -7,6 +6,7 @@ import { ThemeInitScript } from '@/components/theme/ThemeInitScript';
 import { ThemeSync } from '@/components/theme/ThemeSync';
 import { getDictionary } from '@/content/dictionaries';
 import { site } from '@/content/site';
+import { withBasePath } from '@/lib/basePath';
 import './globals.css';
 
 const interTight = Inter_Tight({
@@ -40,12 +40,12 @@ const COPY = {
   en: {
     hint: 'Nothing here. Yet.',
     body: 'The address you followed leads nowhere. It may have been renamed, or the link that brought you here was mistyped.',
-    alt: { label: 'Español', href: '/es/', lang: 'es' },
+    alt: { label: 'Español', target: 'es', href: '/es/', lang: 'es' },
   },
   es: {
     hint: 'Nada por aquí. Todavía.',
     body: 'La dirección que seguiste no lleva a ningún sitio. Puede que haya cambiado de nombre, o que el enlace que te trajo aquí estuviera mal escrito.',
-    alt: { label: 'English', href: '/en/', lang: 'en' },
+    alt: { label: 'English', target: 'en', href: '/en/', lang: 'en' },
   },
 } as const;
 
@@ -62,10 +62,17 @@ var path=window.location.pathname;
 if(base&&path.indexOf(base)===0)path=path.slice(base.length);
 var segment=path.split('/')[1];
 var locale=segment==='es'?'es':'en';
+var rest=segment==='es'||segment==='en'?path.slice(locale.length+1):path;
 var root=document.documentElement;
 root.setAttribute('data-locale',locale);
 root.setAttribute('lang',locale);
-var apply=function(){document.title=titles[locale];};
+var apply=function(){
+  document.title=titles[locale];
+  var links=document.querySelectorAll('[data-locale-link]');
+  for(var i=0;i<links.length;i++){
+    links[i].setAttribute('href',base+'/'+links[i].getAttribute('data-locale-link')+rest);
+  }
+};
 apply();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);
 }catch(error){}})();`;
@@ -109,13 +116,14 @@ function NotFoundBlock({ locale }: { locale: 'en' | 'es' }) {
         </ArrowButton>
 
         <div className="mt-5 flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/60">
-          <Link
-            href={copy.alt.href}
+          <a
+            href={withBasePath(copy.alt.href)}
             hrefLang={copy.alt.lang}
+            data-locale-link={copy.alt.target}
             className="inline-flex min-h-11 min-w-11 items-center gap-1 px-1 transition-colors hover:text-ink hover:underline"
           >
             {copy.alt.label}
-          </Link>
+          </a>
           <span className="text-ink/30">·</span>
           <a
             href={site.github}
