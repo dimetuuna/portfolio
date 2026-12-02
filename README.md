@@ -43,7 +43,7 @@ Todo el contenido vive en `content/`:
 | `content/site.ts` | Nombre, email, ubicación, URL, GitHub y enlaces. |
 | `content/dictionaries/en.ts` | Copy en inglés. |
 | `content/dictionaries/es.ts` | Copy en español. |
-| `content/projects.ts` | 6 proyectos, resúmenes, servicios, contexto, herramientas, covers y enlaces a demo/repo. |
+| `content/projects.ts` | 7 proyectos, resúmenes, servicios, contexto, herramientas, covers y enlaces a demo/repo. |
 | `content/experience.ts` | Experiencia profesional y formación (CV). |
 | `content/stack.ts` | Lenguajes, frameworks, herramientas, testing e idiomas hablados. |
 

@@ -128,6 +128,39 @@ export const projects: Project[] = [
     accent: 'sand',
   },
   {
+    slug: 'interactive-card-details-form',
+    title: 'Interactive Card Details Form',
+    year: '2026',
+    category: 'real',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Forms', 'Accessibility'],
+    summary: {
+      en: 'A card details form with a live preview that mirrors every keystroke, plus validation tags that explain what is missing and how to fix it.',
+      es: 'Un formulario de datos de tarjeta con vista previa en vivo que refleja cada pulsación, con etiquetas de validación que explican qué falta y cómo arreglarlo.',
+    },
+    metaDescription: {
+      en: 'Interactive card details form with a live card preview, 16-digit validation, error tags with examples and keyboard support. Vanilla HTML, CSS and JavaScript.',
+      es: 'Formulario de tarjeta con vista previa en vivo, validación de 16 dígitos, etiquetas de error con ejemplos y soporte de teclado. HTML, CSS y JavaScript.',
+    },
+    learned: {
+      en: 'How to keep a caret in place while reformatting an input, scale a component with container query units and group a two-input field under a single error message.',
+      es: 'Cómo mantener el cursor en su sitio al reformatear un input, escalar un componente con container query units y agrupar un campo de dos inputs bajo un único mensaje de error.',
+    },
+    services: {
+      en: ['Front-end Development', 'Accessible Forms'],
+      es: ['Desarrollo Front-end', 'Formularios Accesibles'],
+    },
+    timeline: 'Frontend Mentor',
+    tools: ['html', 'css', 'javascript', 'github', 'vercel', 'git'],
+    cover: '/images/work/interactive-card-details-form.webp',
+    gallery: [
+      '/images/work/interactive-card-details-form-01.webp',
+      '/images/work/interactive-card-details-form-02.webp',
+    ],
+    liveUrl: 'https://live-preview-panel.vercel.app',
+    repoUrl: 'https://github.com/dimetuuna/interactive-card-details-form',
+    accent: 'ink',
+  },
+  {
     slug: 'rock-paper-scissors-game',
     title: 'Rock Paper Scissors',
     year: '2026',

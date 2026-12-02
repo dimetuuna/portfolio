@@ -26,9 +26,9 @@ const mockProject: Project = {
 };
 
 describe('work', () => {
-  it('shows all six projects by default', () => {
+  it('shows all seven projects by default', () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    expect(screen.getAllByTestId('project-card')).toHaveLength(6);
+    expect(screen.getAllByTestId('project-card')).toHaveLength(7);
     expect(screen.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
   });
 
@@ -47,7 +47,7 @@ describe('work', () => {
     const real = screen.getByRole('button', { name: 'Web App' });
     await userEvent.click(real);
     expect(real).toHaveAttribute('aria-pressed', 'true');
-    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(3));
+    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(4));
   });
 
   it('links each card to its localized detail route', () => {

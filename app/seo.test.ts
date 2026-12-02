@@ -7,9 +7,10 @@ import sitemap from './sitemap';
 describe('seo routes', () => {
   it('lists both locales and every project', () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toHaveLength(14);
+    expect(urls).toHaveLength(16);
     expect(urls).toContain(`${site.url}/en`);
     expect(urls).toContain(`${site.url}/es/work/weather-app`);
+    expect(urls).toContain(`${site.url}/en/work/interactive-card-details-form`);
   });
 
   it('lists the canonical github pages urls with a trailing slash', () => {

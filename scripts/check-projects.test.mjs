@@ -56,7 +56,7 @@ describe('extractCoveredRepos', () => {
   it('covers every project in the real content file', async () => {
     const source = await readFile(path.join(process.cwd(), 'content', 'projects.ts'), 'utf8');
 
-    expect(extractCoveredRepos(source).size).toBe(6);
+    expect(extractCoveredRepos(source).size).toBe(7);
   });
 });
 

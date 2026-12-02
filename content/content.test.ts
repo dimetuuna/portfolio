@@ -31,18 +31,19 @@ describe('content model', () => {
     walk(es);
   });
 
-  it('has six projects with unique slugs and both categories', () => {
+  it('has seven projects with unique slugs and both categories', () => {
     const slugs = projects.map((project) => project.slug);
     expect(slugs).toEqual([
       'rest-countries-api',
       'multi-step-form',
       'weather-app',
+      'interactive-card-details-form',
       'rock-paper-scissors-game',
       'intro-section',
       'blog-preview-card',
     ]);
-    expect(new Set(slugs).size).toBe(6);
-    expect(projects.filter((project) => project.category === 'real')).toHaveLength(3);
+    expect(new Set(slugs).size).toBe(7);
+    expect(projects.filter((project) => project.category === 'real')).toHaveLength(4);
     expect(projects.filter((project) => project.category === 'exploration')).toHaveLength(3);
   });
 
