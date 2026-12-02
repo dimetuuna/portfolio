@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowUpRight } from '@phosphor-icons/react';
+import Link from 'next/link';
 import { cn } from '@/lib/cn';
 
 type Variant = 'dark' | 'light' | 'outline';
@@ -28,7 +29,8 @@ export function ArrowButton({
   external,
   className,
   animated = true,
-}: ArrowButtonProps & { animated?: boolean }) {
+  internal = false,
+}: ArrowButtonProps & { animated?: boolean; internal?: boolean }) {
   const classes = cn(
     'group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium',
     animated &&
@@ -38,6 +40,15 @@ export function ArrowButton({
   );
 
   if (href) {
+    if (internal) {
+      return (
+        <Link href={href} onClick={onClick} className={classes}>
+          <span>{children}</span>
+          <ArrowUpRight aria-hidden="true" size={16} weight="bold" className={animated ? 'transition-transform duration-200 ease-out group-hover:translate-x-1' : undefined} />
+        </Link>
+      );
+    }
+
     return (
       <a
         href={href}
