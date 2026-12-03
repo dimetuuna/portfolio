@@ -220,7 +220,7 @@ export const projects: Project[] = [
     cover: '/images/work/intro-section.webp',
     gallery: ['/images/work/intro-section-01.webp', '/images/work/intro-section-02.webp'],
     liveUrl: 'https://intro-deploy-ten.vercel.app',
-    repoUrl: 'https://github.com/dimetuuna/intro-section-with-dropdown-navigation-main',
+    repoUrl: 'https://github.com/dimetuuna/intro-section-dropdown-navigation',
     accent: 'sand',
   },
   {
@@ -250,7 +250,7 @@ export const projects: Project[] = [
     cover: '/images/work/blog-preview-card.webp',
     gallery: ['/images/work/blog-preview-card-01.webp', '/images/work/blog-preview-card-02.webp'],
     liveUrl: 'https://blogpreviewcard-dimetuuna.netlify.app/',
-    repoUrl: 'https://github.com/dimetuuna/blog-preview-card-main',
+    repoUrl: 'https://github.com/dimetuuna/blog-preview-card',
     accent: 'clay',
   },
 ];
