@@ -29,6 +29,21 @@ A bilingual (EN/ES) personal portfolio built with Next.js 16, React 19, Tailwind
 | --- | --- |
 | ![Desktop view](docs/site-desktop.png) | ![Mobile view](docs/site-mobile.png) |
 
+
+## Projects
+
+Every project below is a real, running application with a live demo and its source in the open.
+
+| Project | What it does | Stack | Live |
+| --- | --- | --- | --- |
+| [REST Countries API](https://github.com/dimetuuna/rest-countries-api) | Country explorer with search, region filter, detail pages and border navigation | React 19, TypeScript, Vite | [Live site](https://rest-countries-api-fawn-delta.vercel.app) |
+| [Weather App](https://github.com/dimetuuna/weather-app) | Live forecasts with unit switching, browser geolocation and IP fallback | Vite, vanilla JavaScript | [Live site](https://weather-app-dimetuuna-gmailcoms-projects.vercel.app) |
+| [Interactive Card Details Form](https://github.com/dimetuuna/interactive-card-details-form) | Card form with a live preview and per-field validation, no build step | Vanilla HTML, CSS, JavaScript | [Live site](https://live-preview-panel.vercel.app) |
+| [Multi-step Form](https://github.com/dimetuuna/multi-step-form) | Four-step subscription flow with validation, add-ons and an order summary | Vite, TypeScript, Vitest | [Live site](https://multi-step-form-phi.vercel.app) |
+| [Intro Section with Dropdown Navigation](https://github.com/dimetuuna/intro-section-dropdown-navigation) | Dropdown navigation that collapses into an accessible mobile menu | Semantic HTML, modern CSS, vanilla JavaScript | [Live site](https://intro-deploy-ten.vercel.app) |
+| [Blog Preview Card](https://github.com/dimetuuna/blog-preview-card) | Blog card with hover and focus states, fluid typography and semantic HTML | Semantic HTML, modern CSS | [Live site](https://blogpreviewcard-dimetuuna.netlify.app/) |
+| [Rock, Paper, Scissors](https://github.com/dimetuuna/rock-paper-scissors-game) | Game against the computer with a score that survives a refresh | React 19, Vite, Vitest | [Live site](https://rock-paper-scissors-master-peach.vercel.app) |
+
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org) with a static export (`output: 'export'`)
