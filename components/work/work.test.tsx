@@ -29,7 +29,7 @@ describe('work', () => {
   it('shows four projects with the next row peeking under the gradient', () => {
     render(<WorkSection locale="en" dictionary={en} />);
     expect(screen.getAllByTestId('project-card')).toHaveLength(6);
-    expect(screen.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 2, name: /^Work$/ })).toBeVisible();
     expect(screen.getByText('Interactive Card Details Form')).toBeInTheDocument();
     expect(screen.queryByText('Blog Preview Card')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Show more' })).toBeVisible();

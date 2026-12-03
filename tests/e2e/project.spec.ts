@@ -15,7 +15,7 @@ test('opens a project, shows metadata and returns to work', async ({ page }) => 
 
   await page.getByRole('link', { name: /Back/ }).click();
   await expect(page).toHaveURL('/en#work');
-  await expect(page.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: /^Work$/ })).toBeVisible();
 });
 
 test('project pages expose their own og:url', async ({ page }) => {

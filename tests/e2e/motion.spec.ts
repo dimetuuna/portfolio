@@ -8,7 +8,7 @@ test('nav gains its scrolled state', async ({ page }) => {
 
   await page.locator('[data-testid="scroll-root"]').evaluate((el) => el.scrollTo(0, 500));
   await expect(nav).toHaveAttribute('data-scrolled', 'true');
-  await expect(page.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: /^Work$/ })).toBeVisible();
 });
 
 test('reduced motion keeps all content visible', async ({ page, browserName }) => {

@@ -25,7 +25,7 @@ export const en = {
     cta: "Let's work together",
   },
   work: {
-    eyebrow: 'Selected Work',
+    eyebrow: 'Work',
     ghost: 'Portfolio',
     viewAll: 'View all on GitHub',
     showMore: 'Show more',
