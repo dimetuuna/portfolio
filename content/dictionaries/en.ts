@@ -21,7 +21,7 @@ export const en = {
     role: 'Front-end Developer',
     tagline: 'Fast, responsive interfaces from design.',
     description:
-      'Front-end developer in training, focused on building responsive web interfaces with HTML, CSS, JavaScript and React. I enjoy turning designs into clean, accessible and functional web experiences.',
+      'Front-end developer in A Coruña. I build fast, accessible interfaces with React, Next.js and TypeScript, and I like turning designs into working products.',
     cta: "Let's work together",
   },
   work: {

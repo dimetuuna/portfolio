@@ -21,7 +21,7 @@ export const es = {
     role: 'Front-end Developer',
     tagline: 'Interfaces rápidas y responsive desde el diseño.',
     description:
-      'Front-end developer en formación, especializado en crear interfaces web responsive con HTML, CSS, JavaScript y React. Me gusta transformar diseños en experiencias web limpias, accesibles y funcionales.',
+      'Front-end developer en A Coruña. Construyo interfaces rápidas y accesibles con React, Next.js y TypeScript, y me gusta transformar diseños en productos que funcionan.',
     cta: 'Trabajemos juntos',
   },
   work: {
