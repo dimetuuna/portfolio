@@ -49,7 +49,7 @@
     "test": "tests"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "author": "Pablo Bermejo Perez",
+  "license": "MIT",
+  "description": "Bilingual (EN/ES) personal portfolio built with Next.js 16, React 19 and Tailwind CSS v4."
 }

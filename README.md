@@ -1,104 +1,132 @@
-# Portafolio editorial — Pablo Bermejo
+# Portfolio — Pablo Bermejo
 
-Portafolio personal bilingüe (EN/ES) construido con Next.js 16, React 19, Tailwind CSS v4 y animaciones CSS. Composición editorial a pantalla completa: hero con nombre y retrato animado, trabajo seleccionado, experiencia/formación, herramientas y cierre de contacto.
+[![Live site](https://img.shields.io/badge/Live%20site-dimetuuna.github.io-111111?style=for-the-badge&logo=github&logoColor=white)](https://dimetuuna.github.io/portfolio/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
-## Requisitos
+A bilingual (EN/ES) personal portfolio built with Next.js 16, React 19, Tailwind CSS v4 and TypeScript. The layout is editorial rather than templated: oversized display type, a paper-white ground and a full-bleed animated portrait.
 
-- Node.js 20.9 o superior.
-- npm.
+![The portfolio homepage on desktop](docs/site-desktop.png)
 
-## Desarrollo
+**Live site → https://dimetuuna.github.io/portfolio/**
+
+## What it is
+
+- **Two languages, two routes** — `/en` and `/es` with locale-aware routing, a language switcher that keeps the current path and hash, and correct `hreflang` metadata.
+- **Selected work** — project cards with covers, filters and a detail page per project, each linking to the live demo and the source.
+- **Experience** — professional background and education, summarised from the CV.
+- **Contact** — an email link, with no backend and no form.
+- **Static output** — the whole site is exported at build time and served from GitHub Pages.
+
+## Screenshots
+
+| Desktop | Mobile |
+| --- | --- |
+| ![Desktop view](docs/site-desktop.png) | ![Mobile view](docs/site-mobile.png) |
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) with a static export (`output: 'export'`)
+- [React 19](https://react.dev) and [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com) for unit and component tests
+- [Playwright](https://playwright.dev) for end-to-end tests and axe accessibility scans
+
+## Getting started
+
+Requires Node.js 20.9 or newer and npm.
 
 ```bash
 npm install
-npm run dev
-```
-
-Abre [http://localhost:3000](http://localhost:3000). La raíz redirige a `/en`.
-
-## Scripts
-
-```bash
-npm run dev        # servidor de desarrollo
-npm run build      # build de producción
-npm run start      # servir el build
+npm run dev        # dev server
+npm run build      # production build
+npm run start      # serve the build
 npm run lint       # ESLint
 npm run typecheck  # TypeScript
-npm test           # tests unitarios (Vitest)
-npm run test:e2e   # tests end-to-end (Playwright)
+npm test           # unit tests (Vitest)
+npm run test:e2e   # end-to-end tests (Playwright)
 ```
 
-La primera vez, instala el navegador de Playwright:
+The root URL redirects to `/en`. For the end-to-end suite, install the browser once:
 
 ```bash
 npx playwright install chromium
 ```
 
-## Contenido
+## Content
 
-Todo el contenido vive en `content/`:
+Everything the site says lives in `content/`, away from the components:
 
-| Archivo | Qué contiene |
-|---|---|
-| `content/site.ts` | Nombre, email, ubicación, URL, GitHub y enlaces. |
-| `content/dictionaries/en.ts` | Copy en inglés. |
-| `content/dictionaries/es.ts` | Copy en español. |
-| `content/projects.ts` | 7 proyectos, resúmenes, servicios, contexto, herramientas, covers y enlaces a demo/repo. |
-| `content/experience.ts` | Experiencia profesional y formación (CV). |
-| `content/stack.ts` | Lenguajes, frameworks, herramientas, testing e idiomas hablados. |
+| File | What it holds |
+| --- | --- |
+| `content/site.ts` | Name, email, location, site URL, GitHub and social links. |
+| `content/dictionaries/en.ts` | English copy. |
+| `content/dictionaries/es.ts` | Spanish copy. |
+| `content/projects.ts` | The seven projects: summaries, services, context, tools, covers and demo/repo links. |
+| `content/experience.ts` | Professional experience and education. |
+| `content/stack.ts` | Languages, frameworks, tools, testing and spoken languages. |
 
-El contenido es real, basado en el CV y en los repositorios públicos de `github.com/dimetuuna`. Los covers son capturas de las demos desplegadas en Vercel/Netlify. La URL pública se configura con `NEXT_PUBLIC_SITE_URL`; el workflow de GitHub Pages la establece automáticamente.
+The copy is real, based on the CV and on the public repositories at `github.com/dimetuuna`. The covers are screenshots of the deployed demos. The public URL is set with `NEXT_PUBLIC_SITE_URL`; the deploy workflow sets it automatically.
 
-### Cambiar el nombre y la identidad
+### Changing the name and identity
 
-1. Edita `content/site.ts` (`firstName`, `lastName`, `displayName`, `fullName`, `email`, `location`, `url`, `github`, `socials`).
-2. Actualiza `content/dictionaries/*` (rol, tagline, meta título/descripción, copy de contacto).
-3. Sustituye `public/videos/portrait.mp4` por tu retrato animado (cuadrado, sin audio; el hero lo reproduce en bucle y lo pausa con `prefers-reduced-motion`). El antiguo `public/images/portrait.webp` se conserva como respaldo estático.
-4. Cambia `app/icon.svg` y el texto de la OG en `app/[locale]/opengraph-image.tsx` si quieres una imagen social propia.
+1. Edit `content/site.ts` (`firstName`, `lastName`, `displayName`, `fullName`, `email`, `location`, `url`, `github`, `socials`).
+2. Update `content/dictionaries/*` (role, tagline, meta title and description, contact copy).
+3. Replace `public/videos/portrait.mp4` with your own animated portrait (square, no audio). The hero loops it and pauses it under `prefers-reduced-motion`. The old `public/images/portrait.webp` is kept as the static fallback.
+4. Update `app/icon.svg` and the text in `app/[locale]/opengraph-image.tsx` if you want your own social image.
 
-### Añadir o cambiar un proyecto
+### Adding or changing a project
 
-1. Añade una entrada en `content/projects.ts` con un `slug` único.
-2. Coloca el cover en `public/images/work/{slug}.webp` (1600×1000).
-3. Añade `summary` y `services` en EN y ES, más `liveUrl` (demo) y `repoUrl` (GitHub).
-4. Si falta la imagen, se muestra un artwork de respaldo; no se rompe el layout.
+1. Add an entry in `content/projects.ts` with a unique `slug`.
+2. Put the cover in `public/images/work/{slug}.webp` (1600×1000).
+3. Add `summary` and `services` in both languages, plus `liveUrl` (demo) and `repoUrl` (GitHub).
+4. If the image is missing, a fallback artwork is shown — the layout never breaks.
 
-## Idiomas
+A weekly workflow checks that every public repository tagged `portfolio` has a card in `content/projects.ts`, and opens an issue when one is missing.
 
-- Rutas estáticas `/{locale}` y `/{locale}/work/{slug}` con `en` y `es`.
-- El selector EN/ES conserva la ruta y el hash.
-- `<html lang>` se actualiza por locale y la metadata incluye `hreflang`.
-- Los diccionarios se validan por forma en `content/content.test.ts`.
+## Languages
 
-## Movimiento y accesibilidad
+- Static routes `/{locale}` and `/{locale}/work/{slug}` with `en` and `es`.
+- The language switcher keeps the path and the hash.
+- `<html lang>` follows the locale and the metadata carries `hreflang`.
+- The dictionaries are shape-checked in `content/content.test.ts`.
 
-- Todas las animaciones usan `transform`, `opacity` o `clip-path`.
-- `prefers-reduced-motion` se respeta con un hook propio (`lib/useReducedMotion.ts`) y `@media (prefers-reduced-motion: reduce)`.
-- El contenido es visible con JavaScript desactivado (los wrappers animados se resetean con `<noscript>`).
-- Foco visible, skip link, menú móvil con focus trap, acordeón con `aria-expanded` y filtros con `aria-pressed`.
-- Axe se ejecuta en `/en`, `/es` y un detalle de proyecto.
+## Motion and accessibility
+
+- Every animation uses `transform`, `opacity` or `clip-path`.
+- `prefers-reduced-motion` is honoured through a dedicated hook (`lib/useReducedMotion.ts`) and a media query.
+- The content stays visible with JavaScript disabled — the animated wrappers reset in a `<noscript>` block.
+- Visible focus, a skip link, a mobile menu with a focus trap, an accordion with `aria-expanded` and filters with `aria-pressed`.
+- axe runs against `/en`, `/es` and a project detail page.
 
 ## SEO
 
-- `app/sitemap.ts` genera home y detalles en ambos idiomas.
-- `app/robots.ts` apunta al sitemap.
-- Open Graph por locale en `app/[locale]/opengraph-image.tsx`.
-- JSON-LD `ProfilePage` + `Person` en el layout.
+- `app/sitemap.ts` generates the home page and every project detail in both languages.
+- `app/robots.ts` points at the sitemap.
+- Open Graph images are generated per locale in `app/[locale]/opengraph-image.tsx`.
+- JSON-LD `ProfilePage` and `Person` in the layout.
 
 ## Deploy
 
-El sitio se publica en GitHub Pages mediante `.github/workflows/deploy-pages.yml` al hacer push a `master`. El workflow ejecuta lint, typecheck, tests y una exportación estática de Next.js.
-
-Dominio del repositorio `dimetuuna/portfolio`:
+The site is published to GitHub Pages by `.github/workflows/deploy-pages.yml` on every push to `master`. The workflow runs lint, typecheck, tests and a static Next.js export.
 
 **https://dimetuuna.github.io/portfolio/**
 
-Para activar el despliegue, GitHub Pages debe usar **GitHub Actions** como fuente. No hay variables de entorno obligatorias fuera del workflow.
+For the deploy to run, set GitHub Pages to use **GitHub Actions** as the source. There are no required environment variables outside the workflow.
 
-## Checklist de contenido
+## Content checklist
 
-Antes de publicar, revisa `docs/content-checklist.md`.
+Before publishing, go through `docs/content-checklist.md`.
 
-## Nota legal
+## Legal note
 
-El diseño se inspira en un shot público de Dribbble, pero el código, el contenido, el retrato y los covers son propios o suministrados por Pablo Bermejo. No se reutilizan el nombre, la foto ni los casos de estudio del autor de la referencia.
+The design is inspired by a public Dribbble shot, but the code, the copy, the portrait and the covers are Pablo Bermejo's own. No name, photo or case study from the original author is reused.
+
+## Author
+
+Built by [Pablo Bermejo](https://github.com/dimetuuna).
