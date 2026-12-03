@@ -1,13 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { en } from '@/content/dictionaries/en';
 import { projects } from '@/content/projects';
 import { ProjectDetail } from './ProjectDetail';
-
-vi.mock('next/navigation', () => ({
-  usePathname: () => '/en/work/rest-countries-api',
-  useRouter: () => ({ push: vi.fn() }),
-}));
 
 const project = projects.find((item) => item.slug === 'rest-countries-api')!;
 const next = projects.find((item) => item.slug === 'multi-step-form')!;
@@ -28,6 +23,13 @@ describe('project detail', () => {
   it('links back to the work section', () => {
     render(<ProjectDetail project={project} locale="en" dictionary={en} nextProject={next} />);
     expect(screen.getByRole('link', { name: /Back/ })).toHaveAttribute('href', '/en#work');
+  });
+
+  it('keeps only the back link in the header', () => {
+    render(<ProjectDetail project={project} locale="en" dictionary={en} nextProject={next} />);
+    expect(screen.getByRole('link', { name: /Back/ })).toBeVisible();
+    expect(screen.queryByTestId('status-dot')).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Language' })).not.toBeInTheDocument();
   });
 
   it('links to the next project', () => {
