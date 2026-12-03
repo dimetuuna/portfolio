@@ -32,7 +32,7 @@ A bilingual (EN/ES) personal portfolio built with Next.js 16, React 19, Tailwind
 
 ## Projects
 
-Every project below is a real, running application with a live demo and its source in the open.
+Every project below is a real, running application with a live demo and its source in the open. The short version of the same list lives in my [GitHub profile README](https://github.com/dimetuuna/dimetuuna).
 
 | Project | What it does | Stack | Live |
 | --- | --- | --- | --- |
