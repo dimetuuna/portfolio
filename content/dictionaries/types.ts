@@ -18,6 +18,8 @@ export interface Dictionary {
     eyebrow: string;
     ghost: string;
     viewAll: string;
+    showMore: string;
+    showLess: string;
     filters: { all: string; real: string; exploration: string };
     types: { real: string; exploration: string };
   };

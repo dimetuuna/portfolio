@@ -26,10 +26,26 @@ const mockProject: Project = {
 };
 
 describe('work', () => {
-  it('shows all seven projects by default', () => {
+  it('shows four projects with the next row peeking under the gradient', () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    expect(screen.getAllByTestId('project-card')).toHaveLength(7);
+    expect(screen.getAllByTestId('project-card')).toHaveLength(6);
     expect(screen.getByRole('heading', { level: 2, name: /Selected Work/ })).toBeVisible();
+    expect(screen.getByText('Interactive Card Details Form')).toBeInTheDocument();
+    expect(screen.queryByText('Blog Preview Card')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show more' })).toBeVisible();
+  });
+
+  it('expands and collapses the list', async () => {
+    render(<WorkSection locale="en" dictionary={en} />);
+    const toggle = screen.getByRole('button', { name: 'Show more' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(toggle);
+    expect(screen.getAllByTestId('project-card')).toHaveLength(7);
+    expect(screen.getByText('Blog Preview Card')).toBeInTheDocument();
+    expect(screen.queryByTestId('work-peek')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Show less' }));
+    expect(screen.getAllByTestId('project-card')).toHaveLength(6);
+    expect(screen.queryByText('Blog Preview Card')).not.toBeInTheDocument();
   });
 
   it('filters challenges', async () => {

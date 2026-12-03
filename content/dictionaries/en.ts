@@ -28,6 +28,8 @@ export const en = {
     eyebrow: 'Selected Work',
     ghost: 'Portfolio',
     viewAll: 'View all on GitHub',
+    showMore: 'Show more',
+    showLess: 'Show less',
     filters: { all: 'All', real: 'Web App', exploration: 'Challenge' },
     types: { real: 'Web App', exploration: 'Challenge' },
   },
