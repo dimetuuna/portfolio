@@ -133,7 +133,7 @@ export function Portrait({
             type="button"
             onClick={toggle}
             aria-label={playing ? labels.pause : labels.play}
-            className="absolute bottom-3 right-3 z-10 inline-flex size-11 items-center justify-center rounded-full bg-paper/90 text-ink transition-colors hover:bg-paper"
+            className="absolute bottom-3 right-3 z-10 inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-paper/90 text-ink transition-colors hover:bg-paper"
           >
             {playing ? (
               <Pause aria-hidden="true" size={14} weight="fill" />

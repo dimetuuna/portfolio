@@ -32,7 +32,7 @@ export function ArrowButton({
   internal = false,
 }: ArrowButtonProps & { animated?: boolean; internal?: boolean }) {
   const classes = cn(
-    'group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium',
+    'group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium',
     animated &&
       'transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-18px_rgba(10,9,9,0.45)]',
     variants[variant],
