@@ -9,6 +9,7 @@ import type { Project } from '@/content/projects';
 import { ArrowButton } from '@/components/ui/ArrowButton';
 import { Tag } from '@/components/ui/Tag';
 import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
+import { LocaleToggle } from '@/components/layout/LocaleToggle';
 import { ProjectGallery } from './ProjectGallery';
 import { ProjectMeta } from './ProjectMeta';
 
@@ -39,7 +40,7 @@ export function ProjectDetail({
   return (
     <main id="main" tabIndex={-1} className="px-5 pb-16 pt-5 min-[640px]:px-8 min-[920px]:px-12 min-[1024px]:px-[120px]">
       <div className="mx-auto max-w-[1180px] min-[1024px]:max-w-none">
-        <div className="border-b border-line pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
           <Link
             href={`/${locale}#work`}
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-ink"
@@ -47,6 +48,7 @@ export function ProjectDetail({
             <ArrowLeft aria-hidden="true" size={16} />
             {dictionary.common.back}
           </Link>
+          <LocaleToggle locale={locale} dictionary={dictionary} />
         </div>
 
         <header className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
