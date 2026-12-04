@@ -19,7 +19,7 @@ function ExperienceRow({
   return (
     <div
       data-testid={testId}
-      className="grid gap-2 border-b border-white/10 py-6 dark:border-ink/10 md:grid-cols-[1.1fr_1.2fr_auto] md:items-baseline"
+      className="grid gap-2 border-b border-white/10 py-6 dark:border-ink/10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)_6.5rem] md:items-baseline"
     >
       <p className="font-medium text-paper">{item.company}</p>
       <div>
