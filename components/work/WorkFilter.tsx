@@ -1,6 +1,13 @@
 import type { Dictionary } from '@/content/dictionaries/types';
+import { projects } from '@/content/projects';
 
 type FilterValue = 'all' | 'real' | 'exploration';
+
+const counts: Record<FilterValue, number> = {
+  all: projects.length,
+  real: projects.filter((project) => project.category === 'real').length,
+  exploration: projects.filter((project) => project.category === 'exploration').length,
+};
 
 export function WorkFilter({
   value,
@@ -31,7 +38,8 @@ export function WorkFilter({
               : 'text-muted hover:bg-panel hover:text-ink'
           }`}
         >
-          {option.label}
+          {option.label}{' '}
+          <span className="text-xs tabular-nums opacity-60">{counts[option.value]}</span>
         </button>
       ))}
     </div>

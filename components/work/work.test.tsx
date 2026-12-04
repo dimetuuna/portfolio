@@ -35,6 +35,13 @@ describe('work', () => {
     expect(screen.getByRole('button', { name: 'Show more' })).toBeVisible();
   });
 
+  it('shows how many projects each filter holds', () => {
+    render(<WorkSection locale="en" dictionary={en} />);
+    expect(screen.getByRole('button', { name: 'All 7' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Web App 4' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Challenge 3' })).toBeVisible();
+  });
+
   it('expands and collapses the list', async () => {
     render(<WorkSection locale="en" dictionary={en} />);
     const toggle = screen.getByRole('button', { name: 'Show more' });
@@ -50,7 +57,7 @@ describe('work', () => {
 
   it('filters challenges', async () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Challenge' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Challenge/ }));
     await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(3));
     expect(screen.getByText('Rock Paper Scissors')).toBeInTheDocument();
     expect(screen.getByText('Intro Section')).toBeInTheDocument();
@@ -60,7 +67,7 @@ describe('work', () => {
 
   it('filters web apps and marks the active filter', async () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    const real = screen.getByRole('button', { name: 'Web App' });
+    const real = screen.getByRole('button', { name: /^Web App/ });
     await userEvent.click(real);
     expect(real).toHaveAttribute('aria-pressed', 'true');
     await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(4));
