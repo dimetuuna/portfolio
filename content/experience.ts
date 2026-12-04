@@ -91,7 +91,6 @@ export const experience: ExperienceItem[] = [
     },
     start: '2026',
     end: '2026',
-    note: { en: '6 hours', es: '6 h' },
   },
 ];
 
