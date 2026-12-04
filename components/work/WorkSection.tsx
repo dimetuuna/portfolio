@@ -72,7 +72,7 @@ export function WorkSection({ locale, dictionary }: { locale: Locale; dictionary
               type="button"
               onClick={() => setExpanded((value) => !value)}
               aria-expanded={expanded}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-18px_rgba(10,9,9,0.45)]"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-18px_rgba(10,9,9,0.45)]"
             >
               {expanded ? dictionary.work.showLess : dictionary.work.showMore}
               {expanded ? (
