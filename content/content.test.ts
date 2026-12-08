@@ -95,8 +95,9 @@ describe('content model', () => {
     expect(site.fullName).toBe('Pablo Bermejo Pérez');
     expect(site.displayName).toBe('Pablo Bermejo');
     expect(site.email).toBe('dimetuuna@gmail.com');
-    expect(site.socials).toHaveLength(2);
-    expect(site.socials.map((social) => social.icon)).toEqual(['github', 'email']);
+    expect(site.socials).toHaveLength(3);
+    expect(site.socials.map((social) => social.icon)).toEqual(['github', 'email', 'freelancer']);
     expect(site.github).toBe('https://github.com/dimetuuna');
+    expect(site.freelancer).toBe('https://www.freelancer.com/u/fb552eee3214ad5');
   });
 });
