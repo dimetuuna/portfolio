@@ -22,7 +22,11 @@ describe('hero', () => {
       'href',
       'https://github.com/dimetuuna',
     );
-    expect(screen.getAllByRole('link')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: /Freelancer/ })).toHaveAttribute(
+      'href',
+      'https://www.freelancer.com/u/fb552eee3214ad5',
+    );
+    expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 
   it('shows initials when the portrait is missing', () => {
