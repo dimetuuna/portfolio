@@ -1,7 +1,7 @@
 export interface SocialLink {
   label: string;
   href: string;
-  icon: 'github' | 'email';
+  icon: 'github' | 'email' | 'freelancer';
 }
 
 export const site = {
@@ -13,8 +13,14 @@ export const site = {
   location: 'A Coruña, Galicia',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dimetuuna.github.io/portfolio',
   github: 'https://github.com/dimetuuna',
+  freelancer: 'https://www.freelancer.com/u/fb552eee3214ad5',
   socials: [
     { label: 'GitHub', href: 'https://github.com/dimetuuna', icon: 'github' },
     { label: 'Email', href: 'mailto:dimetuuna@gmail.com', icon: 'email' },
+    {
+      label: 'Freelancer',
+      href: 'https://www.freelancer.com/u/fb552eee3214ad5',
+      icon: 'freelancer',
+    },
   ] satisfies SocialLink[],
 } as const;

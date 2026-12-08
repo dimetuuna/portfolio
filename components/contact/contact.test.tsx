@@ -19,6 +19,10 @@ describe('contact', () => {
       'href',
       'mailto:dimetuuna@gmail.com',
     );
+    expect(screen.getByRole('link', { name: 'Freelancer' })).toHaveAttribute(
+      'href',
+      'https://www.freelancer.com/u/fb552eee3214ad5',
+    );
   });
 
   it('renders the footer with rights and socials', () => {
@@ -27,6 +31,10 @@ describe('contact', () => {
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/dimetuuna',
+    );
+    expect(screen.getByRole('link', { name: 'Freelancer' })).toHaveAttribute(
+      'href',
+      'https://www.freelancer.com/u/fb552eee3214ad5',
     );
     expect(screen.getByRole('link', { name: /Back to top/ })).toHaveAttribute('href', '#main');
     expect(screen.getByText('Back on top')).toBeInTheDocument();

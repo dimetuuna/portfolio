@@ -21,8 +21,8 @@ export function Footer({ dictionary }: { dictionary: Dictionary }) {
               <a
                 key={social.label}
                 href={social.href}
-                target={social.icon === 'github' ? '_blank' : undefined}
-                rel={social.icon === 'github' ? 'noreferrer' : undefined}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+                rel={social.href.startsWith('http') ? 'noreferrer' : undefined}
                 aria-label={social.label}
                 className="group relative inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
               >

@@ -48,6 +48,15 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
             GitHub
           </a>
           <span className="mx-2 text-ink/30">·</span>
+          <a
+            href={site.freelancer}
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+          >
+            Freelancer
+          </a>
+          <span className="mx-2 text-ink/30">·</span>
           <span>LinkedIn ({dictionary.common.comingSoon})</span>
         </p>
       </div>
