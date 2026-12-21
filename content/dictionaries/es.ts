@@ -2,7 +2,7 @@ import type { Dictionary } from './types';
 
 export const es = {
   meta: {
-    title: 'Pablo Bermejo — Maquetador Web',
+    title: 'Pablo Bermejo — Front-End Developer',
     description:
       'Portafolio de Pablo Bermejo, maquetador web en A Coruña que crea interfaces rápidas, accesibles y responsive con React, TypeScript y CSS moderno.',
   },
@@ -15,14 +15,14 @@ export const es = {
     close: 'Cerrar',
     navLabel: 'Principal',
   },
-  status: { available: 'Abierto a nuevos proyectos' },
+  status: { available: 'Disponible para nuevos proyectos' },
   hero: {
     greeting: 'Hola, soy Pablo.',
     role: 'Front-end Developer',
     tagline: 'Interfaces rápidas y responsive desde el diseño.',
     description:
-      'Front-end developer en A Coruña. Construyo interfaces rápidas y accesibles con React, Next.js y TypeScript, y me gusta transformar diseños en productos que funcionan.',
-    cta: 'Trabajemos juntos',
+      'Construyo webs y interfaces rápidas, claras y accesibles con React, Next.js y TypeScript — para negocios que necesitan una web que se entienda a la primera y para equipos que buscan un front-end junior que entrega.',
+    cta: 'Escríbeme',
   },
   work: {
     eyebrow: 'Trabajos',
@@ -51,8 +51,8 @@ export const es = {
     spoken: 'Idiomas',
   },
   contact: {
-    heading: '¿Tienes un proyecto en mente?',
-    body: 'Estoy abierto a oportunidades de trabajo, colaboraciones y proyectos freelance. Puedes escribirme y hablamos.',
+    heading: '¿Tienes un proyecto o un puesto junior en mente?',
+    body: 'Escríbeme a dimetuuna@gmail.com, cuéntame qué necesitas y lo hablamos sin compromiso.',
     cta: 'Contáctame',
     emailLabel: 'Email',
     rights: 'Todos los derechos reservados.',

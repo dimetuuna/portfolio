@@ -26,7 +26,7 @@ export const stackGroups: StackGroup[] = [
   {
     id: 'tools',
     label: { en: 'Tools', es: 'Herramientas' },
-    items: ['Git', 'GitHub', 'VS Code', 'Figma', 'Vercel', 'Netlify'],
+    items: ['Git/GitHub', 'Figma', 'Vercel/Netlify'],
   },
   {
     id: 'testing',

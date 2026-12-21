@@ -41,8 +41,8 @@ export const projects: Project[] = [
     category: 'real',
     tags: ['React', 'TypeScript', 'REST API', 'Dark Mode'],
     summary: {
-      en: 'A country explorer with search, region filters, detail pages and a persistent light/dark theme, built with React, TypeScript and the REST Countries API.',
-      es: 'Un explorador de países con búsqueda, filtros por región, páginas de detalle y tema claro/oscuro persistente, hecho con React, TypeScript y la API REST Countries.',
+      en: 'Problem: search and filter country data without page reloads. Decision: typed state with TypeScript and persistent dark mode. Result: a real data interface that stays fast and readable in light and dark themes.',
+      es: 'Problema: buscar y filtrar información de países sin recargar la página. Decisión: estado tipado con TypeScript y modo oscuro persistente. Resultado: una interfaz de datos real, rápida y legible en claro y oscuro.',
     },
     metaDescription: {
       en: 'Country explorer with search, region filters, detail pages and persistent dark mode. Built with React, TypeScript and the REST Countries API.',
@@ -74,8 +74,8 @@ export const projects: Project[] = [
     category: 'real',
     tags: ['TypeScript', 'Vite', 'Forms', 'Responsive'],
     summary: {
-      en: 'A responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
-      es: 'Un formulario de suscripción por pasos con validación, selección de plan y resumen final, hecho con Vite y TypeScript sin framework de UI.',
+      en: 'Problem: a long form that neither overwhelms nor loses data between steps. Decision: split it into steps with validation at each one and a final summary. Result: the pattern real sign-up flows use, working on mobile and desktop.',
+      es: 'Problema: un formulario largo que no abrume ni pierda datos entre pasos. Decisión: dividirlo en pasos con validación en cada uno y resumen final. Resultado: el patrón que usan los procesos de alta reales, usable en móvil y escritorio.',
     },
     metaDescription: {
       en: 'Responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
@@ -104,8 +104,8 @@ export const projects: Project[] = [
     category: 'real',
     tags: ['JavaScript', 'Vite', 'Open-Meteo', 'Accessibility'],
     summary: {
-      en: 'A responsive weather app with autocomplete search, 7-day and hourly forecasts, unit switching, geolocation and localStorage persistence, built with vanilla JavaScript and Vite.',
-      es: 'Una app del tiempo responsive con búsqueda autocompletada, pronóstico de 7 días y por horas, cambio de unidades, geolocalización y persistencia en localStorage, hecha con JavaScript vanilla y Vite.',
+      en: 'Problem: present live data from an external API clearly. Decision: consume Open-Meteo and build accessibility in from the start. Result: real data presented so anyone can understand it, keyboard included.',
+      es: 'Problema: mostrar datos en vivo de una API externa de forma clara. Decisión: consumir Open-Meteo y cuidar la accesibilidad desde el principio. Resultado: datos reales presentados para que cualquiera los entienda, también con teclado.',
     },
     metaDescription: {
       en: 'Responsive weather app with autocomplete search, 7-day and hourly forecasts, geolocation and unit switching, built with vanilla JavaScript and Vite.',

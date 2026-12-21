@@ -155,8 +155,6 @@ export function Hero({
                   ↗
                 </span>
               </a>
-              <span className="text-ink/30">·</span>
-              <span>LinkedIn ({dictionary.common.comingSoon})</span>
             </div>
           </div>
         </div>
