@@ -56,8 +56,6 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
           >
             Freelancer
           </a>
-          <span className="mx-2 text-ink/30">·</span>
-          <span>LinkedIn ({dictionary.common.comingSoon})</span>
         </p>
       </div>
     </section>

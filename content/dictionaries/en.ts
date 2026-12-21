@@ -2,7 +2,7 @@ import type { Dictionary } from './types';
 
 export const en = {
   meta: {
-    title: 'Pablo Bermejo — Front-end Developer',
+    title: 'Pablo Bermejo — Front-End Developer',
     description:
       'Portfolio of Pablo Bermejo, a front-end developer in A Coruña building fast, accessible, responsive web interfaces with React, TypeScript and modern CSS.',
   },
@@ -21,8 +21,8 @@ export const en = {
     role: 'Front-end Developer',
     tagline: 'Fast, responsive interfaces from design.',
     description:
-      'Front-end developer in A Coruña. I build fast, accessible interfaces with React, Next.js and TypeScript, and I like turning designs into working products.',
-    cta: "Let's work together",
+      'I build fast, clear, accessible websites and interfaces with React, Next.js and TypeScript — for businesses that need a site people understand at first glance, and for teams looking for a junior front-end developer who ships.',
+    cta: 'Email me',
   },
   work: {
     eyebrow: 'Work',
@@ -51,8 +51,8 @@ export const en = {
     spoken: 'Spoken languages',
   },
   contact: {
-    heading: 'Have a project in mind?',
-    body: "I'm open to job opportunities, collaborations and freelance projects. Drop me a line and let's talk.",
+    heading: 'Have a project or a junior role in mind?',
+    body: "Email me at dimetuuna@gmail.com, tell me what you need, and we'll talk it through with no obligation.",
     cta: 'Contact me',
     emailLabel: 'Email',
     rights: 'All rights reserved.',
