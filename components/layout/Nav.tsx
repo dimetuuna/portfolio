@@ -54,7 +54,7 @@ export function Nav({ locale, dictionary }: { locale: Locale; dictionary: Dictio
       }`}
     >
       <div className="mx-auto flex max-w-[1180px] min-[1024px]:max-w-none items-center justify-between gap-3 px-5 py-4 min-[640px]:px-8 min-[920px]:px-12 min-[1024px]:px-[120px]">
-        <StatusPill label={dictionary.status.available} />
+        <StatusPill label={dictionary.status.available} href="#contact" />
         <div className="hidden min-[920px]:block">
           <NavLinks dictionary={dictionary} tone={overDark ? 'dark' : 'light'} />
         </div>
