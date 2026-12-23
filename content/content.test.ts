@@ -60,6 +60,23 @@ describe('content model', () => {
     }
   });
 
+  it('gives the three lead projects a complete bilingual mini case', () => {
+    const withCase = projects.filter((project) => project.caseStudy);
+    expect(withCase.map((project) => project.slug)).toEqual([
+      'rest-countries-api',
+      'multi-step-form',
+      'weather-app',
+    ]);
+    for (const project of withCase) {
+      for (const step of ['problem', 'decision', 'result'] as const) {
+        expect(project.caseStudy![step].en.length).toBeGreaterThan(20);
+        expect(project.caseStudy![step].es.length).toBeGreaterThan(20);
+        expect(project.caseStudy![step].en).not.toMatch(/^(Problem|Decision|Result):/);
+        expect(project.caseStudy![step].es).not.toMatch(/^(Problema|Decisión|Resultado):/);
+      }
+    }
+  });
+
   it('keeps search descriptions inside the snippet window', () => {
     for (const project of projects) {
       for (const locale of ['en', 'es'] as const) {

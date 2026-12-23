@@ -10,6 +10,7 @@ import { ArrowButton } from '@/components/ui/ArrowButton';
 import { Tag } from '@/components/ui/Tag';
 import { AdaptiveImage } from '@/components/ui/AdaptiveImage';
 import { LocaleToggle } from '@/components/layout/LocaleToggle';
+import { ProjectCaseStudy } from './ProjectCaseStudy';
 import { ProjectGallery } from './ProjectGallery';
 import { ProjectMeta } from './ProjectMeta';
 
@@ -67,9 +68,17 @@ export function ProjectDetail({
               <span className="text-lg text-muted">/{type}</span>
             </div>
 
-            <p className="mt-5 max-w-[560px] text-base leading-relaxed text-muted">
-              {project.summary[locale]}
-            </p>
+            {project.caseStudy ? (
+              <ProjectCaseStudy
+                caseStudy={project.caseStudy}
+                locale={locale}
+                dictionary={dictionary}
+              />
+            ) : (
+              <p className="mt-5 max-w-[560px] text-base leading-relaxed text-muted">
+                {project.summary[locale]}
+              </p>
+            )}
 
             <div className="mt-8 flex flex-wrap gap-2">
               {project.liveUrl ? (

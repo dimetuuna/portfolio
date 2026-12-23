@@ -14,6 +14,12 @@ export type ToolId =
   | 'vercel'
   | 'netlify';
 
+export interface CaseStudy {
+  problem: Record<Locale, string>;
+  decision: Record<Locale, string>;
+  result: Record<Locale, string>;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -21,6 +27,7 @@ export interface Project {
   category: ProjectCategory;
   tags: string[];
   summary: Record<Locale, string>;
+  caseStudy?: CaseStudy;
   metaDescription: Record<Locale, string>;
   learned: Record<Locale, string>;
   services: Record<Locale, string[]>;
@@ -43,6 +50,20 @@ export const projects: Project[] = [
     summary: {
       en: 'Problem: search and filter country data without page reloads. Decision: typed state with TypeScript and persistent dark mode. Result: a real data interface that stays fast and readable in light and dark themes.',
       es: 'Problema: buscar y filtrar información de países sin recargar la página. Decisión: estado tipado con TypeScript y modo oscuro persistente. Resultado: una interfaz de datos real, rápida y legible en claro y oscuro.',
+    },
+    caseStudy: {
+      problem: {
+        en: 'Search and filter country data without page reloads.',
+        es: 'Buscar y filtrar información de países sin recargar la página.',
+      },
+      decision: {
+        en: 'Typed state with TypeScript and persistent dark mode.',
+        es: 'Estado tipado con TypeScript y modo oscuro persistente.',
+      },
+      result: {
+        en: 'A real data interface that stays fast and readable in light and dark themes.',
+        es: 'Una interfaz de datos real, rápida y legible en claro y oscuro.',
+      },
     },
     metaDescription: {
       en: 'Country explorer with search, region filters, detail pages and persistent dark mode. Built with React, TypeScript and the REST Countries API.',
@@ -77,6 +98,20 @@ export const projects: Project[] = [
       en: 'Problem: a long form that neither overwhelms nor loses data between steps. Decision: split it into steps with validation at each one and a final summary. Result: the pattern real sign-up flows use, working on mobile and desktop.',
       es: 'Problema: un formulario largo que no abrume ni pierda datos entre pasos. Decisión: dividirlo en pasos con validación en cada uno y resumen final. Resultado: el patrón que usan los procesos de alta reales, usable en móvil y escritorio.',
     },
+    caseStudy: {
+      problem: {
+        en: 'A long form that neither overwhelms nor loses data between steps.',
+        es: 'Un formulario largo que no abrume ni pierda datos entre pasos.',
+      },
+      decision: {
+        en: 'Split it into steps, with validation at each one and a final summary.',
+        es: 'Dividirlo en pasos, con validación en cada uno y resumen final.',
+      },
+      result: {
+        en: 'The pattern real sign-up flows use, working on mobile and desktop.',
+        es: 'El patrón que usan los procesos de alta reales, usable en móvil y escritorio.',
+      },
+    },
     metaDescription: {
       en: 'Responsive multi-step subscription form with validation, plan selection and a summary step, built with Vite and TypeScript without a UI framework.',
       es: 'Formulario de suscripción por pasos con validación, selección de plan y resumen final, hecho con Vite y TypeScript sin framework de UI.',
@@ -106,6 +141,20 @@ export const projects: Project[] = [
     summary: {
       en: 'Problem: present live data from an external API clearly. Decision: consume Open-Meteo and build accessibility in from the start. Result: real data presented so anyone can understand it, keyboard included.',
       es: 'Problema: mostrar datos en vivo de una API externa de forma clara. Decisión: consumir Open-Meteo y cuidar la accesibilidad desde el principio. Resultado: datos reales presentados para que cualquiera los entienda, también con teclado.',
+    },
+    caseStudy: {
+      problem: {
+        en: 'Present live data from an external API clearly.',
+        es: 'Mostrar datos en vivo de una API externa de forma clara.',
+      },
+      decision: {
+        en: 'Consume Open-Meteo and build accessibility in from the start.',
+        es: 'Consumir Open-Meteo y cuidar la accesibilidad desde el principio.',
+      },
+      result: {
+        en: 'Real data presented so anyone can understand it, keyboard included.',
+        es: 'Datos reales presentados para que cualquiera los entienda, también con teclado.',
+      },
     },
     metaDescription: {
       en: 'Responsive weather app with autocomplete search, 7-day and hourly forecasts, geolocation and unit switching, built with vanilla JavaScript and Vite.',

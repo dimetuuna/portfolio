@@ -32,6 +32,12 @@ export const en = {
     showLess: 'Show less',
     filters: { all: 'All', real: 'Web App', exploration: 'Challenge' },
     types: { real: 'Web App', exploration: 'Challenge' },
+    caseStudy: {
+      label: 'Case study',
+      problem: 'Problem',
+      decision: 'Decision',
+      result: 'Result',
+    },
   },
   experience: {
     eyebrow: 'Experience',

@@ -22,6 +22,7 @@ export interface Dictionary {
     showLess: string;
     filters: { all: string; real: string; exploration: string };
     types: { real: string; exploration: string };
+    caseStudy: { label: string; problem: string; decision: string; result: string };
   };
   experience: {
     eyebrow: string;
