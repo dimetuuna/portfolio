@@ -25,6 +25,20 @@ describe('project detail', () => {
     );
   });
 
+  it('presents the mini case as three labelled steps, result last', () => {
+    render(<ProjectDetail project={project} locale="en" dictionary={en} nextProject={next} />);
+    const caseStudy = screen.getByTestId('project-case-study');
+    const steps = caseStudy.querySelectorAll('li');
+    expect(steps).toHaveLength(3);
+    expect(screen.getByRole('heading', { level: 2, name: 'Problem' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 2, name: 'Decision' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 2, name: 'Result' })).toBeVisible();
+    expect(steps[2]).toHaveTextContent(
+      'A real data interface that stays fast and readable in light and dark themes.',
+    );
+    expect(screen.queryByText(/Problem: search and filter/)).not.toBeInTheDocument();
+  });
+
   it('links back to the work section', () => {
     render(<ProjectDetail project={project} locale="en" dictionary={en} nextProject={next} />);
     expect(screen.getByRole('link', { name: /Back/ })).toHaveAttribute('href', '/en#work');

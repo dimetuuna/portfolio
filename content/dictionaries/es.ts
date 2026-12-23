@@ -32,6 +32,12 @@ export const es = {
     showLess: 'Ver menos',
     filters: { all: 'Todo', real: 'Web App', exploration: 'Reto' },
     types: { real: 'Web App', exploration: 'Reto' },
+    caseStudy: {
+      label: 'Mini caso',
+      problem: 'Problema',
+      decision: 'Decisión',
+      result: 'Resultado',
+    },
   },
   experience: {
     eyebrow: 'Experiencia',
