@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { en } from '@/content/dictionaries/en';
+import { es } from '@/content/dictionaries/es';
 import type { Project } from '@/content/projects';
 import { ProjectCard } from './ProjectCard';
 import { WorkSection } from './WorkSection';
@@ -26,13 +27,44 @@ const mockProject: Project = {
 };
 
 describe('work', () => {
-  it('shows four projects with the next row peeking under the gradient', () => {
+  it('leads with three featured cards and the rest as compact practice rows', () => {
     render(<WorkSection locale="en" dictionary={en} />);
-    expect(screen.getAllByTestId('project-card')).toHaveLength(6);
     expect(screen.getByRole('heading', { level: 2, name: /^Work$/ })).toBeVisible();
-    expect(screen.getByText('Interactive Card Details Form')).toBeInTheDocument();
-    expect(screen.queryByText('Blog Preview Card')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Show more' })).toBeVisible();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Featured projects' }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Practice & components' }),
+    ).toBeVisible();
+    expect(screen.getAllByTestId('project-card')).toHaveLength(3);
+    expect(screen.getAllByTestId('project-row')).toHaveLength(4);
+    for (const title of ['REST Countries API', 'Multi-step Form', 'Weather App']) {
+      expect(screen.getByRole('link', { name: title })).toBeInTheDocument();
+    }
+    expect(screen.getByRole('link', { name: 'Blog Preview Card' })).toHaveAttribute(
+      'href',
+      '/en/work/blog-preview-card',
+    );
+    expect(screen.getByRole('link', { name: 'Interactive Card Details Form' })).toHaveAttribute(
+      'href',
+      '/en/work/interactive-card-details-form',
+    );
+    expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('work-peek')).not.toBeInTheDocument();
+  });
+
+  it('labels the hierarchy in Spanish', () => {
+    render(<WorkSection locale="es" dictionary={es} />);
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Proyectos destacados' }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Práctica y componentes' }),
+    ).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Blog Preview Card' })).toHaveAttribute(
+      'href',
+      '/es/work/blog-preview-card',
+    );
   });
 
   it('shows how many projects each filter holds', () => {
@@ -42,23 +74,14 @@ describe('work', () => {
     expect(screen.getByRole('button', { name: 'Challenge 3' })).toBeVisible();
   });
 
-  it('expands and collapses the list', async () => {
-    render(<WorkSection locale="en" dictionary={en} />);
-    const toggle = screen.getByRole('button', { name: 'Show more' });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await userEvent.click(toggle);
-    expect(screen.getAllByTestId('project-card')).toHaveLength(7);
-    expect(screen.getByText('Blog Preview Card')).toBeInTheDocument();
-    expect(screen.queryByTestId('work-peek')).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Show less' }));
-    expect(screen.getAllByTestId('project-card')).toHaveLength(6);
-    expect(screen.queryByText('Blog Preview Card')).not.toBeInTheDocument();
-  });
-
   it('filters challenges', async () => {
     render(<WorkSection locale="en" dictionary={en} />);
     await userEvent.click(screen.getByRole('button', { name: /^Challenge/ }));
-    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(3));
+    await waitFor(() => expect(screen.getAllByTestId('project-row')).toHaveLength(3));
+    expect(screen.queryAllByTestId('project-card')).toHaveLength(0);
+    expect(
+      screen.queryByRole('heading', { level: 3, name: 'Featured projects' }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText('Rock Paper Scissors')).toBeInTheDocument();
     expect(screen.getByText('Intro Section')).toBeInTheDocument();
     expect(screen.getByText('Blog Preview Card')).toBeInTheDocument();
@@ -70,7 +93,8 @@ describe('work', () => {
     const real = screen.getByRole('button', { name: /^Web App/ });
     await userEvent.click(real);
     expect(real).toHaveAttribute('aria-pressed', 'true');
-    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(4));
+    await waitFor(() => expect(screen.getAllByTestId('project-card')).toHaveLength(3));
+    expect(screen.getAllByTestId('project-row')).toHaveLength(1);
   });
 
   it('links each card to its localized detail route', () => {

@@ -23,6 +23,11 @@ describe('contact', () => {
       'href',
       'https://www.freelancer.com/u/fb552eee3214ad5',
     );
+    expect(screen.getByText('A Coruña · Remote/hybrid')).toBeVisible();
+    const cv = screen.getByRole('link', { name: 'CV (PDF)' });
+    expect(cv).toHaveAttribute('href', '/cv-pablo-bermejo-perez.pdf');
+    expect(cv).toHaveAttribute('download');
+    expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
   });
 
   it('renders the footer with rights and socials', () => {

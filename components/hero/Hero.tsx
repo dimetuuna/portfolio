@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { site } from '@/content/site';
 import type { Dictionary, Locale } from '@/content/dictionaries/types';
 import { ArrowButton } from '@/components/ui/ArrowButton';
+import { withBasePath } from '@/lib/basePath';
 import { Portrait } from './Portrait';
 
 function HeroName() {
@@ -131,7 +132,22 @@ export function Hero({
             >
               {dictionary.hero.cta}
             </ArrowButton>
-            <div className="mt-5 flex items-center gap-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/60">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line pt-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/60">
+              <span className="inline-flex min-h-11 items-center">
+                {dictionary.recruiter.location}
+              </span>
+              <span aria-hidden="true" className="text-ink/30">·</span>
+              <a
+                href={withBasePath(site.cv)}
+                download
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 transition-colors hover:text-ink hover:underline"
+              >
+                {dictionary.recruiter.cv}
+                <span aria-hidden="true" className="text-[0.85em]">
+                  ↓
+                </span>
+              </a>
+              <span aria-hidden="true" className="text-ink/30">·</span>
               <a
                 href={site.github}
                 target="_blank"
@@ -139,18 +155,6 @@ export function Hero({
                 className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 transition-colors hover:text-ink hover:underline"
               >
                 GitHub
-                <span aria-hidden="true" className="text-[0.85em]">
-                  ↗
-                </span>
-              </a>
-              <span className="text-ink/30">·</span>
-              <a
-                href={site.freelancer}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 transition-colors hover:text-ink hover:underline"
-              >
-                Freelancer
                 <span aria-hidden="true" className="text-[0.85em]">
                   ↗
                 </span>

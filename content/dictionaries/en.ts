@@ -24,12 +24,13 @@ export const en = {
       'I build fast, clear, accessible websites and interfaces with React, Next.js and TypeScript — for businesses that need a site people understand at first glance, and for teams looking for a junior front-end developer who ships.',
     cta: 'Email me',
   },
+  recruiter: { location: 'A Coruña · Remote/hybrid', cv: 'CV (PDF)' },
   work: {
     eyebrow: 'Work',
     ghost: 'Portfolio',
     viewAll: 'View all on GitHub',
-    showMore: 'Show more',
-    showLess: 'Show less',
+    featured: 'Featured projects',
+    practice: 'Practice & components',
     filters: { all: 'All', real: 'Web App', exploration: 'Challenge' },
     types: { real: 'Web App', exploration: 'Challenge' },
     caseStudy: {

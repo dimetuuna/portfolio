@@ -14,12 +14,13 @@ export interface Dictionary {
   };
   status: { available: string };
   hero: { greeting: string; role: string; tagline: string; description: string; cta: string };
+  recruiter: { location: string; cv: string };
   work: {
     eyebrow: string;
     ghost: string;
     viewAll: string;
-    showMore: string;
-    showLess: string;
+    featured: string;
+    practice: string;
     filters: { all: string; real: string; exploration: string };
     types: { real: string; exploration: string };
     caseStudy: { label: string; problem: string; decision: string; result: string };

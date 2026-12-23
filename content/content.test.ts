@@ -115,6 +115,13 @@ describe('content model', () => {
     expect(site.socials).toHaveLength(3);
     expect(site.socials.map((social) => social.icon)).toEqual(['github', 'email', 'freelancer']);
     expect(site.github).toBe('https://github.com/dimetuuna');
+    expect(site.cv).toBe('/cv-pablo-bermejo-perez.pdf');
+    expect(es.recruiter.location).toBe('A Coruña · Remoto/híbrido');
+    expect(en.recruiter.location).toBe('A Coruña · Remote/hybrid');
+    expect(es.work.featured).toBe('Proyectos destacados');
+    expect(es.work.practice).toBe('Práctica y componentes');
+    expect(en.work.featured).toBe('Featured projects');
+    expect(en.work.practice).toBe('Practice & components');
     expect(site.freelancer).toBe('https://www.freelancer.com/u/fb552eee3214ad5');
   });
 });

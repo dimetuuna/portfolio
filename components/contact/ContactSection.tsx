@@ -4,6 +4,7 @@ import { ArrowButton } from '@/components/ui/ArrowButton';
 import { SplitText } from '@/components/motion/SplitText';
 import { Magnetic } from '@/components/motion/Magnetic';
 import { ScrollPulse } from '@/components/motion/ScrollPulse';
+import { withBasePath } from '@/lib/basePath';
 
 export function ContactSection({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   return (
@@ -38,21 +39,33 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
           </Magnetic>
         </ScrollPulse>
 
-        <p className="mt-6 text-sm text-ink/60">
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 text-sm text-ink/60">
+          <span className="inline-flex min-h-11 items-center px-1">
+            {dictionary.recruiter.location}
+          </span>
+          <span aria-hidden="true" className="text-ink/30">·</span>
+          <a
+            href={withBasePath(site.cv)}
+            download
+            className="inline-flex min-h-11 items-center px-1 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+          >
+            {dictionary.recruiter.cv}
+          </a>
+          <span aria-hidden="true" className="text-ink/30">·</span>
           <a
             href={site.github}
             target="_blank"
             rel="noreferrer"
-            className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center px-1 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
           >
             GitHub
           </a>
-          <span className="mx-2 text-ink/30">·</span>
+          <span aria-hidden="true" className="text-ink/30">·</span>
           <a
             href={site.freelancer}
             target="_blank"
             rel="noreferrer"
-            className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center px-1 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
           >
             Freelancer
           </a>
