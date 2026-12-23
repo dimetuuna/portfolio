@@ -36,22 +36,22 @@ export const en = {
     ghost: 'Services',
     note: 'For local businesses.',
     intro:
-      'If you run a business in A Coruña or nearby and need a simple website people understand at first glance, I will build it without the fuss.',
+      'In A Coruña and nearby, no fuss.',
     items: [
       {
         title: 'Essential website or landing page',
-        body: 'A clear, fast page with what you offer, where you are and how to reach you. Built for mobile and easy to read.',
+        body: 'Your business, clear and fast on mobile.',
       },
       {
-        title: 'Improve or fix your website',
-        body: 'If your site looks bad on mobile, loads slowly or something is broken, I check the problem and tell you what can be fixed before touching anything.',
+        title: 'Improve or fix',
+        body: 'I check your site and tell you what can be fixed before touching anything.',
       },
       {
-        title: 'Direct contact, no middlemen',
-        body: 'You talk to me from start to finish. Before we begin it is clear what is included, what is not, and how long it would take; no wild promises.',
+        title: 'Direct contact',
+        body: 'You talk to me, no middlemen or wild promises.',
       },
     ],
-    closing: 'Tell me what you need and we will talk it through with no obligation.',
+    closing: 'Tell me what you need, no obligation.',
     cta: 'Email me',
   },
   work: {

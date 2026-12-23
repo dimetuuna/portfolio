@@ -36,22 +36,22 @@ export const es = {
     ghost: 'Servicios',
     note: 'Para negocios locales.',
     intro:
-      'Si tienes un negocio en A Coruña y alrededores y necesitas una web sencilla que se entienda a la primera, te la hago sin líos.',
+      'En A Coruña y alrededores, sin líos.',
     items: [
       {
         title: 'Web o landing esencial',
-        body: 'Una página clara y rápida con lo que ofreces, dónde estás y cómo contactarte. Pensada para el móvil y fácil de leer.',
+        body: 'Tu negocio, claro y rápido en el móvil.',
       },
       {
-        title: 'Mejora o arreglo de tu web',
-        body: 'Si tu web se ve mal en el móvil, va lenta o algo no funciona, reviso el problema y te digo qué se puede arreglar antes de tocar nada.',
+        title: 'Mejora o arreglo',
+        body: 'Reviso tu web y te digo qué se puede arreglar antes de tocar nada.',
       },
       {
-        title: 'Contacto directo, sin intermediarios',
-        body: 'Hablas conmigo de principio a fin. Antes de empezar queda claro qué entra, qué no entra y cuánto tardaría; sin promesas raras.',
+        title: 'Contacto directo',
+        body: 'Hablas conmigo, sin intermediarios ni promesas raras.',
       },
     ],
-    closing: 'Cuéntame qué necesitas y lo hablamos sin compromiso.',
+    closing: 'Cuéntame qué necesitas, sin compromiso.',
     cta: 'Escríbeme',
   },
   work: {
