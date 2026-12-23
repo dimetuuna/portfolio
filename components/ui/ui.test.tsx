@@ -13,9 +13,12 @@ afterEach(() => {
 });
 
 describe('UI primitives', () => {
-  it('renders the availability pill', () => {
-    render(<StatusPill label="Available for New Project" />);
-    expect(screen.getByText('Available for New Project')).toBeVisible();
+  it('renders the availability pill as a link to the contact section', () => {
+    render(<StatusPill label="Open to new projects" href="#contact" />);
+    expect(screen.getByRole('link', { name: 'Open to new projects' })).toHaveAttribute(
+      'href',
+      '#contact',
+    );
     expect(screen.getByTestId('status-dot')).toHaveAttribute('aria-hidden', 'true');
   });
 
