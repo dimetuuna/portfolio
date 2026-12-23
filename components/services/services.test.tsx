@@ -10,16 +10,16 @@ describe('services', () => {
     expect(container.querySelector('#services')).not.toBeNull();
     expect(screen.getByRole('heading', { level: 2, name: 'Services' })).toBeVisible();
     expect(screen.getByText('Essential website or landing page')).toBeVisible();
-    expect(screen.getByText('Improve or fix your website')).toBeVisible();
-    expect(screen.getByText('Direct contact, no middlemen')).toBeVisible();
+    expect(screen.getByText('Improve or fix')).toBeVisible();
+    expect(screen.getByText('Direct contact')).toBeVisible();
     expect(screen.getByRole('link', { name: /Email me/ })).toHaveAttribute('href', '#contact');
   });
 
   it('renders the same services in Spanish without prices', () => {
     render(<ServicesSection dictionary={es} />);
     expect(screen.getByText('Web o landing esencial')).toBeVisible();
-    expect(screen.getByText('Mejora o arreglo de tu web')).toBeVisible();
-    expect(screen.getByText('Contacto directo, sin intermediarios')).toBeVisible();
+    expect(screen.getByText('Mejora o arreglo')).toBeVisible();
+    expect(screen.getByText('Contacto directo')).toBeVisible();
     expect(document.body.textContent).not.toMatch(/€|\$|precio/i);
   });
 });
