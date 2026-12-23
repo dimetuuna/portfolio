@@ -27,7 +27,14 @@ describe('hero', () => {
     expect(cv).toHaveAttribute('href', '/cv-pablo-bermejo-perez.pdf');
     expect(cv).toHaveAttribute('download');
     expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(
+      screen.getByRole('link', { name: /Looking for a junior front-end developer/ }),
+    ).toHaveAttribute('href', '#work');
+    expect(screen.getByRole('link', { name: /Run a local business/ })).toHaveAttribute(
+      'href',
+      '#services',
+    );
+    expect(screen.getAllByRole('link')).toHaveLength(5);
   });
 
   it('shows initials when the portrait is missing', () => {
