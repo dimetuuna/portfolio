@@ -13,7 +13,7 @@ describe('contact', () => {
   it('renders the closing heading and mailto CTA', () => {
     render(<ContactSection locale="en" dictionary={en} />);
     expect(
-      screen.getByRole('heading', { level: 2, name: /Have a project in mind/i }),
+      screen.getByRole('heading', { level: 2, name: /Have a project or a junior role in mind?/i }),
     ).toBeVisible();
     expect(screen.getByRole('link', { name: /Contact me/ })).toHaveAttribute(
       'href',
