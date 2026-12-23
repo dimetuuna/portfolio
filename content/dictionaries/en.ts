@@ -21,10 +21,39 @@ export const en = {
     role: 'Front-end Developer',
     tagline: 'Fast, responsive interfaces from design.',
     description:
-      'I build fast, clear, accessible websites and interfaces with React, Next.js and TypeScript — for businesses that need a site people understand at first glance, and for teams looking for a junior front-end developer who ships.',
+      'I build fast, clear, accessible websites and interfaces with React, Next.js and TypeScript. Pick your door:',
     cta: 'Email me',
+    doors: {
+      junior: 'Looking for a junior front-end developer?',
+      juniorHint: 'Projects, CV and GitHub',
+      business: 'Run a local business?',
+      businessHint: 'An essential website, or a fix for yours',
+    },
   },
   recruiter: { location: 'A Coruña · Remote/hybrid', cv: 'CV (PDF)' },
+  services: {
+    eyebrow: 'Services',
+    ghost: 'Services',
+    note: 'For local businesses.',
+    intro:
+      'If you run a business in A Coruña or nearby and need a simple website people understand at first glance, I will build it without the fuss.',
+    items: [
+      {
+        title: 'Essential website or landing page',
+        body: 'A clear, fast page with what you offer, where you are and how to reach you. Built for mobile and easy to read.',
+      },
+      {
+        title: 'Improve or fix your website',
+        body: 'If your site looks bad on mobile, loads slowly or something is broken, I check the problem and tell you what can be fixed before touching anything.',
+      },
+      {
+        title: 'Direct contact, no middlemen',
+        body: 'You talk to me from start to finish. Before we begin it is clear what is included, what is not, and how long it would take; no wild promises.',
+      },
+    ],
+    closing: 'Tell me what you need and we will talk it through with no obligation.',
+    cta: 'Email me',
+  },
   work: {
     eyebrow: 'Work',
     ghost: 'Portfolio',

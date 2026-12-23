@@ -124,6 +124,41 @@ export function Hero({
             <p className="mt-4 max-w-[34ch] text-base leading-[1.55] text-ink/75">
               {dictionary.hero.description}
             </p>
+            <div className="mt-4 border-t border-line">
+              {[
+                {
+                  href: '#work',
+                  label: dictionary.hero.doors.junior,
+                  hint: dictionary.hero.doors.juniorHint,
+                },
+                {
+                  href: '#services',
+                  label: dictionary.hero.doors.business,
+                  hint: dictionary.hero.doors.businessHint,
+                },
+              ].map((door) => (
+                <a
+                  key={door.href}
+                  href={door.href}
+                  className="group flex min-h-11 items-center justify-between gap-4 border-b border-line py-3 transition-colors hover:text-ink"
+                >
+                  <span>
+                    <span className="block text-base font-semibold leading-snug text-ink">
+                      {door.label}
+                    </span>
+                    <span className="mt-0.5 block text-sm leading-snug text-ink/60">
+                      {door.hint}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg text-ink/40 transition-transform duration-200 ease-out group-hover:translate-y-0.5 group-hover:text-ink"
+                  >
+                    ↓
+                  </span>
+                </a>
+              ))}
+            </div>
             <ArrowButton
               href="#contact"
               variant="dark"

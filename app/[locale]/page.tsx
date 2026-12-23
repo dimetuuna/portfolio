@@ -6,6 +6,7 @@ import { isLocale } from '@/lib/i18n';
 import { Nav } from '@/components/layout/Nav';
 import { Hero } from '@/components/hero/Hero';
 import { WorkSection } from '@/components/work/WorkSection';
+import { ServicesSection } from '@/components/services/ServicesSection';
 import { ExperienceSection } from '@/components/experience/ExperienceSection';
 import { StackSection } from '@/components/stack/StackSection';
 import { ContactSection } from '@/components/contact/ContactSection';
@@ -24,6 +25,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main id="main" tabIndex={-1}>
         <Hero locale={raw} dictionary={dictionary} hasPortrait={hasPortrait} />
         <WorkSection locale={raw} dictionary={dictionary} />
+        <ServicesSection dictionary={dictionary} />
         <ExperienceSection locale={raw} dictionary={dictionary} />
         <StackSection locale={raw} dictionary={dictionary} />
         <ContactSection locale={raw} dictionary={dictionary} />
