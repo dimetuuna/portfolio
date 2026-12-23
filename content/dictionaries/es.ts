@@ -24,12 +24,13 @@ export const es = {
       'Construyo webs y interfaces rápidas, claras y accesibles con React, Next.js y TypeScript — para negocios que necesitan una web que se entienda a la primera y para equipos que buscan un front-end junior que entrega.',
     cta: 'Escríbeme',
   },
+  recruiter: { location: 'A Coruña · Remoto/híbrido', cv: 'CV (PDF)' },
   work: {
     eyebrow: 'Trabajos',
     ghost: 'Portafolio',
     viewAll: 'Ver todo en GitHub',
-    showMore: 'Ver más',
-    showLess: 'Ver menos',
+    featured: 'Proyectos destacados',
+    practice: 'Práctica y componentes',
     filters: { all: 'Todo', real: 'Web App', exploration: 'Reto' },
     types: { real: 'Web App', exploration: 'Reto' },
     caseStudy: {

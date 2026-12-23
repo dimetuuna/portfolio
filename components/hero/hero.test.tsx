@@ -22,10 +22,11 @@ describe('hero', () => {
       'href',
       'https://github.com/dimetuuna',
     );
-    expect(screen.getByRole('link', { name: /Freelancer/ })).toHaveAttribute(
-      'href',
-      'https://www.freelancer.com/u/fb552eee3214ad5',
-    );
+    expect(screen.getByText('A Coruña · Remote/hybrid')).toBeVisible();
+    const cv = screen.getByRole('link', { name: /CV \(PDF\)/ });
+    expect(cv).toHaveAttribute('href', '/cv-pablo-bermejo-perez.pdf');
+    expect(cv).toHaveAttribute('download');
+    expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
     expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 

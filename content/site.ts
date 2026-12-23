@@ -13,6 +13,7 @@ export const site = {
   location: 'A Coruña, Galicia',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dimetuuna.github.io/portfolio',
   github: 'https://github.com/dimetuuna',
+  cv: '/cv-pablo-bermejo-perez.pdf',
   freelancer: 'https://www.freelancer.com/u/fb552eee3214ad5',
   socials: [
     { label: 'GitHub', href: 'https://github.com/dimetuuna', icon: 'github' },
