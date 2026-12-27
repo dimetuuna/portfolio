@@ -194,6 +194,18 @@ export function Hero({
                   ↗
                 </span>
               </a>
+              <span aria-hidden="true" className="text-ink/30">·</span>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1 transition-colors hover:text-ink hover:underline"
+              >
+                LinkedIn
+                <span aria-hidden="true" className="text-[0.85em]">
+                  ↗
+                </span>
+              </a>
             </div>
           </div>
         </div>
@@ -201,8 +213,3 @@ export function Hero({
     </section>
   );
 }
-
-
-
-
-

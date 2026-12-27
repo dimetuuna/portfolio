@@ -26,7 +26,7 @@ describe('hero', () => {
     const cv = screen.getByRole('link', { name: /CV \(PDF\)/ });
     expect(cv).toHaveAttribute('href', '/cv-pablo-bermejo-perez.pdf');
     expect(cv).toHaveAttribute('download');
-    expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href','https://www.linkedin.com/in/dimetuuna');
     expect(
       screen.getByRole('link', { name: /Looking for a junior front-end developer/ }),
     ).toHaveAttribute('href', '#work');
@@ -34,7 +34,7 @@ describe('hero', () => {
       'href',
       '#services',
     );
-    expect(screen.getAllByRole('link')).toHaveLength(5);
+    expect(screen.getAllByRole('link')).toHaveLength(6);
   });
 
   it('shows initials when the portrait is missing', () => {

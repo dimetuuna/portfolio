@@ -25,7 +25,7 @@ export const es = {
     cta: 'Escríbeme',
     doors: {
       junior: '¿Buscas un junior frontend?',
-      juniorHint: 'Proyectos, CV y GitHub',
+      juniorHint: 'Proyectos, CV, GitHub y LinkedIn',
       business: '¿Tienes un negocio local?',
       businessHint: 'Web esencial o arreglo de la tuya',
     },

@@ -1,10 +1,11 @@
 'use client';
 
-import { EnvelopeSimple, GithubLogo } from '@phosphor-icons/react';
+import { EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import type { SocialLink } from '@/content/site';
 
 const icons = {
   github: GithubLogo,
+  linkedin: LinkedinLogo,
   email: EnvelopeSimple,
 };
 
