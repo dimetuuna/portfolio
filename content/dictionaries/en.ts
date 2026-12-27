@@ -25,7 +25,7 @@ export const en = {
     cta: 'Email me',
     doors: {
       junior: 'Looking for a junior front-end developer?',
-      juniorHint: 'Projects, CV and GitHub',
+      juniorHint: 'Projects, CV, GitHub and LinkedIn',
       business: 'Run a local business?',
       businessHint: 'An essential website, or a fix for yours',
     },

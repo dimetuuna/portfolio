@@ -62,6 +62,15 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
           </a>
           <span aria-hidden="true" className="text-ink/30">·</span>
           <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center px-1 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+          >
+            LinkedIn
+          </a>
+          <span aria-hidden="true" className="text-ink/30">·</span>
+          <a
             href={site.freelancer}
             target="_blank"
             rel="noreferrer"
@@ -74,8 +83,3 @@ export function ContactSection({ locale, dictionary }: { locale: Locale; diction
     </section>
   );
 }
-
-
-
-
-

@@ -27,7 +27,7 @@ describe('contact', () => {
     const cv = screen.getByRole('link', { name: 'CV (PDF)' });
     expect(cv).toHaveAttribute('href', '/cv-pablo-bermejo-perez.pdf');
     expect(cv).toHaveAttribute('download');
-    expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href','https://www.linkedin.com/in/dimetuuna');
   });
 
   it('renders the footer with rights and socials', () => {

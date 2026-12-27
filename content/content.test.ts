@@ -44,7 +44,7 @@ describe('content model', () => {
     ]);
     expect(new Set(slugs).size).toBe(7);
     expect(projects.filter((project) => project.category === 'real')).toHaveLength(4);
-    expect(projects.filter((project) => project.category === 'exploration')).toHaveLength(3);
+    expect(projects.filter((project) => project.category === 'exploration')).toHaveLength(4);
   });
 
   it('localizes summaries and services for every project', () => {
@@ -95,7 +95,7 @@ describe('content model', () => {
 
   it('has real work and education entries', () => {
     expect(experience).toHaveLength(7);
-    expect(workExperience).toHaveLength(3);
+    expect(workExperience).toHaveLength(4);
     expect(education).toHaveLength(4);
     for (const item of experience) {
       expect(item.role.en.length).toBeGreaterThan(0);
@@ -112,9 +112,10 @@ describe('content model', () => {
     expect(site.fullName).toBe('Pablo Bermejo Pérez');
     expect(site.displayName).toBe('Pablo Bermejo');
     expect(site.email).toBe('dimetuuna@gmail.com');
-    expect(site.socials).toHaveLength(3);
-    expect(site.socials.map((social) => social.icon)).toEqual(['github', 'email', 'freelancer']);
+    expect(site.socials).toHaveLength(4);
+    expect(site.socials.map((social) => social.icon)).toEqual(['github', 'linkedin', 'email', 'freelancer']);
     expect(site.github).toBe('https://github.com/dimetuuna');
+    expect(site.linkedin).toBe('https://www.linkedin.com/in/dimetuuna');
     expect(site.cv).toBe('/cv-pablo-bermejo-perez.pdf');
     expect(es.recruiter.location).toBe('A Coruña · Remoto/híbrido');
     expect(en.recruiter.location).toBe('A Coruña · Remote/hybrid');
