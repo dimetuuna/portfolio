@@ -44,7 +44,7 @@ describe('content model', () => {
     ]);
     expect(new Set(slugs).size).toBe(7);
     expect(projects.filter((project) => project.category === 'real')).toHaveLength(4);
-    expect(projects.filter((project) => project.category === 'exploration')).toHaveLength(4);
+    expect(projects.filter((project) => project.category === 'exploration')).toHaveLength(3);
   });
 
   it('localizes summaries and services for every project', () => {
@@ -95,7 +95,7 @@ describe('content model', () => {
 
   it('has real work and education entries', () => {
     expect(experience).toHaveLength(7);
-    expect(workExperience).toHaveLength(4);
+    expect(workExperience).toHaveLength(3);
     expect(education).toHaveLength(4);
     for (const item of experience) {
       expect(item.role.en.length).toBeGreaterThan(0);
